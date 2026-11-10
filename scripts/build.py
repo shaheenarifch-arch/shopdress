@@ -36,10 +36,24 @@ def has_range(p):
     return bool(p.get("cost_max")) and p["cost_max"] > p["cost"] * 1.1
 
 
-def price_of(p):
+def price_of(p, markup=None, cost=None):
     delivery = 0.0 if p.get("cj_free_delivery") else PR["delivery_usd"][p["weight"]]
-    base = (p["cost"] + delivery) * (1 + PR["tax_rate"]) * (1 + PR["markup"])
+    base = ((p["cost"] if cost is None else cost) + delivery) * (1 + PR["tax_rate"]) * (1 + (PR["markup"] if markup is None else markup))
     return round(to_99(base), 2)
+
+
+def clearance_price(p):
+    """Clearance = same formula with the lower clearance markup (20% profit by default).
+    Items whose CJ variants cost different amounts are priced from the MOST expensive
+    variant, so every size/color still makes the clearance profit (one flat price, no "From")."""
+    top = max(p["cost"], p.get("cost_max") or 0)
+    return price_of(p, PR["clearance_markup"], top)
+
+
+def show_was(p):
+    """Strike-through 'was' price only for items really sold at full price before
+    (last season's packet). All-year clearance items were never sold higher."""
+    return p["packet"] != "clearance" and clearance_price(p) < price_of(p)
 
 
 # ---------- seasons ----------
@@ -111,11 +125,11 @@ def page(title, body, desc="", path="", depth=0):
 
 def card(p, up, clearance=False):
     price = price_of(p)
-    now = round(to_99(price * (1 - CFG["clearance_discount"])), 2) if clearance else price
-    was = f'<s>${price:.2f}</s> ' if clearance else ""
+    now = clearance_price(p) if clearance else price
+    was = f'<s>${price:.2f}</s> ' if clearance and show_was(p) else ""
     return f"""<a class="card" href="{up}p/{p['id']}.html">
 <div class="img"><img src="{e(p['image'])}" alt="{e(p['name'])}" loading="lazy">{'<span class="tag">Clearance</span>' if clearance else ''}</div>
-<div class="nm">{e(p['name'])}</div><div class="pr">{was}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div></a>"""
+<div class="nm">{e(p['name'])}</div><div class="pr">{was}{'From ' if has_range(p) and not clearance else ''}<b>${now:.2f}</b></div></a>"""
 
 
 def grid(items, up, clearance=False):
@@ -136,7 +150,7 @@ def sizes_for(p):
 
 def product_page(p, clearance=False):
     price = price_of(p)
-    now = round(to_99(price * (1 - CFG["clearance_discount"])), 2) if clearance else price
+    now = clearance_price(p) if clearance else price
     opts = "".join(f"<option>{e(s)}</option>" for s in sizes_for(p))
     dname = next(d["name"] for d in DEPTS if d["id"] == p["dept"])
     ld = {
@@ -151,8 +165,8 @@ def product_page(p, clearance=False):
 <div class="pd-img"><img src="{e(p['image'])}" alt="{e(p['name'])}"></div>
 <div class="pd-info">
 <h1>{e(p['name'])}</h1>
-<div class="pd-price">{f'<s>${price:.2f}</s> ' if clearance else ''}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div>
-{'<p class="hint">Price depends on the size and color you pick. You&#39;ll see the exact price at checkout before you pay.</p>' if has_range(p) else ''}
+<div class="pd-price">{f'<s>${price:.2f}</s> ' if clearance and show_was(p) else ''}{'From ' if has_range(p) and not clearance else ''}<b>${now:.2f}</b></div>
+{'<p class="hint">Price depends on the size and color you pick. You&#39;ll see the exact price at checkout before you pay.</p>' if has_range(p) and not clearance else ''}
 <p>{e(p['desc'])}</p>
 <label>Size <a class="help" href="../help/size-guide.html">Size guide</a>
 <select id="size">{opts}</select></label>
@@ -199,6 +213,7 @@ HELP = {
 <h3>Why are prices so low?</h3><p>We sell brand-new, unbranded fashion straight from the supplier's US warehouse, the same off-price idea as big discount stores, with no store rent to pay for.</p>
 <h3>How long does delivery take?</h3><p>Usually 5–10 business days. See <a href="shipping.html">Shipping &amp; delivery</a>.</p>
 <h3>Do you change your styles?</h3><p>Yes. We bring in a new season collection four times a year (Winter, Spring, Summer and Fall). Last season's styles move to <a href="../clearance/">Clearance</a> for a few weeks.</p>
+<h3>How does Clearance work?</h3><p><a href="../clearance/">Clearance</a> has our lowest prices all year: brand-new styles priced close to cost, plus last season's styles for a few weeks after each season change. Clearance items ship and return like everything else.</p>
 <h3>Can I return something?</h3><p>Yes, within 30 days. See <a href="returns.html">Returns &amp; refunds</a>.</p>
 <h3>Is sales tax included?</h3><p>Any sales tax that applies is shown at checkout before you pay.</p>"""),
     "contact": ("Contact us", f"""
@@ -231,7 +246,9 @@ def build(today):
     shutil.copytree(os.path.join(ROOT, "embed"), os.path.join(OUT, "embed"))
     scheduled, live, clearance = pick_packets(today)
     live_items = sorted([p for p in PRODUCTS if p["packet"] in (live["id"], "core")], key=lambda p: -p["cj_lists"])
-    clr_items = [p for p in PRODUCTS if clearance and p["packet"] == clearance["id"]]
+    # last season's packet (for a few weeks) + the all-year clearance items
+    clr_items = sorted([p for p in PRODUCTS if (clearance and p["packet"] == clearance["id"]) or p["packet"] == "clearance"],
+                       key=lambda p: -p["cj_lists"])
 
     # home
     tiles = "".join(f'<a class="tile" href="{d["id"]}/"><img src="{e(next((p["image"] for p in live_items if p["dept"] == d["id"]), ""))}" alt="{e(d["name"])}" loading="lazy"><span>{e(d["name"])}</span></a>' for d in DEPTS)
@@ -242,7 +259,7 @@ def build(today):
 <a class="btn" href="women/">Shop Women</a> <a class="btn ghost" href="men/">Shop Men</a></div></section>
 <section class="wrap"><h2>Shop by department</h2><div class="tiles">{tiles}</div></section>
 <section class="wrap"><h2>Trending now</h2>{grid(trend, '')}</section>
-{f'<section class="wrap"><h2>Clearance: last chance on {e(clearance["name"])}</h2>{grid(clr_items[:8], "", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
+{f'<section class="wrap"><h2>{f'Clearance: last chance on {e(clearance["name"])}' if clearance else 'Clearance deals'}</h2>{grid(clr_items[:8], "", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
 <section class="wrap why"><div><b>🚚 US warehouse</b><p>Ships fast from inside the US. <a href="help/shipping.html">Shipping help</a></p></div>
 <div><b>↩️ 30-day returns</b><p>Not right? Send it back. <a href="help/returns.html">How returns work</a></p></div>
 <div><b>🔄 New every season</b><p>Fresh styles four times a year. <a href="help/faq.html">FAQ</a></p></div></section>"""
@@ -254,8 +271,15 @@ def build(today):
         note = "" if items else '<p class="hint">New styles for this department are on their way. Check back soon or see <a href="../clearance/">Clearance</a>.</p>'
         b = f'<div class="wrap"><h1>{e(d["name"])} · {e(live["name"])}</h1><p class="hint">{len(items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/shipping.html">Shipping</a></p>{note}{grid(items, "../")}</div>'
         write(f"{d['id']}/index.html", page(f"{d['name']}'s clothing | ShopDress", b, f"Off-price {d['name'].lower()} styles for {live['name'].lower()}.", f"{d['id']}/", 1))
-    cb = f'<div class="wrap"><h1>Clearance</h1>' + (grid(clr_items, "../", True) if clr_items else '<p class="hint">No clearance right now. When a new season starts, last season\'s styles land here at 25% off for 4 weeks. <a href="../help/faq.html">How seasons work</a></p>') + "</div>"
-    write("clearance/index.html", page("Clearance | ShopDress", cb, "Last season's styles at an extra 25% off.", "clearance/", 1))
+    cdepts = [(d, [p for p in clr_items if p["dept"] == d["id"]]) for d in DEPTS]
+    cdepts = [(d, items) for d, items in cdepts if items]
+    chips = '<nav class="chips">' + "".join(f'<a href="#{d["id"]}">{e(d["name"])} ({len(items)})</a>' for d, items in cdepts) + "</nav>"
+    secs = "".join(f'<h2 id="{d["id"]}">{e(d["name"])}</h2>{grid(items, "../", True)}' for d, items in cdepts)
+    cb = (f'<div class="wrap"><h1>Clearance</h1><p class="hint">{len(clr_items)} brand-new styles at our lowest prices. '
+          'Clearance items ship from our US warehouse and have the same 30-day returns. '
+          '<a href="../help/faq.html">How Clearance works</a> · <a href="../help/size-guide.html">Size guide</a></p>'
+          + (chips + secs if clr_items else '<p class="hint">No clearance right now. Check back soon. <a href="../help/faq.html">How Clearance works</a></p>') + "</div>")
+    write("clearance/index.html", page("Clearance | ShopDress", cb, "Brand-new family clothing at our lowest clearance prices.", "clearance/", 1))
 
     # products
     for p in live_items:
@@ -273,8 +297,7 @@ def build(today):
 
     # checkout price list: functions/api/checkout.js charges these, never the browser's numbers
     def sold_at(p, clr):
-        price = price_of(p)
-        return round(to_99(price * (1 - CFG["clearance_discount"])), 2) if clr else price
+        return clearance_price(p) if clr else price_of(p)
     co = CFG["checkout"]
     prices = {"updated": today.isoformat(),
               "checkout": {"free_shipping_over": PR["free_shipping_over"], "shipping_flat": co.get("shipping_flat", 0),
@@ -283,7 +306,7 @@ def build(today):
     for clr, group in ((False, live_items), (True, clr_items)):
         for p in group:
             prices["items"][p["id"]] = {"name": p["name"], "price": sold_at(p, clr), "image": p["image"],
-                                        "cj_id": p.get("cj_id", ""), "from": has_range(p)}
+                                        "cj_id": p.get("cj_id", ""), "from": has_range(p) and not clr}
     write("data/prices.json", json.dumps(prices, indent=1))
 
     # order confirmation (Stripe sends buyers here after they pay)
