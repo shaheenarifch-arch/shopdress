@@ -1,6 +1,6 @@
 # ShopDress · [shopdress.us](https://shopdress.us)
 
-US off-price family clothing store (**Women | Men | Kids | Shoes | Active**), dropshipped from CJ's US warehouse.
+US off-price family clothing store (**Women | Intimates | Men | Kids | Shoes | Active | Accessories**), dropshipped from CJ's US warehouse.
 Run by **Chambelli**, the operations agent on [agent.getservices.ai](https://agent.getservices.ai) that also runs the affiliate engine and the Amazon store.
 
 ## How it works
@@ -27,7 +27,7 @@ Four packets rotate on their own schedule:
 | ☀️ Summer | May 15 |
 | 🍂 Fall | Aug 15 |
 
-- **Clearance** always shows 24 trending, designer-look styles priced at (CJ cost + delivery + tax) × **1.20** (20% profit). Change the count or hand-pick styles in `data/config.json` → `clearance`.
+- **Clearance** always shows 300 hand-picked trending, designer-look styles (listed in `data/config.json` → `clearance.ids`) priced at (CJ cost + delivery + tax) × **1.20** (20% profit). Change the count or hand-pick styles in `data/config.json` → `clearance`.
 - The outgoing packet also moves to **Clearance** (25% off) for 4 weeks.
 - If a packet has no products yet, the newest packet that has products stays live.
 - Products with `"packet": "core"` stay live all year.
@@ -53,7 +53,7 @@ Help: [Cloudflare Pages Git integration](https://developers.cloudflare.com/pages
 <div data-shopdress-carousel></div>
 <script src="https://shopdress.us/embed/carousel.js" async></script>
 ```
-Options: `data-dept="women|men|kids|shoes|active"`, `data-count="12"`, `data-title="..."`.
+Options: `data-dept="women|intimates|men|kids|shoes|active|accessories"`, `data-count="12"`, `data-title="..."`.
 Every click is tagged `utm_source=<site>&utm_medium=carousel`, so traffic from each site shows up in analytics.
 
 ## Payments (Stripe)

@@ -36,6 +36,14 @@
     }
   });
   document.addEventListener('change',function(ev){var q=ev.target.getAttribute&&ev.target.getAttribute('data-q');if(q===null||q===undefined)return;var c=load();c[+q].qty=Math.max(1,parseInt(ev.target.value)||1);save(c);renderCart()});
+  /* "Show more styles": reveal the next batch of cards on long department/Clearance pages */
+  document.addEventListener('click',function(ev){
+    var m=ev.target.closest('[data-more]');if(!m)return;
+    var row=m.parentNode,g=row.previousElementSibling,step=+g.getAttribute('data-step')||48;
+    var hid=g.querySelectorAll('.card.more');for(var i=0;i<Math.min(step,hid.length);i++)hid[i].classList.remove('more');
+    var left=g.querySelectorAll('.card.more').length,all=g.querySelectorAll('.card').length;
+    row.querySelector('[data-shown]').textContent='Showing '+(all-left)+' of '+all;if(!left)m.remove();
+  });
   if(document.getElementById('order-done'))save([]); /* paid: empty the cart */
   count();renderCart();
 })();

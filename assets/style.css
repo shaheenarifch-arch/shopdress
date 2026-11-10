@@ -14,7 +14,7 @@ a{color:var(--ink)}img{max-width:100%;display:block}
 .btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;border:2px solid #fff}.btn:hover{filter:brightness(.95)}
 h2{font-size:24px;margin:30px 0 14px}
-.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.tile{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--soft)}
 .tile img{width:100%;height:100%;object-fit:cover}.tile span{position:absolute;left:10px;bottom:10px;background:#fff;padding:5px 12px;border-radius:999px;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 .card{text-decoration:none}.card .img{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--soft)}
@@ -33,4 +33,5 @@ label{display:block;font-weight:700;margin-top:14px}select,input{display:block;w
 .cart-row button{background:none;border:0;color:var(--mute);cursor:pointer}.qty{width:64px}.total{font-size:20px;text-align:right;margin:16px 0}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600}
 .ftr{background:var(--soft);margin-top:50px;padding:34px 0 10px}.ftr-in{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px}.ftr a{display:block;color:var(--mute);text-decoration:none;margin:4px 0}.ftr a.logo{color:var(--ink)}.ftr h4{margin:0 0 6px}.copy{color:var(--mute);font-size:13px}
+.grid .card.more{display:none}.more-row{text-align:center;margin:22px 0}.btn.ghost-dark{background:#fff;color:var(--ink);border:2px solid var(--ink)}
 @media(max-width:760px){.tiles{grid-template-columns:repeat(3,1fr)}.pd-grid,.why,.ftr-in{grid-template-columns:1fr}.hdr-in{gap:10px}.logo{font-size:20px}.grid{grid-template-columns:repeat(2,1fr)}}

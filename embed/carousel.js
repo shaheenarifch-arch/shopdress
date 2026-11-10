@@ -6,7 +6,7 @@
  *   <script src="https://shopdress.us/embed/carousel.js" async></script>
  *
  * Options (all optional, as attributes on the div):
- *   data-dept="women|men|kids|shoes|active"  show one department only
+ *   data-dept="women|intimates|men|kids|shoes|active|accessories"  show one department only
  *   data-count="12"                          how many products (default 12, max 30)
  *   data-title="Shop the Winter collection"  heading text
  *
