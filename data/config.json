@@ -32,7 +32,11 @@
     { "id": "active", "name": "Active" }
   ],
   "checkout": {
-    "endpoint": "",
-    "_help": "URL of the Chambelli checkout API that creates a Stripe Checkout session (POST {items:[{id,qty,size,color}]}, returns {url}). Empty = checkout shows 'opening soon' and collects an order request by email."
+    "endpoint": "/api/checkout",
+    "_help": "URL of the checkout API that creates a Stripe Checkout session (POST {items:[{id,qty,size,color}]}, returns {url}). /api/checkout = functions/api/checkout.js on this site. Empty = checkout shows 'opening soon' and collects an order request by email.",
+    "shipping_flat": 5.99,
+    "_shipping_help": "Shipping charged at checkout when the order is under pricing.free_shipping_over. Set to 0 for free shipping on every order.",
+    "stripe_tax": false,
+    "_tax_help": "true = Stripe Tax works out US sales tax at checkout. Turn on Stripe Tax first (https://dashboard.stripe.com/tax) or checkout will fail."
   }
 }

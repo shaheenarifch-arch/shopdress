@@ -36,5 +36,6 @@
     }
   });
   document.addEventListener('change',function(ev){var q=ev.target.getAttribute&&ev.target.getAttribute('data-q');if(q===null||q===undefined)return;var c=load();c[+q].qty=Math.max(1,parseInt(ev.target.value)||1);save(c);renderCart()});
+  if(document.getElementById('order-done'))save([]); /* paid: empty the cart */
   count();renderCart();
 })();

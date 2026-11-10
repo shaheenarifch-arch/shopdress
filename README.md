@@ -55,6 +55,25 @@ Help: [Cloudflare Pages Git integration](https://developers.cloudflare.com/pages
 Options: `data-dept="women|men|kids|shoes|active"`, `data-count="12"`, `data-title="..."`.
 Every click is tagged `utm_source=<site>&utm_medium=carousel`, so traffic from each site shows up in analytics.
 
+## Payments (Stripe)
+Card checkout runs on this site as Cloudflare Pages Functions (no server to manage):
+
+| Piece | File | What it does |
+|---|---|---|
+| Checkout | [`functions/api/checkout.js`](functions/api/checkout.js) | Cart → Stripe Checkout page. Prices come from `public/data/prices.json` (written by the build), never from the browser |
+| Webhook | [`functions/api/stripe-webhook.js`](functions/api/stripe-webhook.js) | Checks Stripe's signature, then sends each paid order (items, size, color, CJ id, address) to Chambelli |
+| Thank-you page | `order/success.html` (built by `scripts/build.py`) | Where buyers land after paying; empties the cart |
+
+**Settings** in `data/config.json` → `checkout`: `shipping_flat` (charged under the free-shipping amount; 0 = always free) and `stripe_tax` (true = Stripe works out sales tax; [turn on Stripe Tax](https://dashboard.stripe.com/tax) first).
+
+**One-time setup** (test mode first, then repeat with live keys):
+1. Copy the secret key from [Stripe → API keys](https://dashboard.stripe.com/test/apikeys).
+2. In [Cloudflare](https://dash.cloudflare.com/) → Workers & Pages → **shopdress** → Settings → **Variables and Secrets**, add `STRIPE_SECRET_KEY` (type: Secret) for Production and Preview.
+3. In [Stripe → Webhooks](https://dashboard.stripe.com/test/webhooks), add the endpoint `https://shopdress.us/api/stripe-webhook` with the event `checkout.session.completed`. Copy its signing secret (`whsec_…`) into Cloudflare as `STRIPE_WEBHOOK_SECRET`.
+4. Optional: `CHAMBELLI_ORDER_URL` (and `CHAMBELLI_TOKEN`) so paid orders go straight to Chambelli. Without it, orders are still in [Stripe → Payments](https://dashboard.stripe.com/payments).
+5. Redeploy, then pay with the test card `4242 4242 4242 4242` (any future date, any CVC). [Stripe test cards](https://docs.stripe.com/testing)
+
+Help: [Pages Functions](https://developers.cloudflare.com/pages/functions/) · [Pages secrets](https://developers.cloudflare.com/pages/functions/bindings/#environment-variables) · [Stripe Checkout](https://docs.stripe.com/payments/checkout) · [Stripe webhooks](https://docs.stripe.com/webhooks)
+
 ## Still to connect
-- **Checkout:** set `checkout.endpoint` in `data/config.json` to Chambelli's Stripe checkout API. Until then, the cart collects orders by email.
-- **CJ API key:** live stock, per-variant prices and real freight quotes.
+- **CJ API key:** live stock, per-variant prices and real freight quotes. Until then, "From $X" items are charged the From price, and orders that include one are marked `needs_variant_check` for Chambelli.
