@@ -13,7 +13,9 @@
     "_tax_help": "6.25% = Massachusetts sales tax rate, built into the price as a cost buffer. Sales tax owed by the buyer is still worked out at checkout.",
     "delivery_usd": { "l": 4.50, "m": 5.95, "h": 7.95 },
     "_delivery_help": "Estimated CJ US-warehouse delivery by weight class: l = light (leggings, hats, gloves), m = medium (tops, sweaters, hoodies), h = heavy (coats, sets, shoes). Chambelli replaces these with the real CJ freight quote once the CJ API key is set. Items CJ ships free use 0.",
-    "free_shipping_over": 49
+    "free_shipping_over": 49,
+    "clearance_markup": 0.20,
+    "_clearance_help": "Clearance price = (CJ cost + US delivery + tax) x (1 + clearance_markup), rounded up to .99. 0.20 = 20% profit. Used for all-year clearance items (packet \"clearance\") and for last season's items after a season switch."
   },
   "seasons": [
     { "id": "winter", "name": "Winter", "live_from": "11-15", "emoji": "❄️", "headline": "Winter Warm-Up", "sub": "Cozy coats, knits and fleece. All under $40." },
@@ -21,9 +23,8 @@
     { "id": "summer", "name": "Summer", "live_from": "05-15", "emoji": "☀️", "headline": "Summer Steals", "sub": "Sundresses, tees, shorts and sandals." },
     { "id": "fall", "name": "Fall", "live_from": "08-15", "emoji": "🍂", "headline": "Fall Favorites", "sub": "Flannels, denim jackets, joggers and boots." }
   ],
-  "_seasons_help": "A packet goes live on its live_from date (month-day). The previous packet becomes Clearance (25% off) for clearance_weeks. If the live packet has no products yet, the newest packet that has products stays live.",
+  "_seasons_help": "A packet goes live on its live_from date (month-day). The previous packet moves to Clearance (clearance_markup price) for clearance_weeks. Products with packet \"clearance\" are on Clearance all year. If the live packet has no products yet, the newest packet that has products stays live.",
   "clearance_weeks": 4,
-  "clearance_discount": 0.25,
   "departments": [
     { "id": "women", "name": "Women" },
     { "id": "men", "name": "Men" },
