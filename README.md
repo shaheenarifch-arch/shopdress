@@ -40,7 +40,7 @@ python3 -m http.server -d public 8080        # open http://localhost:8080
 ```
 
 ## Deploy (Cloudflare Pages)
-1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**, then pick `shaheenarifch-arch/shopdress`.
+1. ✅ Done: Pages project **shopdress** ([shopdress.pages.dev](https://shopdress.pages.dev)) is connected to this repo, with `main` as the production branch.
 2. Build command: `python3 scripts/build.py`. Output directory: `public`.
 3. **Custom domains** → add `shopdress.us` and `www.shopdress.us`.
 4. Pages project → **Settings → Builds → Deploy hooks**: create one. Add it to this repo as the secret `CF_PAGES_DEPLOY_HOOK` (Settings → Secrets → Actions), so [the daily rebuild](.github/workflows/daily-rebuild.yml) switches seasons automatically.
