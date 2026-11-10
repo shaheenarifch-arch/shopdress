@@ -55,6 +55,17 @@
     var left=g.querySelectorAll('.card.more').length,all=g.querySelectorAll('.card').length;
     row.querySelector('[data-shown]').textContent='Showing '+(all-left)+' of '+all;if(!left)m.remove();
   });
+  /* phone buy bar (product pages): hides while the main Add to cart button is on screen.
+     If a size hasn't been picked yet, it scrolls up to the Size box first instead of guessing one. */
+  var bar=document.querySelector('[data-buybar]'),main=document.querySelector('.pd-info [data-add]'),sz=document.getElementById('size'),picked=!sz||sz.options.length<2;
+  if(bar&&main){
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){bar.classList.toggle('off',en[0].isIntersecting)}).observe(main);
+    if(sz)sz.addEventListener('change',function(){picked=true;var l=bar.querySelector('[data-buybar-size]');if(l)l.textContent='Size: '+sz.value});
+    bar.querySelector('[data-buy]').addEventListener('click',function(){
+      if(!picked){sz.scrollIntoView({behavior:'smooth',block:'center'});sz.focus();toast('Pick your size first');return}
+      main.click();
+    });
+  }
   if(document.getElementById('order-done'))save([]); /* paid: empty the cart */
   count();renderCart();
 })();
