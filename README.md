@@ -56,6 +56,16 @@ Help: [Cloudflare Pages Git integration](https://developers.cloudflare.com/pages
 Options: `data-dept="women|men|kids|shoes|active"`, `data-count="12"`, `data-title="..."`.
 Every click is tagged `utm_source=<site>&utm_medium=carousel`, so traffic from each site shows up in analytics.
 
+## SEO & AI files (built automatically)
+
+| File | What it does |
+|---|---|
+| [`/robots.txt`](https://shopdress.us/robots.txt) | Lets search engines and AI assistants crawl the shop, keeps the cart and order pages out, and points to the sitemap and llms.txt |
+| [`/sitemap.xml`](https://shopdress.us/sitemap.xml) | Every page with today's build date, so Google and Bing re-crawl after each season change |
+| [`/llms.txt`](https://shopdress.us/llms.txt) | Plain-language store summary for AI assistants (ChatGPT, Claude, Perplexity): departments, trending and clearance products with prices, shipping and returns |
+
+After the first deploy, submit the sitemap in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters). Help: [robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro) · [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview) · [llms.txt](https://llmstxt.org)
+
 ## Payments (Stripe)
 Card checkout runs on this site as Cloudflare Pages Functions (no server to manage):
 
