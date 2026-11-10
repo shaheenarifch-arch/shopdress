@@ -84,6 +84,16 @@ export async function onRequestPost({ request, env }) {
   };
   order.needs_variant_check = order.items.some((i) => i.variant_check);
 
+  // Newsletter welcome code used: switch it off so it works only once (made by functions/api/subscribe.js)
+  if (s.metadata && s.metadata.promo_id) {
+    order.welcome_code = s.metadata.promo_code;
+    await fetch(`https://api.stripe.com/v1/promotion_codes/${encodeURIComponent(s.metadata.promo_id)}`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Content-Type": "application/x-www-form-urlencoded" },
+      body: "active=false",
+    }).catch((e) => console.log("Could not switch off welcome code", s.metadata.promo_id, e.message));
+  }
+
   if (!env.CHAMBELLI_ORDER_URL) {
     // Order is still safe in Stripe (Payments list). Chambelli can pull it later.
     console.log("ShopDress order (CHAMBELLI_ORDER_URL not set)", s.id);

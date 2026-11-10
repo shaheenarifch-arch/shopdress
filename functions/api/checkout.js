@@ -1,5 +1,7 @@
 // POST /api/checkout  ->  creates a Stripe Checkout Session and returns {url}
-// Body: {items:[{id, qty, size, color}]}  (sent by assets/app.js from the cart page)
+// Body: {items:[{id, qty, size, color}], code}  (sent by assets/app.js from the cart page)
+// code = optional one-use newsletter welcome code (WELCOME-XXXXXX, made by functions/api/subscribe.js).
+//        It takes welcome_percent off every item except Clearance items.
 // Prices are NEVER taken from the browser: they are looked up in /data/prices.json,
 // which scripts/build.py writes from data/products.json + data/config.json.
 // Needs the Cloudflare Pages secret STRIPE_SECRET_KEY. Setup help: README.md > "Payments (Stripe)".
@@ -31,6 +33,20 @@ function form(obj, prefix, out) {
   return out;
 }
 
+// Looks up a newsletter welcome code in Stripe. Returns {id, percent} or null if unknown or already used.
+async function welcomeCode(env, raw) {
+  const code = clean(raw, 40).toUpperCase();
+  if (!/^WELCOME-[A-Z0-9]{4,12}$/.test(code)) return null;
+  const res = await fetch(`https://api.stripe.com/v1/promotion_codes?code=${encodeURIComponent(code)}&active=true&limit=1`, {
+    headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` },
+  });
+  if (!res.ok) return null;
+  const pc = ((await res.json()).data || [])[0];
+  if (!pc || !(pc.metadata && pc.metadata.sd_welcome)) return null;
+  if (pc.max_redemptions && pc.times_redeemed >= pc.max_redemptions) return null;
+  return { id: pc.id, code, percent: parseFloat(pc.metadata.sd_welcome) || 0 };
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env.STRIPE_SECRET_KEY) {
     return json({ error: "Checkout is not set up yet (STRIPE_SECRET_KEY missing)." }, 503);
@@ -48,7 +64,14 @@ export async function onRequestPost({ request, env }) {
   const prices = cat.items || {};
   const co = cat.checkout || {};
 
+  let promo = null;
+  if (body.code) {
+    promo = await welcomeCode(env, body.code);
+    if (!promo) return json({ error: "That discount code isn't valid or has already been used." }, 400);
+  }
+
   const line_items = [];
+  let discounted = 0;
   let subtotalCents = 0;
   for (const it of items) {
     const p = prices[clean(it.id, 40)];
@@ -56,7 +79,9 @@ export async function onRequestPost({ request, env }) {
     const qty = Math.min(MAX_QTY, Math.max(1, parseInt(it.qty, 10) || 1));
     const size = clean(it.size, 20) || "One size";
     const color = clean(it.color, 40) || "As pictured";
-    const cents = Math.round(p.price * 100);
+    let cents = Math.round(p.price * 100);
+    const off = promo && !p.clearance; // Clearance items are already at cost + 20%: never discounted
+    if (off) { cents = Math.round(cents * (1 - promo.percent / 100)); discounted++; }
     subtotalCents += cents * qty;
     line_items.push({
       quantity: qty,
@@ -64,7 +89,7 @@ export async function onRequestPost({ request, env }) {
         currency: "usd",
         unit_amount: cents,
         product_data: {
-          name: p.name,
+          name: off ? `${p.name} (${promo.percent}% welcome discount)` : p.name,
           description: `Size: ${size} · Color: ${color}`,
           images: p.image ? [p.image] : undefined,
           // Chambelli reads these from the webhook to place the CJ order
@@ -72,6 +97,10 @@ export async function onRequestPost({ request, env }) {
         },
       },
     });
+  }
+
+  if (promo && !discounted) {
+    return json({ error: "Your welcome code works on regular-price items. Clearance items are already at our lowest price." }, 400);
   }
 
   const freeOver = Math.round((co.free_shipping_over || 0) * 100);
@@ -93,7 +122,7 @@ export async function onRequestPost({ request, env }) {
         delivery_estimate: { minimum: { unit: "business_day", value: 5 }, maximum: { unit: "business_day", value: 10 } },
       },
     }],
-    metadata: { store: "shopdress" },
+    metadata: promo ? { store: "shopdress", promo_id: promo.id, promo_code: promo.code } : { store: "shopdress" },
   };
   if (co.stripe_tax) params.automatic_tax = { enabled: true };
 
