@@ -4,7 +4,7 @@
     "name": "ShopDress",
     "domain": "https://shopdress.us",
     "tagline": "Brand-new styles at off-price prices for the whole family",
-    "support_email": "support@shopdress.us",
+    "support_email": "info@shopdress.us",
     "operator": "Chambelli (GetServices.ai)"
   },
   "pricing": {
@@ -16,11 +16,15 @@
     "free_shipping_over": 49
   },
   "seasons": [
-    { "id": "winter", "name": "Winter", "live_from": "11-15", "emoji": "❄️", "headline": "Winter Warm-Up", "sub": "Cozy coats, knits and fleece. All under $40." },
+    { "id": "winter", "name": "Winter", "live_from": "11-15", "emoji": "❄️", "headline": "Winter Warm-Up", "sub": "Cozy coats, knits and fleece. All under $40.",
+      "h1": "Most Affordable Winter Dresses & Clothing Deals for Women, Men and Kids",
+      "question": "Where can I buy affordable winter dresses and discounted clothing for women, men and kids?",
+      "answer": "ShopDress sells brand-new winter dresses, sweaters, coats and hoodies for women, men and kids at off-price prices, most under $40, with free US shipping over $49 and 30-day returns." },
     { "id": "spring", "name": "Spring", "live_from": "02-15", "emoji": "🌸", "headline": "Spring Refresh", "sub": "Light layers, blouses, denim and sneakers." },
     { "id": "summer", "name": "Summer", "live_from": "05-15", "emoji": "☀️", "headline": "Summer Steals", "sub": "Sundresses, tees, shorts and sandals." },
     { "id": "fall", "name": "Fall", "live_from": "08-15", "emoji": "🍂", "headline": "Fall Favorites", "sub": "Flannels, denim jackets, joggers and boots." }
   ],
+  "_seo_help": "Optional per season: h1 = the home page main heading (SEO), question + answer = the question shoppers ask and the one-sentence answer shown under the H1, also given to search engines and AI assistants as a FAQ answer (AEO). Without them the headline is used.",
   "_seasons_help": "A packet goes live on its live_from date (month-day). The previous packet becomes Clearance (25% off) for clearance_weeks. If the live packet has no products yet, the newest packet that has products stays live.",
   "clearance_weeks": 4,
   "clearance_discount": 0.25,
