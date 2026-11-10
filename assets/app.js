@@ -18,7 +18,7 @@
     if(!c.length){box.innerHTML='<p>Your cart is empty. <a href="index.html">Start shopping →</a></p>';return}
     var sub=c.reduce(function(a,i){return a+i.price*i.qty},0);
     box.innerHTML=c.map(function(i,k){return '<div class="cart-row"><img src="'+i.image+'" alt=""><div><b>'+i.name+'</b><div class="hint">Size: '+i.size+' · Color: '+i.color+'</div><button data-rm="'+k+'">Remove</button></div><input class="qty" type="number" min="1" value="'+i.qty+'" data-q="'+k+'"><b>'+money(i.price*i.qty)+'</b></div>'}).join('')+
-      '<div class="total">Subtotal: <b>'+money(sub)+'</b><div class="hint">'+(sub>=window.SD_FREE?'You get free shipping 🎉':'Add '+money(window.SD_FREE-sub)+' more for free shipping')+'</div></div><button class="btn" id="checkout" style="float:right">Checkout</button><div style="clear:both"></div><div id="co-msg" class="hint"></div>';
+      '<div class="total">Subtotal: <b>'+money(sub)+'</b><div class="hint">'+(sub>=window.SD_FREE?'You get free shipping 🎉':'Add '+money(window.SD_FREE-sub)+' more for free shipping')+'</div></div><div class="code-box"><label for="sd-code">Discount code <a class="help" href="help/faq.html#codes">How to get one</a></label><input id="sd-code" placeholder="WELCOME-XXXXXX" autocomplete="off" autocapitalize="characters"><span class="hint">Applied at checkout. Not valid on Clearance items.</span></div><button class="btn" id="checkout" style="float:right">Checkout</button><div style="clear:both"></div><div id="co-msg" class="hint"></div>';
   }
   document.addEventListener('click',function(ev){
     var r=ev.target.closest('[data-rm]');if(r){var c=load();c.splice(+r.getAttribute('data-rm'),1);save(c);renderCart();return}
@@ -26,14 +26,25 @@
       var items=load().map(function(i){return {id:i.id,qty:i.qty,size:i.size,color:i.color}});
       if(window.SD_CHECKOUT){
         ev.target.disabled=true;ev.target.textContent='Opening secure checkout…';
-        fetch(window.SD_CHECKOUT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items})})
-          .then(function(r){return r.json()}).then(function(d){if(d.url)location.href=d.url;else throw 0})
-          .catch(function(){ev.target.disabled=false;ev.target.textContent='Checkout';document.getElementById('co-msg').innerHTML='Checkout is busy. Please try again in a minute or <a href="help/contact.html">contact us</a>.'});
+        fetch(window.SD_CHECKOUT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items,code:((document.getElementById('sd-code')||{}).value||'').trim()})})
+          .then(function(r){return r.json()}).then(function(d){if(d.url)location.href=d.url;else throw d})
+          .catch(function(d){ev.target.disabled=false;ev.target.textContent='Checkout';var m=document.getElementById('co-msg');if(d&&d.error){m.textContent=d.error}else{m.innerHTML='Checkout is busy. Please try again in a minute or <a href="help/contact.html">contact us</a>.'}});
       }else{
         var lines=load().map(function(i){return i.qty+' x '+i.name+' ('+i.size+', '+i.color+') '+money(i.price*i.qty)}).join('%0A');
         document.getElementById('co-msg').innerHTML='Online card checkout opens soon. In the meantime, <a href="mailto:'+window.SD_EMAIL+'?subject=ShopDress%20order&body='+lines+'%0A%0AName:%0AShipping address:">email us your order</a> and we\'ll reply with a secure payment link.';
       }
     }
+  });
+  /* newsletter signup: footer + home forms -> /api/subscribe (functions/api/subscribe.js) */
+  document.addEventListener('submit',function(ev){
+    var f=ev.target.closest('[data-nl]');if(!f)return;ev.preventDefault();
+    var msg=f.querySelector('.nl-msg'),btn=f.querySelector('button'),em=f.email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(em)){msg.textContent='Please enter a valid email address.';return}
+    btn.disabled=true;msg.textContent='Signing you up…';
+    fetch('/api/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,website:f.website.value,src:f.getAttribute('data-nl')})})
+      .then(function(r){return r.json()}).then(function(d){if(d.error)throw d;msg.textContent=d.message||"You're in! Check your inbox.";f.email.value=''})
+      .catch(function(d){msg.textContent=(d&&d.error)||'Signup is busy. Please try again in a minute.'})
+      .then(function(){btn.disabled=false});
   });
   document.addEventListener('change',function(ev){var q=ev.target.getAttribute&&ev.target.getAttribute('data-q');if(q===null||q===undefined)return;var c=load();c[+q].qty=Math.max(1,parseInt(ev.target.value)||1);save(c);renderCart()});
   /* "Show more styles": reveal the next batch of cards on long department/Clearance pages */

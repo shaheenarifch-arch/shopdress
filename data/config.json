@@ -18,13 +18,20 @@
   },
   "seasons": [
     { "id": "winter", "name": "Winter", "live_from": "11-15", "emoji": "❄️", "headline": "Winter Warm-Up", "sub": "Cozy coats, knits and fleece. All under $40.",
+      "title": "Affordable Winter Clothing for Women, Men & Kids",
       "h1": "Most Affordable Winter Dresses & Clothing Deals for Women, Men and Kids",
       "question": "Where can I buy affordable winter dresses and discounted clothing for women, men and kids?",
-      "answer": "ShopDress sells brand-new winter dresses, sweaters, coats and hoodies for women, men and kids at off-price prices, most under $40, with free US shipping over $49 and 30-day returns." },
+      "answer": "ShopDress sells brand-new winter dresses, sweaters, coats and hoodies for women, men and kids at off-price prices, most under $40, with free US shipping over $49 and 30-day returns.",
+      "hero": { "image": "https://images.unsplash.com/photo-1704989974977-8f0983f9d681", "alt": "Model in a winter fur coat posing in the snow",
+                "credit": "Samanta Sokolova", "credit_url": "https://unsplash.com/photos/a-woman-sitting-in-the-snow-wearing-a-fur-coat-G0_PcSqq4C8" } },
     { "id": "spring", "name": "Spring", "live_from": "02-15", "emoji": "🌸", "headline": "Spring Refresh", "sub": "Light layers, blouses, denim and sneakers." },
     { "id": "summer", "name": "Summer", "live_from": "05-15", "emoji": "☀️", "headline": "Summer Steals", "sub": "Sundresses, tees, shorts and sandals." },
     { "id": "fall", "name": "Fall", "live_from": "08-15", "emoji": "🍂", "headline": "Fall Favorites", "sub": "Flannels, denim jackets, joggers and boots." }
   ],
+  "_hero_help": "Each season can have a hero photo: a real model photo from Unsplash (free license, https://unsplash.com/license). Paste the images.unsplash.com/photo-... address as image, plus alt text and the photographer credit. Without one, the hero is plain navy.",
+  "image_cdn": true,
+  "_image_cdn_help": "true = product photos are resized to phone/desktop sizes and sent as WebP by the free wsrv.nl image CDN (https://wsrv.nl/docs/), about 5-10x lighter. If it is ever down, the original CJ photo loads instead. false = always use the original CJ photos.",
+  "_seo_titles_help": "seo_title (departments) and title (seasons) are the page titles Google shows, kept under 60 characters. {season} becomes the live season name. Help: https://developers.google.com/search/docs/appearance/title-link",
   "_seasons_help": "A packet goes live on its live_from date (month-day). The previous packet becomes Clearance (25% off) for clearance_weeks. If the live packet has no products yet, the newest packet that has products stays live.",
   "clearance_weeks": 4,
   "clearance_discount": 0.25,
@@ -36,14 +43,18 @@
     "_help": "Clearance always shows trending, designer-look styles priced at (CJ cost + delivery + tax) x (1 + markup), so 20% profit instead of the usual 40%. Picks = the `count` most-listed CJ items after the first `skip_top` (those stay full price in Trending now). To hand-pick styles instead, list their product ids in `ids`. Last season's packet still joins Clearance at 25% off for clearance_weeks."
   },
   "departments": [
-    { "id": "women", "name": "Women" },
-    { "id": "intimates", "name": "Intimates" },
-    { "id": "men", "name": "Men" },
-    { "id": "kids", "name": "Kids" },
-    { "id": "shoes", "name": "Shoes" },
-    { "id": "active", "name": "Active" },
-    { "id": "accessories", "name": "Accessories" }
+    { "id": "women", "name": "Women", "seo_title": "Women's {season} Clothing & Dresses on Sale" },
+    { "id": "intimates", "name": "Intimates", "seo_title": "Women's Intimates & Loungewear on Sale" },
+    { "id": "men", "name": "Men", "seo_title": "Men's {season} Clothing on Sale" },
+    { "id": "kids", "name": "Kids", "seo_title": "Kids' {season} Clothes on Sale" },
+    { "id": "shoes", "name": "Shoes", "seo_title": "{season} Shoes & Boots on Sale" },
+    { "id": "active", "name": "Active", "seo_title": "{season} Activewear on Sale" },
+    { "id": "accessories", "name": "Accessories", "seo_title": "{season} Accessories: Bags, Hats & Scarves on Sale" }
   ],
+  "newsletter": {
+    "welcome_percent": 10,
+    "_help": "Newsletter signup forms (footer of every page + home page) add subscribers to Brevo and email them a one-use WELCOME-XXXXXX code for this % off their first order. Clearance items are never discounted. 0 = no welcome discount. Setup: README.md > Newsletter (Brevo)."
+  },
   "checkout": {
     "endpoint": "/api/checkout",
     "_help": "URL of the checkout API that creates a Stripe Checkout session (POST {items:[{id,qty,size,color}]}, returns {url}). /api/checkout = functions/api/checkout.js on this site. Empty = checkout shows 'opening soon' and collects an order request by email.",
