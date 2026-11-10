@@ -28,6 +28,13 @@
   "_seasons_help": "A packet goes live on its live_from date (month-day). The previous packet becomes Clearance (25% off) for clearance_weeks. If the live packet has no products yet, the newest packet that has products stays live.",
   "clearance_weeks": 4,
   "clearance_discount": 0.25,
+  "clearance": {
+    "count": 24,
+    "markup": 0.20,
+    "skip_top": 12,
+    "ids": [],
+    "_help": "Clearance always shows trending, designer-look styles priced at (CJ cost + delivery + tax) x (1 + markup), so 20% profit instead of the usual 40%. Picks = the `count` most-listed CJ items after the first `skip_top` (those stay full price in Trending now). To hand-pick styles instead, list their product ids in `ids`. Last season's packet still joins Clearance at 25% off for clearance_weeks."
+  },
   "departments": [
     { "id": "women", "name": "Women" },
     { "id": "men", "name": "Men" },

@@ -27,7 +27,8 @@ Four packets rotate on their own schedule:
 | ☀️ Summer | May 15 |
 | 🍂 Fall | Aug 15 |
 
-- The outgoing packet moves to **Clearance** (25% off) for 4 weeks.
+- **Clearance** always shows 24 trending, designer-look styles priced at (CJ cost + delivery + tax) × **1.20** (20% profit). Change the count or hand-pick styles in `data/config.json` → `clearance`.
+- The outgoing packet also moves to **Clearance** (25% off) for 4 weeks.
 - If a packet has no products yet, the newest packet that has products stays live.
 - Products with `"packet": "core"` stay live all year.
 - Winter is ready now (57 products). Spring, Summer and Fall get filled before their dates.
