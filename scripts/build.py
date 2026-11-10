@@ -187,18 +187,26 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 </body></html>"""
 
 
-def card(p, up, clearance=False):
+def card(p, up, clearance=False, hidden=False):
     clearance = clearance or p["id"] in PICKS
     price = price_of(p)
     now = clearance_price(p) if clearance else price
     was = f'<s>${price:.2f}</s> ' if clearance else ""
-    return f"""<a class="card" href="{up}p/{p['id']}.html">
+    return f"""<a class="card{' more' if hidden else ''}" href="{up}p/{p['id']}.html">
 <div class="img">{img(p['image'], 600, f'alt="{e(p["name"])}" loading="lazy" width="300" height="400"')}{'<span class="tag">Clearance</span>' if clearance else ''}</div>
 <div class="nm">{e(p['name'])}</div><div class="pr">{was}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div></a>"""
 
 
+PAGE_SIZE = 48  # cards shown per page on department and Clearance pages; "Show more" reveals the next batch
+
+
 def grid(items, up, clearance=False):
-    return '<div class="grid">' + "".join(card(p, up, clearance) for p in items) + "</div>"
+    cards = "".join(card(p, up, clearance, i >= PAGE_SIZE) for i, p in enumerate(items))
+    if len(items) <= PAGE_SIZE:
+        return '<div class="grid">' + cards + "</div>"
+    return (f'<div class="grid paged" data-step="{PAGE_SIZE}">' + cards + "</div>"
+            f'<p class="more-row"><button class="btn ghost-dark" data-more>Show more styles</button> '
+            f'<span class="hint" data-shown>Showing {PAGE_SIZE} of {len(items)}</span></p>')
 
 
 SIZES = {
@@ -208,7 +216,9 @@ SIZES = {
 
 
 def sizes_for(p):
-    if p["weight"] == "l" and p["dept"] != "active":
+    if p["dept"] == "accessories":
+        return ["One size"]
+    if p["weight"] == "l" and p["dept"] not in ("active", "intimates"):
         return ["One size"]
     return SIZES.get(p["dept"], ["S", "M", "L", "XL", "2XL", "3XL"])
 

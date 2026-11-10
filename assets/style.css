@@ -19,7 +19,7 @@ a{color:var(--ink)}img{max-width:100%;display:block}
 .btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
 .btn.ghost{background:transparent;border:2px solid #fff}.btn:hover{filter:brightness(.95)}
 h2{font-size:24px;margin:30px 0 14px}
-.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.tile{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--soft)}
 .tile img{width:100%;height:100%;object-fit:cover}.tile span{position:absolute;left:10px;bottom:10px;background:#fff;padding:5px 12px;border-radius:999px;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
 .card{text-decoration:none}.card .img{position:relative;aspect-ratio:3/4;border-radius:var(--r);overflow:hidden;background:var(--soft)}
@@ -42,6 +42,7 @@ label{display:block;font-weight:700;margin-top:14px}select,input{display:block;w
 .nl-row{display:flex;gap:8px;margin-top:8px;max-width:520px}.nl-row input{margin:0;flex:1;font-size:16px}.nl-row .btn{white-space:nowrap}.nl .nl-msg{color:#ffd3d6;min-height:1em}
 .nl-hero .nl{margin:36px 0 0;padding:28px}.nl-hero .nl-t{font-size:26px}.hp,.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .code-box{max-width:340px;margin:6px 0 14px auto}.code-box input{text-transform:uppercase}
+.grid .card.more{display:none}.more-row{text-align:center;margin:22px 0}.btn.ghost-dark{background:#fff;color:var(--ink);border:2px solid var(--ink)}
 @media(max-width:760px){.nl-row{flex-direction:column}.nl-row .btn{width:100%}
 
 .hdr-in{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:4px;row-gap:4px}.nav{order:3;flex-basis:100%;gap:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav::-webkit-scrollbar{display:none}.nav a{padding:8px 10px}.cart-link{margin-left:auto}
