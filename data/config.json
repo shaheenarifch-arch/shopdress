@@ -49,7 +49,7 @@
     { "id": "kids", "name": "Kids", "seo_title": "Kids' {season} Clothes on Sale" },
     { "id": "shoes", "name": "Shoes", "seo_title": "{season} Shoes & Boots on Sale" },
     { "id": "active", "name": "Active", "seo_title": "{season} Activewear on Sale" },
-    { "id": "accessories", "name": "Accessories", "seo_title": "{season} Accessories: Bags, Hats & Scarves on Sale" }
+    { "id": "accessories", "name": "Accessories", "seo_title": "{season} Bags, Hats & Scarves on Sale" }
   ],
   "newsletter": {
     "welcome_percent": 10,
