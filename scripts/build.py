@@ -36,21 +36,24 @@ def has_range(p):
     return bool(p.get("cost_max")) and p["cost_max"] > p["cost"] * 1.1
 
 
-def price_of(p, markup=None):
+def price_of(p, markup=None, cost=None):
     delivery = 0.0 if p.get("cj_free_delivery") else PR["delivery_usd"][p["weight"]]
-    base = (p["cost"] + delivery) * (1 + PR["tax_rate"]) * (1 + (PR["markup"] if markup is None else markup))
+    base = ((p["cost"] if cost is None else cost) + delivery) * (1 + PR["tax_rate"]) * (1 + (PR["markup"] if markup is None else markup))
     return round(to_99(base), 2)
 
 
 def clearance_price(p):
-    """Clearance = same formula with the lower clearance markup (20% profit by default)."""
-    return min(price_of(p), price_of(p, PR["clearance_markup"]))
+    """Clearance = same formula with the lower clearance markup (20% profit by default).
+    Items whose CJ variants cost different amounts are priced from the MOST expensive
+    variant, so every size/color still makes the clearance profit (one flat price, no "From")."""
+    top = max(p["cost"], p.get("cost_max") or 0)
+    return price_of(p, PR["clearance_markup"], top)
 
 
 def show_was(p):
     """Strike-through 'was' price only for items really sold at full price before
     (last season's packet). All-year clearance items were never sold higher."""
-    return p["packet"] != "clearance"
+    return p["packet"] != "clearance" and clearance_price(p) < price_of(p)
 
 
 # ---------- seasons ----------
@@ -126,7 +129,7 @@ def card(p, up, clearance=False):
     was = f'<s>${price:.2f}</s> ' if clearance and show_was(p) else ""
     return f"""<a class="card" href="{up}p/{p['id']}.html">
 <div class="img"><img src="{e(p['image'])}" alt="{e(p['name'])}" loading="lazy">{'<span class="tag">Clearance</span>' if clearance else ''}</div>
-<div class="nm">{e(p['name'])}</div><div class="pr">{was}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div></a>"""
+<div class="nm">{e(p['name'])}</div><div class="pr">{was}{'From ' if has_range(p) and not clearance else ''}<b>${now:.2f}</b></div></a>"""
 
 
 def grid(items, up, clearance=False):
@@ -162,8 +165,8 @@ def product_page(p, clearance=False):
 <div class="pd-img"><img src="{e(p['image'])}" alt="{e(p['name'])}"></div>
 <div class="pd-info">
 <h1>{e(p['name'])}</h1>
-<div class="pd-price">{f'<s>${price:.2f}</s> ' if clearance and show_was(p) else ''}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div>
-{'<p class="hint">Price depends on the size and color you pick. You&#39;ll see the exact price at checkout before you pay.</p>' if has_range(p) else ''}
+<div class="pd-price">{f'<s>${price:.2f}</s> ' if clearance and show_was(p) else ''}{'From ' if has_range(p) and not clearance else ''}<b>${now:.2f}</b></div>
+{'<p class="hint">Price depends on the size and color you pick. You&#39;ll see the exact price at checkout before you pay.</p>' if has_range(p) and not clearance else ''}
 <p>{e(p['desc'])}</p>
 <label>Size <a class="help" href="../help/size-guide.html">Size guide</a>
 <select id="size">{opts}</select></label>
@@ -303,7 +306,7 @@ def build(today):
     for clr, group in ((False, live_items), (True, clr_items)):
         for p in group:
             prices["items"][p["id"]] = {"name": p["name"], "price": sold_at(p, clr), "image": p["image"],
-                                        "cj_id": p.get("cj_id", ""), "from": has_range(p)}
+                                        "cj_id": p.get("cj_id", ""), "from": has_range(p) and not clr}
     write("data/prices.json", json.dumps(prices, indent=1))
 
     # order confirmation (Stripe sends buyers here after they pay)

@@ -15,7 +15,7 @@
     "_delivery_help": "Estimated CJ US-warehouse delivery by weight class: l = light (leggings, hats, gloves), m = medium (tops, sweaters, hoodies), h = heavy (coats, sets, shoes). Chambelli replaces these with the real CJ freight quote once the CJ API key is set. Items CJ ships free use 0.",
     "free_shipping_over": 49,
     "clearance_markup": 0.20,
-    "_clearance_help": "Clearance price = (CJ cost + US delivery + tax) x (1 + clearance_markup), rounded up to .99. 0.20 = 20% profit. Used for all-year clearance items (packet \"clearance\") and for last season's items after a season switch."
+    "_clearance_help": "Clearance price = (CJ cost + US delivery + tax) x (1 + clearance_markup), rounded up to .99. 0.20 = 20% profit. Items with a CJ variant price range use the top variant cost (one flat price, no From). Used for all-year clearance items (packet \"clearance\") and for last season's items after a season switch."
   },
   "seasons": [
     { "id": "winter", "name": "Winter", "live_from": "11-15", "emoji": "❄️", "headline": "Winter Warm-Up", "sub": "Cozy coats, knits and fleece. All under $40." },
