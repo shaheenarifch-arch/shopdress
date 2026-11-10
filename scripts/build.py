@@ -101,7 +101,7 @@ def page(title, body, desc="", path="", depth=0):
 <main>{body}</main>
 <footer class="ftr"><div class="wrap ftr-in">
 <div><a class="logo" href="{up}index.html">Shop<b>Dress</b></a><p>{e(SITE['tagline'])}.</p></div>
-<div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a></div>
+<div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a><a href="mailto:{SITE['support_email']}">{e(SITE['support_email'])}</a></div>
 <div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}<a href="{up}clearance/">Clearance</a></div>
 <div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a><a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
 </div><p class="wrap copy">© {dt.date.today().year} ShopDress · shopdress.us</p></footer>
@@ -238,17 +238,24 @@ def build(today):
     # home
     tiles = "".join(f'<a class="tile" href="{d["id"]}/"><img src="{e(next((p["image"] for p in live_items if p["dept"] == d["id"]), ""))}" alt="{e(d["name"])}" loading="lazy"><span>{e(d["name"])}</span></a>' for d in DEPTS)
     trend = live_items[:12]
+    h1 = live.get("h1") or live["headline"]
+    answer = live.get("answer") or "Brand-new styles at off-price prices for the whole family."
+    # AEO: the H1 question and its answer as FAQ structured data (matches the visible hero text)
+    faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
+        "@type": "Question", "name": live.get("question") or f"Where can I buy {h1}?",
+        "acceptedAnswer": {"@type": "Answer", "text": answer}}]}
     body = f"""<section class="hero"><div class="wrap">
 <p class="kicker">{live['emoji']} New {e(live['name'])} collection</p>
-<h1>{e(live['headline'])}</h1><p>{e(live['sub'])} Brand-new styles at off-price prices for the whole family.</p>
+<h1>{e(h1)}</h1><p><b>{e(live['headline'])}:</b> {e(answer if live.get("answer") else live['sub'] + " " + answer)}</p>
 <a class="btn" href="women/">Shop Women</a> <a class="btn ghost" href="men/">Shop Men</a></div></section>
 <section class="wrap"><h2>Shop by department</h2><div class="tiles">{tiles}</div></section>
 <section class="wrap"><h2>Trending now</h2>{grid(trend, '')}</section>
 {f'<section class="wrap"><h2>Clearance: last chance on {e(clearance["name"])}</h2>{grid(clr_items[:8], "", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
 <section class="wrap why"><div><b>🚚 US warehouse</b><p>Ships fast from inside the US. <a href="help/shipping.html">Shipping help</a></p></div>
 <div><b>↩️ 30-day returns</b><p>Not right? Send it back. <a href="help/returns.html">How returns work</a></p></div>
-<div><b>🔄 New every season</b><p>Fresh styles four times a year. <a href="help/faq.html">FAQ</a></p></div></section>"""
-    write("index.html", page(f"ShopDress | {live['headline']}: off-price clothing for the family", body, SITE["tagline"]))
+<div><b>🔄 New every season</b><p>Fresh styles four times a year. <a href="help/faq.html">FAQ</a></p></div></section>
+<script type="application/ld+json">{json.dumps(faq)}</script>"""
+    write("index.html", page(f"{h1} | ShopDress", body, answer))
 
     # departments
     for d in DEPTS:
