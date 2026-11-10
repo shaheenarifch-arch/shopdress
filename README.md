@@ -56,6 +56,27 @@ Help: [Cloudflare Pages Git integration](https://developers.cloudflare.com/pages
 Options: `data-dept="women|men|kids|shoes|active"`, `data-count="12"`, `data-title="..."`.
 Every click is tagged `utm_source=<site>&utm_medium=carousel`, so traffic from each site shows up in analytics.
 
+## Newsletter (Brevo)
+
+Signup forms sit on the home page and in the footer of every page. New subscribers are added to your Brevo list and get a welcome email with a **one-use `WELCOME-XXXXXX` code for 10% off** their first order (regular-price items only; Clearance is never discounted). The code is entered in the cart and switched off in Stripe after it's used.
+
+| Piece | File |
+|---|---|
+| Signup API | `functions/api/subscribe.js` (Brevo contact + Stripe one-use code + welcome email) |
+| Discount at checkout | `functions/api/checkout.js` (checks the code, takes 10% off non-clearance items) |
+| Code switched off after use | `functions/api/stripe-webhook.js` |
+| Discount % | `data/config.json` → `newsletter.welcome_percent` (0 = no welcome code) |
+
+One-time setup:
+1. Create a free account at [Brevo](https://www.brevo.com/) (300 emails/day free).
+2. Brevo → Senders, domains & dedicated IPs → **Domains**: add `shopdress.us` and add the DNS records it shows in Cloudflare DNS, then add the sender `info@shopdress.us`. Help: [Authenticate your domain](https://help.brevo.com/hc/en-us/articles/12163873383186)
+3. Brevo → Contacts → **Lists**: create a list called "ShopDress newsletter" and note its ID number.
+4. Brevo → Contacts → Settings → **Contact attributes**: add a text attribute `SOURCE` (shows whether people signed up on the home page or footer).
+5. Brevo → SMTP & API → **API keys**: create a key.
+6. Cloudflare → Workers & Pages → shopdress → Settings → Variables and Secrets: add `BREVO_API_KEY` (Secret) and `BREVO_LIST_ID` (the list number) for Production and Preview, then redeploy.
+
+Sending newsletters: Brevo → **Campaigns** → create an email to the "ShopDress newsletter" list. Brevo adds the unsubscribe link automatically. Help: [Create an email campaign](https://help.brevo.com/hc/en-us/articles/360019787120)
+
 ## Payments (Stripe)
 Card checkout runs on this site as Cloudflare Pages Functions (no server to manage):
 

@@ -49,6 +49,10 @@
     { "id": "shoes", "name": "Shoes", "seo_title": "{season} Shoes & Boots on Sale" },
     { "id": "active", "name": "Active", "seo_title": "{season} Activewear on Sale" }
   ],
+  "newsletter": {
+    "welcome_percent": 10,
+    "_help": "Newsletter signup forms (footer of every page + home page) add subscribers to Brevo and email them a one-use WELCOME-XXXXXX code for this % off their first order. Clearance items are never discounted. 0 = no welcome discount. Setup: README.md > Newsletter (Brevo)."
+  },
   "checkout": {
     "endpoint": "/api/checkout",
     "_help": "URL of the checkout API that creates a Stripe Checkout session (POST {items:[{id,qty,size,color}]}, returns {url}). /api/checkout = functions/api/checkout.js on this site. Empty = checkout shows 'opening soon' and collects an order request by email.",
