@@ -13,6 +13,7 @@ import datetime as dt
 import html
 import json
 import math
+import re
 import os
 import shutil
 import sys
@@ -148,6 +149,45 @@ def fit(text, n=160):
     return text if len(text) <= n else text[:n - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
+# ---------- ATLAS (app.getservices.ai) publishing ----------
+# ATLAS's GitHub connection commits three kinds of files to this repo:
+#   blog/<slug>.html   finished blog posts (served at shopdress.us/blog/...)
+#   sitemap.xml        repo-root sitemap where ATLAS adds each new post's URL
+#   <key>.txt          IndexNow key file (lets ATLAS ping Bing/Yandex about new posts)
+# The site is generated into public/, so the build copies these in and merges the
+# blog URLs into the real sitemap. Help: README.md > "ATLAS blog publishing".
+HAS_BLOG = os.path.isdir(os.path.join(ROOT, "blog")) and any(n.endswith(".html") and n != "index.html" for n in os.listdir(os.path.join(ROOT, "blog")))
+INDEXNOW_KEY = re.compile(r"^[A-Za-z0-9-]{8,128}\.txt$")
+
+
+def atlas_files():
+    """Copy ATLAS blog posts and the IndexNow key into public/. Returns [(url_path, title)] of posts."""
+    posts = []
+    blog = os.path.join(ROOT, "blog")
+    if os.path.isdir(blog):
+        shutil.copytree(blog, os.path.join(OUT, "blog"), dirs_exist_ok=True)
+        for name in sorted(os.listdir(blog)):
+            if name.endswith(".html") and name != "index.html":
+                text = open(os.path.join(blog, name), encoding="utf-8", errors="ignore").read()
+                m = re.search(r"<title>(.*?)</title>", text, re.S | re.I)
+                title = html.unescape(m.group(1)).split("|")[0].strip() if m else name[:-5].replace("-", " ").title()
+                posts.append((f"blog/{name}", title, os.path.getmtime(os.path.join(blog, name))))
+    for name in os.listdir(ROOT):
+        if INDEXNOW_KEY.match(name) and name not in ("requirements.txt",):
+            shutil.copy(os.path.join(ROOT, name), os.path.join(OUT, name))
+    posts.sort(key=lambda x: -x[2])
+    return [(u, t) for u, t, _ in posts]
+
+
+def atlas_sitemap_urls():
+    """URLs ATLAS added to the repo-root sitemap.xml (merged into the generated sitemap)."""
+    f = os.path.join(ROOT, "sitemap.xml")
+    if not os.path.exists(f):
+        return []
+    locs = re.findall(r"<loc>\s*(.*?)\s*</loc>", open(f, encoding="utf-8").read())
+    return [l.replace(SITE["domain"] + "/", "", 1) for l in locs if l.startswith(SITE["domain"] + "/") and l != SITE["domain"] + "/"]
+
+
 def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_type="website"):
     up = "../" * depth
     desc = fit(desc or SITE["tagline"])
@@ -181,7 +221,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <div><a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark">SD</span><span>Shop<b>Dress</b></span></a><p>{e(SITE['tagline'])}.</p></div>
 <div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a><a href="mailto:{SITE['support_email']}">{e(SITE['support_email'])}</a></div>
 <div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}<a href="{up}clearance/">Clearance</a></div>
-<div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a><a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
+<div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a>{f'<a href="{up}blog/">Style blog</a>' if HAS_BLOG else ''}<a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
 </div><p class="wrap copy">© {dt.date.today().year} ShopDress · shopdress.us</p></footer>
 <script src="{up}assets/app.js"></script>
 </body></html>"""
@@ -343,6 +383,7 @@ def build(today):
     shutil.copytree(os.path.join(ROOT, "embed"), os.path.join(OUT, "embed"))
     # static/ = files served as-is at the site root (e.g. Google Search Console verification)
     shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
+    posts = atlas_files()
     scheduled, live, clearance = pick_packets(today)
     live_items = sorted([p for p in PRODUCTS if p["packet"] in (live["id"], "core")], key=lambda p: -p["cj_lists"])
     picks = pick_clearance(live_items)
@@ -455,7 +496,14 @@ def build(today):
     write("embed/feed.json", json.dumps(feed, indent=1))
 
     # seo
+    # blog index (only once ATLAS has published a post)
+    if posts and not os.path.exists(os.path.join(ROOT, "blog", "index.html")):
+        lis = "".join(f'<li><a href="../{u}">{e(t)}</a></li>' for u, t in posts)
+        write("blog/index.html", page("Style Blog: Fashion Tips & Deals | ShopDress",
+              f'<div class="wrap help"><h1>ShopDress Style Blog</h1><p class="hint">Outfit ideas, size help and deal guides from the ShopDress team.</p><ul class="posts">{lis}</ul></div>',
+              "Outfit ideas, sizing help and off-price fashion guides for women, men and kids from the ShopDress team.", "blog/", 1))
     urls = ["", "clearance/"] + [d["id"] + "/" for d in DEPTS] + list(dict.fromkeys(f"p/{p['id']}.html" for p in live_items + clr_items)) + [f"help/{s}.html" for s in HELP]
+    urls = list(dict.fromkeys(urls + (["blog/"] if posts else []) + [u for u, _ in posts] + atlas_sitemap_urls()))
     # sitemap: lastmod = build date, so Google and Bing re-crawl after each season change
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE['domain']}/{u}</loc><lastmod>{today.isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     # robots: search engines and AI assistants may crawl the shop; cart and order pages stay out
@@ -477,6 +525,7 @@ def build(today):
             f"- [Clearance]({SITE['domain']}/clearance/): trending styles at our lowest prices", "",
             "## Trending now", *[line(p) for p in trend], "",
             "## On clearance", *[line(p, True) for p in clr_items[:12]], "",
+*(["## Style blog", *[f"- [{t}]({SITE['domain']}/{u})" for u, t in posts[:20]], ""] if posts else []),
             "## Help", *[f"- [{t}]({SITE['domain']}/help/{slug}.html)" for slug, (t, _) in HELP.items()], "",
             "## Optional", f"- [Sitemap]({SITE['domain']}/sitemap.xml): every page on the site"]
     write("llms.txt", "\n".join(llms) + "\n")
