@@ -24,6 +24,24 @@ PRODUCTS = json.load(open(os.path.join(ROOT, "data", "products.json")))
 SITE = CFG["site"]
 PR = CFG["pricing"]
 CLR = CFG.get("clearance", {})
+SEASON_HERO = ""  # live season's hero photo, used as the default social sharing image (set in build())
+SHIP = {"@type": "OfferShippingDetails", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"},
+        "deliveryTime": {"@type": "ShippingDeliveryTime",
+                         "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"},
+                         "transitTime": {"@type": "QuantitativeValue", "minValue": 4, "maxValue": 7, "unitCode": "DAY"}}}
+RETURNS = {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "merchantReturnDays": 30,
+           "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "returnMethod": "https://schema.org/ReturnByMail"}
+
+
+def dept_title(d, season):
+    """SEO title for a department page, e.g. "Women's Winter Clothing & Dresses on Sale". Set per department in config."""
+    return (d.get("seo_title") or "{name} {season} Clothing on Sale").format(name=d["name"], season=season)
+
+
+def crumbs_ld(items):
+    """BreadcrumbList structured data. Help: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb"""
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE["domain"] + "/" + u} for i, (n, u) in enumerate(items)]}
 PICKS = set()  # ids of the always-on clearance picks, filled in build()
 DEPTS = CFG["departments"]
 e = html.escape
@@ -124,17 +142,28 @@ def nl_offer():
     return f"Get {pct}% off your first order" if pct else "Get our deals first"
 
 
-def page(title, body, desc="", path="", depth=0):
+def fit(text, n=160):
+    """Trim a meta description to n characters at a word boundary."""
+    text = " ".join(str(text).split())
+    return text if len(text) <= n else text[:n - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_type="website"):
     up = "../" * depth
+    desc = fit(desc or SITE["tagline"])
+    image = image or (SEASON_HERO + "?auto=format&fit=crop&w=1200&h=630&q=70" if SEASON_HERO else "")
     nav = "".join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)
     canonical = SITE["domain"] + "/" + path
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
-<meta name="description" content="{e(desc or SITE['tagline'])}">
+<meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{canonical}">
-<meta property="og:title" content="{e(title)}"><meta property="og:site_name" content="ShopDress">
+{'<meta name="robots" content="noindex">' if noindex else ''}
+<meta property="og:title" content="{e(title)}"><meta property="og:site_name" content="ShopDress"><meta property="og:type" content="{og_type}">
+<meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}">{f'<meta property="og:image" content="{e(image)}">' if image else ''}
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14213d">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="{up}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png"><link rel="manifest" href="{up}site.webmanifest">
@@ -184,7 +213,7 @@ def sizes_for(p):
     return SIZES.get(p["dept"], ["S", "M", "L", "XL", "2XL", "3XL"])
 
 
-def product_page(p, clearance=False):
+def product_page(p, clearance=False, related=()):
     clearance = clearance or p["id"] in PICKS
     price = price_of(p)
     now = clearance_price(p) if clearance else price
@@ -193,9 +222,17 @@ def product_page(p, clearance=False):
     ld = {
         "@context": "https://schema.org", "@type": "Product", "name": p["name"], "image": [p["image"]],
         "description": p["desc"], "brand": {"@type": "Brand", "name": "ShopDress"}, "sku": p["id"],
-        "offers": {"@type": "Offer", "priceCurrency": "USD", "price": f"{now:.2f}",
-                   "availability": "https://schema.org/InStock", "url": f"{SITE['domain']}/p/{p['id']}.html"},
+        "offers": {"@type": "Offer", "priceCurrency": "USD", "price": f"{now:.2f}", "itemCondition": "https://schema.org/NewCondition",
+                   "availability": "https://schema.org/InStock", "url": f"{SITE['domain']}/p/{p['id']}.html",
+                   "seller": {"@type": "Organization", "name": SITE["name"]},
+                   "shippingDetails": dict(SHIP, shippingRate={"@type": "MonetaryAmount", "currency": "USD",
+                                           "value": 0 if now >= PR["free_shipping_over"] else CFG["checkout"].get("shipping_flat", 0)}),
+                   "hasMerchantReturnPolicy": RETURNS},
     }
+    if p.get("cat"):
+        ld["category"] = p["cat"]
+    bc = crumbs_ld([("Home", ""), (dname, p["dept"] + "/"), (p["name"], f"p/{p['id']}.html")])
+    more = "".join(card(r, "../") for r in related)
     body = f"""<div class="wrap pd">
 <div class="crumbs"><a href="../index.html">Home</a> › <a href="../{p['dept']}/">{e(dname)}</a></div>
 <div class="pd-grid">
@@ -215,11 +252,23 @@ def product_page(p, clearance=False):
 <ul class="perks"><li>🚚 Ships from a US warehouse. Usually arrives in 5–10 business days. <a href="../help/shipping.html">Shipping help</a></li>
 <li>↩️ Easy 30-day returns. <a href="../help/returns.html">How returns work</a></li>
 <li>💬 Questions? <a href="../help/contact.html">Contact us</a></li></ul>
-</div></div></div>
-<script type="application/ld+json">{json.dumps(ld)}</script>"""
-    return page(f"{p['name']} | ShopDress", body, p["desc"], f"p/{p['id']}.html", depth=1)
+</div></div>
+{f'<section><h2>More {e(dname.lower())} styles you may like</h2><div class="grid">{more}</div></section>' if more else ''}</div>
+<script type="application/ld+json">{json.dumps(ld)}</script>
+<script type="application/ld+json">{json.dumps(bc)}</script>"""
+    desc = (f"{p['desc'].rstrip('.')}. {'On clearance now' if clearance else 'Now'} {'from ' if has_range(p) else ''}${now:.2f} at ShopDress. "
+            f"Free US shipping over ${PR['free_shipping_over']}, 30-day returns.")
+    title = f"{p['name']}{' – $%.2f' % now if len(p['name']) <= 32 else ''} | ShopDress"
+    return page(title, body, desc, f"p/{p['id']}.html", depth=1, image=p["image"], og_type="product")
 
 
+HELP_DESC = {  # meta descriptions for help pages (what Google shows under the link)
+    "shipping": "How ShopDress shipping works: orders ship from a US warehouse in 1–3 business days and arrive in 5–10. Free US shipping on orders over $49.",
+    "returns": "Return unworn ShopDress items with tags within 30 days of delivery. Damaged or wrong item? Send a photo and we replace or refund it, no return needed.",
+    "size-guide": "ShopDress size guide for women, men, kids and shoes, with measurements in inches. Our styles often run small, so check before you order.",
+    "faq": "Answers to common ShopDress questions: why prices are low, delivery times, returns, sales tax, new season collections and discount codes.",
+    "contact": "Contact ShopDress customer service by email. We answer every message within 1 business day, including order, size and return questions.",
+}
 HELP = {
     "shipping": ("Shipping & delivery", f"""
 <p>Every order ships from our partner's <b>US warehouse</b>. Most orders are processed in 1–3 business days and arrive in <b>5–10 business days</b>.</p>
@@ -291,6 +340,8 @@ def build(today):
     PICKS.update(p["id"] for p in picks)
     clr_items = picks + [p for p in PRODUCTS if clearance and p["packet"] == clearance["id"] and p["id"] not in PICKS]
 
+    global SEASON_HERO
+    SEASON_HERO = (live.get("hero") or {}).get("image", "")
     # home
     tiles = "".join(f'<a class="tile" href="{d["id"]}/">{img(next((p["image"] for p in live_items if p["dept"] == d["id"]), ""), 500, f'alt="{e(d["name"])}" loading="lazy" width="250" height="333"')}<span>{e(d["name"])}</span></a>' for d in DEPTS)
     trend = live_items[:12]
@@ -308,6 +359,12 @@ def build(today):
         hero_img = (f'<img class="hero-img" src="{hs(900)}" srcset="{hs(480)} 480w, {hs(900)} 900w, {hs(1400)} 1400w" '
                     f'sizes="(max-width:760px) 100vw, 50vw" alt="{e(hero.get("alt", ""))}" fetchpriority="high" decoding="async" width="900" height="1200">'
                     + (f'<a class="credit" href="{e(hero["credit_url"])}" target="_blank" rel="noopener">Photo: {e(hero["credit"])} / Unsplash</a>' if hero.get("credit") else ""))
+    # Organization + WebSite structured data: brand name, logo and contact for Google's knowledge panel
+    org = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", "@id": SITE["domain"] + "/#org", "name": SITE["name"], "url": SITE["domain"] + "/",
+         "logo": SITE["domain"] + "/assets/icon-512.png", "email": SITE["support_email"],
+         "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": SITE["support_email"], "areaServed": "US"}},
+        {"@type": "WebSite", "name": SITE["name"], "url": SITE["domain"] + "/", "publisher": {"@id": SITE["domain"] + "/#org"}}]}
     body = f"""<section class="hero{' has-img' if hero_img else ''}">{hero_img}<div class="wrap hero-txt">
 <p class="kicker">{live['emoji']} New {e(live['name'])} collection</p>
 <h1>{e(h1)}</h1><p><b>{e(live['headline'])}:</b> {e(answer if live.get("answer") else live['sub'] + " " + answer)}</p>
@@ -319,33 +376,41 @@ def build(today):
 <section class="wrap why"><div><b>🚚 US warehouse</b><p>Ships fast from inside the US. <a href="help/shipping.html">Shipping help</a></p></div>
 <div><b>↩️ 30-day returns</b><p>Not right? Send it back. <a href="help/returns.html">How returns work</a></p></div>
 <div><b>🔄 New every season</b><p>Fresh styles four times a year. <a href="help/faq.html">FAQ</a></p></div></section>
-<script type="application/ld+json">{json.dumps(faq)}</script>"""
-    write("index.html", page(f"{h1} | ShopDress", body, answer))
+<script type="application/ld+json">{json.dumps(faq)}</script>
+<script type="application/ld+json">{json.dumps(org)}</script>"""
+    write("index.html", page(f"{live.get('title') or h1} | ShopDress", body, answer))
 
     # departments
     for d in DEPTS:
         items = [p for p in live_items if p["dept"] == d["id"]]
         note = "" if items else '<p class="hint">New styles for this department are on their way. Check back soon or see <a href="../clearance/">Clearance</a>.</p>'
         b = f'<div class="wrap"><h1>{e(d["name"])} · {e(live["name"])}</h1><p class="hint">{len(items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/shipping.html">Shipping</a></p>{note}{grid(items, "../")}</div>'
-        write(f"{d['id']}/index.html", page(f"{d['name']}'s clothing | ShopDress", b, f"Off-price {d['name'].lower()} styles for {live['name'].lower()}.", f"{d['id']}/", 1))
+        low = min((price_of(p) for p in items), default=0)
+        dt_ = dept_title(d, live["name"])
+        ddesc = (f"Shop {len(items)} brand-new {dt_.replace(' on Sale', '').lower()}"
+                 + (f" from ${low:.2f}" if items else "") + f" at ShopDress. Off-price deals, free US shipping over ${PR['free_shipping_over']} and 30-day returns.")
+        b = b.replace("<h1>", '<script type="application/ld+json">' + json.dumps(crumbs_ld([("Home", ""), (d["name"], d["id"] + "/")])) + "</script><h1>", 1)
+        write(f"{d['id']}/index.html", page(f"{dt_} | ShopDress", b, ddesc, f"{d['id']}/", 1, image=items[0]["image"] if items else ""))
     cb = f'<div class="wrap"><h1>Clearance</h1><p class="hint">Trending, designer-look styles at our lowest prices{", plus last season&#39;s " + e(clearance["name"]) + " styles at 25% off" if clearance else ""}. {len(clr_items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/faq.html">How Clearance works</a></p>' + (grid(clr_items, "../", True) if clr_items else '<p class="hint">No clearance right now. When a new season starts, last season\'s styles land here at 25% off for 4 weeks. <a href="../help/faq.html">How seasons work</a></p>') + "</div>"
-    write("clearance/index.html", page("Clearance | ShopDress", cb, "Trending, designer-look styles at ShopDress's lowest prices.", "clearance/", 1))
+    write("clearance/index.html", page("Clearance Sale: Family Clothing Deals | ShopDress", cb, f"Shop {len(clr_items)} trending, designer-look clothing styles at ShopDress's lowest prices. Clearance deals for women, men and kids with free US shipping over ${PR['free_shipping_over']}.", "clearance/", 1, image=clr_items[0]["image"] if clr_items else ""))
 
     # products
+    def related(p):  # 4 more styles from the same department: internal links for Google + more to browse
+        return [r for r in live_items if r["dept"] == p["dept"] and r["id"] != p["id"]][:4]
     for p in live_items:
-        write(f"p/{p['id']}.html", product_page(p))
+        write(f"p/{p['id']}.html", product_page(p, related=related(p)))
     for p in clr_items:
         if p["id"] in PICKS:
             continue  # already written above with its clearance price
-        write(f"p/{p['id']}.html", product_page(p, True))
+        write(f"p/{p['id']}.html", product_page(p, True, related(p)))
 
     # cart + help
     cart = f"""<div class="wrap"><h1>Your cart</h1><div id="cart"></div>
 <p class="hint">Shipping is free on orders over ${PR['free_shipping_over']}. Any sales tax is added at checkout. Need help? <a href="help/faq.html">FAQ</a> · <a href="help/contact.html">Contact us</a></p></div>
 <script>window.SD_CHECKOUT={json.dumps(CFG['checkout']['endpoint'])};window.SD_EMAIL={json.dumps(SITE['support_email'])};window.SD_FREE={PR['free_shipping_over']};</script>"""
-    write("cart.html", page("Your cart | ShopDress", cart, "", "cart.html"))
+    write("cart.html", page("Your cart | ShopDress", cart, "", "cart.html", noindex=True))
     for slug, (title, content) in HELP.items():
-        write(f"help/{slug}.html", page(f"{title} | ShopDress", f'<div class="wrap help"><h1>{e(title)}</h1>{content}<p class="hint"><a href="faq.html">More answers in the FAQ</a> · <a href="contact.html">Contact us</a></p></div>', title, f"help/{slug}.html", 1))
+        write(f"help/{slug}.html", page(f"{title} | ShopDress", f'<div class="wrap help"><h1>{e(title)}</h1>{content}<p class="hint"><a href="faq.html">More answers in the FAQ</a> · <a href="contact.html">Contact us</a></p></div>', HELP_DESC.get(slug) or f"{title} for ShopDress, the US off-price clothing store for women, men and kids. Free US shipping over ${PR['free_shipping_over']} and 30-day returns.", f"help/{slug}.html", 1))
 
     # checkout price list: functions/api/checkout.js charges these, never the browser's numbers
     def sold_at(p, clr):
@@ -370,7 +435,7 @@ def build(today):
 <li>Need to change your size or address? <a href="../help/contact.html">Contact us</a> right away and include the email you used at checkout.</li>
 <li>Not the right fit? <a href="../help/returns.html">How returns work</a></li></ul>
 <p><a class="btn" href="../index.html">Keep shopping</a></p></div>"""
-    write("order/success.html", page("Order confirmed | ShopDress", done, "", "order/success.html", 1).replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1))
+    write("order/success.html", page("Order confirmed | ShopDress", done, "", "order/success.html", 1, noindex=True))
 
     # embed feed (used by embed/carousel.js on blogs and other sites)
     feed = {"season": live["name"], "headline": live["headline"], "updated": today.isoformat(),
