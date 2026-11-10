@@ -1,0 +1,16 @@
+# Rebuilds the live site every day so season packets switch on their dates
+# (Nov 15, Feb 15, May 15, Aug 15) without anyone touching the repo.
+# Setup help: README.md > "Deploy". Needs repo secret CF_PAGES_DEPLOY_HOOK.
+name: Daily rebuild
+on:
+  schedule: [{ cron: "17 9 * * *" }]
+  workflow_dispatch:
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages build
+        env: { HOOK: "${{ secrets.CF_PAGES_DEPLOY_HOOK }}" }
+        run: |
+          if [ -z "$HOOK" ]; then echo "CF_PAGES_DEPLOY_HOOK not set yet. See README > Deploy."; exit 0; fi
+          curl -fsS -X POST "$HOOK"

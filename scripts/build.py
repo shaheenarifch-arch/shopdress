@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""Build the ShopDress static store into ./public.
+
+Usage:  python3 scripts/build.py [--today YYYY-MM-DD]
+
+Reads data/config.json and data/products.json, applies the pricing formula
+(CJ cost + delivery + tax) x (1 + markup) rounded up to .99, picks the live
+season packet by date, and writes HTML pages, the embeddable carousel
+(embed/carousel.js + embed/feed.json), sitemap.xml and robots.txt.
+Help: see README.md.
+"""
+import datetime as dt
+import html
+import json
+import math
+import os
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "public")
+CFG = json.load(open(os.path.join(ROOT, "data", "config.json")))
+PRODUCTS = json.load(open(os.path.join(ROOT, "data", "products.json")))
+SITE = CFG["site"]
+PR = CFG["pricing"]
+DEPTS = CFG["departments"]
+e = html.escape
+
+
+# ---------- pricing ----------
+def to_99(x):
+    return math.ceil(x) - 0.01 if x > 1 else 0.99
+
+
+def has_range(p):
+    return bool(p.get("cost_max")) and p["cost_max"] > p["cost"] * 1.1
+
+
+def price_of(p):
+    delivery = 0.0 if p.get("cj_free_delivery") else PR["delivery_usd"][p["weight"]]
+    base = (p["cost"] + delivery) * (1 + PR["tax_rate"]) * (1 + PR["markup"])
+    return round(to_99(base), 2)
+
+
+# ---------- seasons ----------
+def season_start(season, year):
+    m, d = map(int, season["live_from"].split("-"))
+    return dt.date(year, m, d)
+
+
+def season_timeline(today):
+    """All season starts around today, newest first."""
+    starts = []
+    for y in (today.year - 1, today.year):
+        for s in CFG["seasons"]:
+            starts.append((season_start(s, y), s))
+    starts = [x for x in starts if x[0] <= today]
+    starts.sort(key=lambda x: x[0], reverse=True)
+    return starts
+
+
+def pick_packets(today):
+    has = {p["packet"] for p in PRODUCTS}
+    timeline = season_timeline(today)
+    scheduled = timeline[0][1]
+    live = next((s for _, s in timeline if s["id"] in has), None)
+    if live is None:  # nothing older has products: use any packet with products
+        live = next(s for s in CFG["seasons"] if s["id"] in has)
+    clearance = None
+    # the packet before the live one is on clearance for a few weeks after the switch
+    for i, (start, s) in enumerate(timeline):
+        if s["id"] == live["id"] and i + 1 < len(timeline):
+            prev = timeline[i + 1][1]
+            if prev["id"] in has and (today - start).days <= CFG["clearance_weeks"] * 7:
+                clearance = prev
+            break
+    return scheduled, live, clearance
+
+
+# ---------- html helpers ----------
+def page(title, body, desc="", path="", depth=0):
+    up = "../" * depth
+    nav = "".join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)
+    canonical = SITE["domain"] + "/" + path
+    return f"""<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc or SITE['tagline'])}">
+<link rel="canonical" href="{canonical}">
+<meta property="og:title" content="{e(title)}"><meta property="og:site_name" content="ShopDress">
+<link rel="icon" href="{up}assets/favicon.svg">
+<link rel="stylesheet" href="{up}assets/style.css">
+</head><body>
+<div class="topbar">Free US shipping on orders over ${PR['free_shipping_over']} · 30-day returns · <a href="{up}help/shipping.html">Shipping help</a></div>
+<header class="hdr"><div class="wrap hdr-in">
+<a class="logo" href="{up}index.html">Shop<b>Dress</b></a>
+<nav class="nav">{nav}<a class="clr" href="{up}clearance/">Clearance</a></nav>
+<a class="cart-link" href="{up}cart.html" aria-label="Cart">Cart <span id="cart-count">0</span></a>
+</div></header>
+<main>{body}</main>
+<footer class="ftr"><div class="wrap ftr-in">
+<div><a class="logo" href="{up}index.html">Shop<b>Dress</b></a><p>{e(SITE['tagline'])}.</p></div>
+<div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a></div>
+<div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}<a href="{up}clearance/">Clearance</a></div>
+<div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a><a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
+</div><p class="wrap copy">© {dt.date.today().year} ShopDress · shopdress.us</p></footer>
+<script src="{up}assets/app.js"></script>
+</body></html>"""
+
+
+def card(p, up, clearance=False):
+    price = price_of(p)
+    now = round(to_99(price * (1 - CFG["clearance_discount"])), 2) if clearance else price
+    was = f'<s>${price:.2f}</s> ' if clearance else ""
+    return f"""<a class="card" href="{up}p/{p['id']}.html">
+<div class="img"><img src="{e(p['image'])}" alt="{e(p['name'])}" loading="lazy">{'<span class="tag">Clearance</span>' if clearance else ''}</div>
+<div class="nm">{e(p['name'])}</div><div class="pr">{was}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div></a>"""
+
+
+def grid(items, up, clearance=False):
+    return '<div class="grid">' + "".join(card(p, up, clearance) for p in items) + "</div>"
+
+
+SIZES = {
+    "shoes": ["US 6", "US 7", "US 8", "US 9", "US 10", "US 11"],
+    "kids": ["2T", "3T", "4T", "5", "6", "7", "8"],
+}
+
+
+def sizes_for(p):
+    if p["weight"] == "l" and p["dept"] != "active":
+        return ["One size"]
+    return SIZES.get(p["dept"], ["S", "M", "L", "XL", "2XL", "3XL"])
+
+
+def product_page(p, clearance=False):
+    price = price_of(p)
+    now = round(to_99(price * (1 - CFG["clearance_discount"])), 2) if clearance else price
+    opts = "".join(f"<option>{e(s)}</option>" for s in sizes_for(p))
+    dname = next(d["name"] for d in DEPTS if d["id"] == p["dept"])
+    ld = {
+        "@context": "https://schema.org", "@type": "Product", "name": p["name"], "image": [p["image"]],
+        "description": p["desc"], "brand": {"@type": "Brand", "name": "ShopDress"}, "sku": p["id"],
+        "offers": {"@type": "Offer", "priceCurrency": "USD", "price": f"{now:.2f}",
+                   "availability": "https://schema.org/InStock", "url": f"{SITE['domain']}/p/{p['id']}.html"},
+    }
+    body = f"""<div class="wrap pd">
+<div class="crumbs"><a href="../index.html">Home</a> › <a href="../{p['dept']}/">{e(dname)}</a></div>
+<div class="pd-grid">
+<div class="pd-img"><img src="{e(p['image'])}" alt="{e(p['name'])}"></div>
+<div class="pd-info">
+<h1>{e(p['name'])}</h1>
+<div class="pd-price">{f'<s>${price:.2f}</s> ' if clearance else ''}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div>
+{'<p class="hint">Price depends on the size and color you pick. You&#39;ll see the exact price at checkout before you pay.</p>' if has_range(p) else ''}
+<p>{e(p['desc'])}</p>
+<label>Size <a class="help" href="../help/size-guide.html">Size guide</a>
+<select id="size">{opts}</select></label>
+<p class="hint">These styles often run 1–2 sizes small. If you're between sizes, pick the larger one. See the <a href="../help/size-guide.html">size guide</a> for measurements.</p>
+<label>Color
+<input id="color" placeholder="As pictured (or type the color you want)"></label>
+<p class="hint">Want a color you see in the photo? Type it here and we'll confirm it before shipping.</p>
+<button class="btn" data-add='{e(json.dumps({"id": p["id"], "name": p["name"], "price": now, "image": p["image"]}))}'>Add to cart</button>
+<ul class="perks"><li>🚚 Ships from a US warehouse. Usually arrives in 5–10 business days. <a href="../help/shipping.html">Shipping help</a></li>
+<li>↩️ Easy 30-day returns. <a href="../help/returns.html">How returns work</a></li>
+<li>💬 Questions? <a href="../help/contact.html">Contact us</a></li></ul>
+</div></div></div>
+<script type="application/ld+json">{json.dumps(ld)}</script>"""
+    return page(f"{p['name']} | ShopDress", body, p["desc"], f"p/{p['id']}.html", depth=1)
+
+
+HELP = {
+    "shipping": ("Shipping & delivery", f"""
+<p>Every order ships from our partner's <b>US warehouse</b>. Most orders are processed in 1–3 business days and arrive in <b>5–10 business days</b>.</p>
+<ul><li>Shipping is <b>free on orders over ${PR['free_shipping_over']}</b>. Smaller orders show the shipping cost at checkout.</li>
+<li>When your order ships, we email you a tracking number. Track it at the carrier link in that email.</li>
+<li>If items in one order ship separately, you'll get a tracking number for each one.</li>
+<li>We currently ship to the 50 US states only.</li></ul>
+<p>Has it been more than 10 business days? <a href="contact.html">Contact us</a> and we'll check on your order."""),
+    "returns": ("Returns & refunds", """
+<p>Not the right fit? You can return unworn items with the tags on <b>within 30 days of delivery</b>.</p>
+<ol><li>Email us at the address on the <a href="contact.html">Contact page</a> with your order number and the items you're returning.</li>
+<li>We'll reply with the return address and instructions within 1 business day.</li>
+<li>Your refund goes back to your original payment method within 5–7 business days after we receive the item.</li></ol>
+<p>Item arrived damaged or wrong? Send us a photo within 7 days and we'll replace or refund it. You won't need to send anything back.</p>"""),
+    "size-guide": ("Size guide", """
+<p><b>Important:</b> many of our styles use international sizing that runs <b>1–2 sizes smaller</b> than typical US sizes. If you're between sizes, choose the larger one.</p>
+<table class="tbl"><tr><th>Size</th><th>US women</th><th>US men</th><th>Bust/chest (in)</th><th>Waist (in)</th></tr>
+<tr><td>S</td><td>2–4</td><td>34–36</td><td>32–34</td><td>25–27</td></tr>
+<tr><td>M</td><td>6–8</td><td>38–40</td><td>35–37</td><td>28–30</td></tr>
+<tr><td>L</td><td>10–12</td><td>42–44</td><td>38–40</td><td>31–33</td></tr>
+<tr><td>XL</td><td>14</td><td>46</td><td>41–43</td><td>34–36</td></tr>
+<tr><td>2XL</td><td>16</td><td>48</td><td>44–46</td><td>37–39</td></tr>
+<tr><td>3XL</td><td>18</td><td>50</td><td>47–49</td><td>40–42</td></tr></table>
+<p><b>How to measure:</b> bust/chest at the fullest part, waist at the narrowest part, with the tape level and snug.</p>
+<p><b>Kids:</b> sizes 2T–8 go by age, so pick the size for your child's age or one size up for growing room. <b>Shoes:</b> US sizes. If you're between sizes, go half a size up.</p>
+<p>Still unsure? <a href="contact.html">Ask us</a> before you order and we'll check the exact measurements for that item.</p>"""),
+    "faq": ("Frequently asked questions", f"""
+<h3>Why are prices so low?</h3><p>We sell brand-new, unbranded fashion straight from the supplier's US warehouse, the same off-price idea as big discount stores, with no store rent to pay for.</p>
+<h3>How long does delivery take?</h3><p>Usually 5–10 business days. See <a href="shipping.html">Shipping &amp; delivery</a>.</p>
+<h3>Do you change your styles?</h3><p>Yes. We bring in a new season collection four times a year (Winter, Spring, Summer and Fall). Last season's styles move to <a href="../clearance/">Clearance</a> for a few weeks.</p>
+<h3>Can I return something?</h3><p>Yes, within 30 days. See <a href="returns.html">Returns &amp; refunds</a>.</p>
+<h3>Is sales tax included?</h3><p>Any sales tax that applies is shown at checkout before you pay.</p>"""),
+    "contact": ("Contact us", f"""
+<p>We answer every message within 1 business day.</p>
+<p>Email: <a href="mailto:{SITE['support_email']}">{SITE['support_email']}</a></p>
+<p>Please include your order number if you have one. For sizing questions, include the product name and your usual US size.</p>"""),
+    "about": ("About ShopDress", f"""
+<p>ShopDress is an online off-price store for the whole family: Women, Men, Kids, Shoes and Active. We hand-pick trending styles each season, ship them from a US warehouse and keep prices low.</p>
+<p>ShopDress is run by {e(SITE['operator'])}.</p>"""),
+    "privacy": ("Privacy policy", """
+<p>We only collect what we need to fill your order: your name, shipping address, email and the items you buy. Payments are handled by our payment provider. We never see or store your card number.</p>
+<p>We don't sell your information. We share your shipping details only with the warehouse and carrier that deliver your order.</p>
+<p>To see or delete your data, <a href="contact.html">contact us</a>.</p>"""),
+    "terms": ("Terms of sale", """
+<p>Prices are in US dollars. Product colors may look slightly different on different screens. We may cancel and fully refund an order if an item goes out of stock. Returns follow our <a href="returns.html">returns policy</a>.</p>"""),
+}
+
+
+def write(rel, text):
+    path = os.path.join(OUT, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def build(today):
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
+    shutil.copytree(os.path.join(ROOT, "embed"), os.path.join(OUT, "embed"))
+    scheduled, live, clearance = pick_packets(today)
+    live_items = sorted([p for p in PRODUCTS if p["packet"] in (live["id"], "core")], key=lambda p: -p["cj_lists"])
+    clr_items = [p for p in PRODUCTS if clearance and p["packet"] == clearance["id"]]
+
+    # home
+    tiles = "".join(f'<a class="tile" href="{d["id"]}/"><img src="{e(next((p["image"] for p in live_items if p["dept"] == d["id"]), ""))}" alt="{e(d["name"])}" loading="lazy"><span>{e(d["name"])}</span></a>' for d in DEPTS)
+    trend = live_items[:12]
+    body = f"""<section class="hero"><div class="wrap">
+<p class="kicker">{live['emoji']} New {e(live['name'])} collection</p>
+<h1>{e(live['headline'])}</h1><p>{e(live['sub'])} Brand-new styles at off-price prices for the whole family.</p>
+<a class="btn" href="women/">Shop Women</a> <a class="btn ghost" href="men/">Shop Men</a></div></section>
+<section class="wrap"><h2>Shop by department</h2><div class="tiles">{tiles}</div></section>
+<section class="wrap"><h2>Trending now</h2>{grid(trend, '')}</section>
+{f'<section class="wrap"><h2>Clearance: last chance on {e(clearance["name"])}</h2>{grid(clr_items[:8], "", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
+<section class="wrap why"><div><b>🚚 US warehouse</b><p>Ships fast from inside the US. <a href="help/shipping.html">Shipping help</a></p></div>
+<div><b>↩️ 30-day returns</b><p>Not right? Send it back. <a href="help/returns.html">How returns work</a></p></div>
+<div><b>🔄 New every season</b><p>Fresh styles four times a year. <a href="help/faq.html">FAQ</a></p></div></section>"""
+    write("index.html", page(f"ShopDress | {live['headline']}: off-price clothing for the family", body, SITE["tagline"]))
+
+    # departments
+    for d in DEPTS:
+        items = [p for p in live_items if p["dept"] == d["id"]]
+        note = "" if items else '<p class="hint">New styles for this department are on their way. Check back soon or see <a href="../clearance/">Clearance</a>.</p>'
+        b = f'<div class="wrap"><h1>{e(d["name"])} · {e(live["name"])}</h1><p class="hint">{len(items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/shipping.html">Shipping</a></p>{note}{grid(items, "../")}</div>'
+        write(f"{d['id']}/index.html", page(f"{d['name']}'s clothing | ShopDress", b, f"Off-price {d['name'].lower()} styles for {live['name'].lower()}.", f"{d['id']}/", 1))
+    cb = f'<div class="wrap"><h1>Clearance</h1>' + (grid(clr_items, "../", True) if clr_items else '<p class="hint">No clearance right now. When a new season starts, last season\'s styles land here at 25% off for 4 weeks. <a href="../help/faq.html">How seasons work</a></p>') + "</div>"
+    write("clearance/index.html", page("Clearance | ShopDress", cb, "Last season's styles at an extra 25% off.", "clearance/", 1))
+
+    # products
+    for p in live_items:
+        write(f"p/{p['id']}.html", product_page(p))
+    for p in clr_items:
+        write(f"p/{p['id']}.html", product_page(p, True))
+
+    # cart + help
+    cart = f"""<div class="wrap"><h1>Your cart</h1><div id="cart"></div>
+<p class="hint">Shipping is free on orders over ${PR['free_shipping_over']}. Any sales tax is added at checkout. Need help? <a href="help/faq.html">FAQ</a> · <a href="help/contact.html">Contact us</a></p></div>
+<script>window.SD_CHECKOUT={json.dumps(CFG['checkout']['endpoint'])};window.SD_EMAIL={json.dumps(SITE['support_email'])};window.SD_FREE={PR['free_shipping_over']};</script>"""
+    write("cart.html", page("Your cart | ShopDress", cart, "", "cart.html"))
+    for slug, (title, content) in HELP.items():
+        write(f"help/{slug}.html", page(f"{title} | ShopDress", f'<div class="wrap help"><h1>{e(title)}</h1>{content}<p class="hint"><a href="faq.html">More answers in the FAQ</a> · <a href="contact.html">Contact us</a></p></div>', title, f"help/{slug}.html", 1))
+
+    # embed feed (used by embed/carousel.js on blogs and other sites)
+    feed = {"season": live["name"], "headline": live["headline"], "updated": today.isoformat(),
+            "shop_url": SITE["domain"] + "/",
+            "items": [{"id": p["id"], "name": p["name"], "dept": p["dept"], "price": price_of(p), "from": has_range(p), "image": p["image"],
+                       "url": f"{SITE['domain']}/p/{p['id']}.html"} for p in live_items[:30]]}
+    write("embed/feed.json", json.dumps(feed, indent=1))
+
+    # seo
+    urls = ["", "clearance/"] + [d["id"] + "/" for d in DEPTS] + [f"p/{p['id']}.html" for p in live_items + clr_items] + [f"help/{s}.html" for s in HELP]
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE['domain']}/{u}</loc></url>" for u in urls) + "</urlset>")
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE['domain']}/sitemap.xml\n")
+    write("_headers", "/embed/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n")
+    write("CNAME", "shopdress.us\n")
+    print(f"Built for {today}: scheduled={scheduled['id']} live={live['id']} clearance={clearance['id'] if clearance else None} "
+          f"products={len(live_items)} clearance_items={len(clr_items)}")
+
+
+if __name__ == "__main__":
+    today = dt.date.today()
+    if "--today" in sys.argv:
+        today = dt.date.fromisoformat(sys.argv[sys.argv.index("--today") + 1])
+    build(today)
