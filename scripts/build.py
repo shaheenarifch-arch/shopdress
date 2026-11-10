@@ -271,6 +271,30 @@ def build(today):
     for slug, (title, content) in HELP.items():
         write(f"help/{slug}.html", page(f"{title} | ShopDress", f'<div class="wrap help"><h1>{e(title)}</h1>{content}<p class="hint"><a href="faq.html">More answers in the FAQ</a> · <a href="contact.html">Contact us</a></p></div>', title, f"help/{slug}.html", 1))
 
+    # checkout price list: functions/api/checkout.js charges these, never the browser's numbers
+    def sold_at(p, clr):
+        price = price_of(p)
+        return round(to_99(price * (1 - CFG["clearance_discount"])), 2) if clr else price
+    co = CFG["checkout"]
+    prices = {"updated": today.isoformat(),
+              "checkout": {"free_shipping_over": PR["free_shipping_over"], "shipping_flat": co.get("shipping_flat", 0),
+                           "stripe_tax": bool(co.get("stripe_tax"))},
+              "items": {}}
+    for clr, group in ((False, live_items), (True, clr_items)):
+        for p in group:
+            prices["items"][p["id"]] = {"name": p["name"], "price": sold_at(p, clr), "image": p["image"],
+                                        "cj_id": p.get("cj_id", ""), "from": has_range(p)}
+    write("data/prices.json", json.dumps(prices, indent=1))
+
+    # order confirmation (Stripe sends buyers here after they pay)
+    done = f"""<div class="wrap help" id="order-done"><h1>Thank you! Your order is in 🎉</h1>
+<p>We've emailed your receipt. Your order ships from our US warehouse, usually in 1–3 business days, and you'll get a tracking number by email when it does.</p>
+<ul><li>Delivery usually takes 5–10 business days. <a href="../help/shipping.html">Shipping help</a></li>
+<li>Need to change your size or address? <a href="../help/contact.html">Contact us</a> right away and include the email you used at checkout.</li>
+<li>Not the right fit? <a href="../help/returns.html">How returns work</a></li></ul>
+<p><a class="btn" href="../index.html">Keep shopping</a></p></div>"""
+    write("order/success.html", page("Order confirmed | ShopDress", done, "", "order/success.html", 1).replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1))
+
     # embed feed (used by embed/carousel.js on blogs and other sites)
     feed = {"season": live["name"], "headline": live["headline"], "updated": today.isoformat(),
             "shop_url": SITE["domain"] + "/",
@@ -282,7 +306,8 @@ def build(today):
     urls = ["", "clearance/"] + [d["id"] + "/" for d in DEPTS] + [f"p/{p['id']}.html" for p in live_items + clr_items] + [f"help/{s}.html" for s in HELP]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE['domain']}/{u}</loc></url>" for u in urls) + "</urlset>")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE['domain']}/sitemap.xml\n")
-    write("_headers", "/embed/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n")
+    write("_headers", "/embed/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n"
+                      "/data/*\n  Cache-Control: no-cache\n")
     write("CNAME", "shopdress.us\n")
     print(f"Built for {today}: scheduled={scheduled['id']} live={live['id']} clearance={clearance['id'] if clearance else None} "
           f"products={len(live_items)} clearance_items={len(clr_items)}")
