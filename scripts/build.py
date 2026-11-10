@@ -229,6 +229,8 @@ def build(today):
         shutil.rmtree(OUT)
     shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(OUT, "assets"))
     shutil.copytree(os.path.join(ROOT, "embed"), os.path.join(OUT, "embed"))
+    # static/ = files served as-is at the site root (e.g. Google Search Console verification)
+    shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
     scheduled, live, clearance = pick_packets(today)
     live_items = sorted([p for p in PRODUCTS if p["packet"] in (live["id"], "core")], key=lambda p: -p["cj_lists"])
     clr_items = [p for p in PRODUCTS if clearance and p["packet"] == clearance["id"]]
