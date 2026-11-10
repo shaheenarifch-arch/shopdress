@@ -62,6 +62,19 @@ def pick_clearance(live_items):
     return live_items[skip:skip + CLR.get("count", 24)]
 
 
+# ---------- images ----------
+def img(url, w, attrs=""):
+    """Product photo, resized and served as WebP by the free wsrv.nl image CDN so pages stay light on
+    mobile data. Falls back to the original CJ photo if the CDN is ever down. Help: https://wsrv.nl/docs/
+    Turn off with "image_cdn": false in data/config.json."""
+    if not url or not CFG.get("image_cdn", True):
+        return f'<img src="{e(url)}" {attrs}>'
+    from urllib.parse import quote
+    src = lambda x: f"https://wsrv.nl/?url={quote(url, safe='')}&amp;w={x}&amp;output=webp&amp;q=75"
+    return (f'<img src="{src(w)}" srcset="{src(w // 2)} {w // 2}w, {src(w)} {w}w" sizes="(max-width:760px) 50vw, {w // 2}px" '
+            f'decoding="async" onerror="this.onerror=null;this.removeAttribute(\'srcset\');this.src=\'{e(url)}\'" {attrs}>')
+
+
 # ---------- seasons ----------
 def season_start(season, year):
     m, d = map(int, season["live_from"].split("-"))
@@ -98,6 +111,19 @@ def pick_packets(today):
 
 
 # ---------- html helpers ----------
+def signup(src, title, text):
+    """Newsletter signup form (posts to functions/api/subscribe.js via assets/app.js)."""
+    return f"""<form class="nl" data-nl="{src}" novalidate><b class="nl-t">{title}</b><span class="nl-x">{text}</span>
+<div class="nl-row"><label class="sr" for="nl-{src}">Email address</label><input id="nl-{src}" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+<input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="btn" type="submit">Sign up</button></div>
+<span class="hint nl-msg" role="status"></span></form>"""
+
+
+def nl_offer():
+    pct = CFG.get("newsletter", {}).get("welcome_percent", 0)
+    return f"Get {pct}% off your first order" if pct else "Get our deals first"
+
+
 def page(title, body, desc="", path="", depth=0):
     up = "../" * depth
     nav = "".join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)
@@ -109,18 +135,21 @@ def page(title, body, desc="", path="", depth=0):
 <meta name="description" content="{e(desc or SITE['tagline'])}">
 <link rel="canonical" href="{canonical}">
 <meta property="og:title" content="{e(title)}"><meta property="og:site_name" content="ShopDress">
-<link rel="icon" href="{up}assets/favicon.svg">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="{up}assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png"><link rel="manifest" href="{up}site.webmanifest">
+<link rel="preconnect" href="https://wsrv.nl" crossorigin>
 <link rel="stylesheet" href="{up}assets/style.css">
 </head><body>
 <div class="topbar">Free US shipping on orders over ${PR['free_shipping_over']} · 30-day returns · <a href="{up}help/shipping.html">Shipping help</a></div>
 <header class="hdr"><div class="wrap hdr-in">
-<a class="logo" href="{up}index.html">Shop<b>Dress</b></a>
+<a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark">SD</span><span>Shop<b>Dress</b></span></a>
 <nav class="nav">{nav}<a class="clr" href="{up}clearance/">Clearance</a></nav>
 <a class="cart-link" href="{up}cart.html" aria-label="Cart">Cart <span id="cart-count">0</span></a>
 </div></header>
 <main>{body}</main>
-<footer class="ftr"><div class="wrap ftr-in">
-<div><a class="logo" href="{up}index.html">Shop<b>Dress</b></a><p>{e(SITE['tagline'])}.</p></div>
+<footer class="ftr">{"" if 'data-nl="home"' in body else '<div class="wrap">' + signup("footer", nl_offer(), f'New arrivals, clearance drops and members-only deals. Unsubscribe anytime. <a href="{up}help/privacy.html">Privacy</a>') + '</div>'}<div class="wrap ftr-in">
+<div><a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark">SD</span><span>Shop<b>Dress</b></span></a><p>{e(SITE['tagline'])}.</p></div>
 <div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a><a href="mailto:{SITE['support_email']}">{e(SITE['support_email'])}</a></div>
 <div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}<a href="{up}clearance/">Clearance</a></div>
 <div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a><a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
@@ -135,7 +164,7 @@ def card(p, up, clearance=False):
     now = clearance_price(p) if clearance else price
     was = f'<s>${price:.2f}</s> ' if clearance else ""
     return f"""<a class="card" href="{up}p/{p['id']}.html">
-<div class="img"><img src="{e(p['image'])}" alt="{e(p['name'])}" loading="lazy">{'<span class="tag">Clearance</span>' if clearance else ''}</div>
+<div class="img">{img(p['image'], 600, f'alt="{e(p["name"])}" loading="lazy" width="300" height="400"')}{'<span class="tag">Clearance</span>' if clearance else ''}</div>
 <div class="nm">{e(p['name'])}</div><div class="pr">{was}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div></a>"""
 
 
@@ -170,7 +199,7 @@ def product_page(p, clearance=False):
     body = f"""<div class="wrap pd">
 <div class="crumbs"><a href="../index.html">Home</a> › <a href="../{p['dept']}/">{e(dname)}</a></div>
 <div class="pd-grid">
-<div class="pd-img"><img src="{e(p['image'])}" alt="{e(p['name'])}"></div>
+<div class="pd-img">{img(p['image'], 1000, f'alt="{e(p["name"])}" fetchpriority="high" width="500" height="667"')}</div>
 <div class="pd-info">
 <h1>{e(p['name'])}</h1>
 <div class="pd-price">{f'<s>${price:.2f}</s> ' if clearance else ''}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div>
@@ -222,7 +251,8 @@ HELP = {
 <h3>How long does delivery take?</h3><p>Usually 5–10 business days. See <a href="shipping.html">Shipping &amp; delivery</a>.</p>
 <h3>Do you change your styles?</h3><p>Yes. We bring in a new season collection four times a year (Winter, Spring, Summer and Fall). Last season's styles move to <a href="../clearance/">Clearance</a> for a few weeks.</p>
 <h3>Can I return something?</h3><p>Yes, within 30 days. See <a href="returns.html">Returns &amp; refunds</a>.</p>
-<h3>Is sales tax included?</h3><p>Any sales tax that applies is shown at checkout before you pay.</p>"""),
+<h3>Is sales tax included?</h3><p>Any sales tax that applies is shown at checkout before you pay.</p>
+<h3 id="codes">How do I get a discount code?</h3><p>Sign up for our newsletter at the bottom of any page. We email you a one-use code for {CFG.get("newsletter", {}).get("welcome_percent", 10)}% off your first order. Type it in the <b>Discount code</b> box in your <a href="../cart.html">cart</a>. It works on regular-price items, not on Clearance items, which are already at our lowest prices.</p>"""),
     "contact": ("Contact us", f"""
 <p>We answer every message within 1 business day.</p>
 <p>Email: <a href="mailto:{SITE['support_email']}">{SITE['support_email']}</a></p>
@@ -233,6 +263,7 @@ HELP = {
     "privacy": ("Privacy policy", """
 <p>We only collect what we need to fill your order: your name, shipping address, email and the items you buy. Payments are handled by our payment provider. We never see or store your card number.</p>
 <p>We don't sell your information. We share your shipping details only with the warehouse and carrier that deliver your order.</p>
+<p><b>Newsletter:</b> if you sign up, we keep your email with our email provider (Brevo) to send you deals and new arrivals. Every email has a one-click unsubscribe link.</p>
 <p>To see or delete your data, <a href="contact.html">contact us</a>.</p>"""),
     "terms": ("Terms of sale", """
 <p>Prices are in US dollars. Product colors may look slightly different on different screens. We may cancel and fully refund an order if an item goes out of stock. Returns follow our <a href="returns.html">returns policy</a>.</p>"""),
@@ -261,7 +292,7 @@ def build(today):
     clr_items = picks + [p for p in PRODUCTS if clearance and p["packet"] == clearance["id"] and p["id"] not in PICKS]
 
     # home
-    tiles = "".join(f'<a class="tile" href="{d["id"]}/"><img src="{e(next((p["image"] for p in live_items if p["dept"] == d["id"]), ""))}" alt="{e(d["name"])}" loading="lazy"><span>{e(d["name"])}</span></a>' for d in DEPTS)
+    tiles = "".join(f'<a class="tile" href="{d["id"]}/">{img(next((p["image"] for p in live_items if p["dept"] == d["id"]), ""), 500, f'alt="{e(d["name"])}" loading="lazy" width="250" height="333"')}<span>{e(d["name"])}</span></a>' for d in DEPTS)
     trend = live_items[:12]
     h1 = live.get("h1") or live["headline"]
     answer = live.get("answer") or "Brand-new styles at off-price prices for the whole family."
@@ -269,13 +300,22 @@ def build(today):
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{
         "@type": "Question", "name": live.get("question") or f"Where can I buy {h1}?",
         "acceptedAnswer": {"@type": "Answer", "text": answer}}]}
-    body = f"""<section class="hero"><div class="wrap">
+    # hero photo: a real model photo per season (data/config.json -> seasons -> hero); Unsplash resizes it for each screen
+    hero = live.get("hero") or {}
+    hero_img = ""
+    if hero.get("image"):
+        hs = lambda w: f'{hero["image"]}?auto=format&amp;fit=crop&amp;w={w}&amp;q=70'
+        hero_img = (f'<img class="hero-img" src="{hs(900)}" srcset="{hs(480)} 480w, {hs(900)} 900w, {hs(1400)} 1400w" '
+                    f'sizes="(max-width:760px) 100vw, 50vw" alt="{e(hero.get("alt", ""))}" fetchpriority="high" decoding="async" width="900" height="1200">'
+                    + (f'<a class="credit" href="{e(hero["credit_url"])}" target="_blank" rel="noopener">Photo: {e(hero["credit"])} / Unsplash</a>' if hero.get("credit") else ""))
+    body = f"""<section class="hero{' has-img' if hero_img else ''}">{hero_img}<div class="wrap hero-txt">
 <p class="kicker">{live['emoji']} New {e(live['name'])} collection</p>
 <h1>{e(h1)}</h1><p><b>{e(live['headline'])}:</b> {e(answer if live.get("answer") else live['sub'] + " " + answer)}</p>
 <a class="btn" href="women/">Shop Women</a> <a class="btn ghost" href="men/">Shop Men</a></div></section>
 <section class="wrap"><h2>Shop by department</h2><div class="tiles">{tiles}</div></section>
 <section class="wrap"><h2>Trending now</h2>{grid(trend, '')}</section>
 {f'<section class="wrap"><h2>{"Clearance: last chance on " + e(clearance["name"]) if clearance else "Clearance: trending styles for less"}</h2>{grid(clr_items[:8], "", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
+<section class="wrap nl-hero">{signup("home", nl_offer() + " ✉️", 'Join the ShopDress list for new season collections, clearance drops and members-only deals. One email a week at most. <a href="help/privacy.html">Privacy</a>')}</section>
 <section class="wrap why"><div><b>🚚 US warehouse</b><p>Ships fast from inside the US. <a href="help/shipping.html">Shipping help</a></p></div>
 <div><b>↩️ 30-day returns</b><p>Not right? Send it back. <a href="help/returns.html">How returns work</a></p></div>
 <div><b>🔄 New every season</b><p>Fresh styles four times a year. <a href="help/faq.html">FAQ</a></p></div></section>
@@ -314,12 +354,13 @@ def build(today):
     co = CFG["checkout"]
     prices = {"updated": today.isoformat(),
               "checkout": {"free_shipping_over": PR["free_shipping_over"], "shipping_flat": co.get("shipping_flat", 0),
-                           "stripe_tax": bool(co.get("stripe_tax"))},
+                           "stripe_tax": bool(co.get("stripe_tax")),
+                           "welcome_percent": CFG.get("newsletter", {}).get("welcome_percent", 0)},
               "items": {}}
     for clr, group in ((False, live_items), (True, clr_items)):
         for p in group:
             prices["items"][p["id"]] = {"name": p["name"], "price": sold_at(p, clr), "image": p["image"],
-                                        "cj_id": p.get("cj_id", ""), "from": has_range(p)}
+                                        "cj_id": p.get("cj_id", ""), "from": has_range(p), "clearance": clr or p["id"] in PICKS}
     write("data/prices.json", json.dumps(prices, indent=1))
 
     # order confirmation (Stripe sends buyers here after they pay)
@@ -367,6 +408,11 @@ def build(today):
     write("_headers", "/embed/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n"
                       "/data/*\n  Cache-Control: no-cache\n")
     write("CNAME", "shopdress.us\n")
+    # web app manifest: name, colors and home-screen icons for phones. Help: https://developer.mozilla.org/docs/Web/Manifest
+    write("site.webmanifest", json.dumps({"name": SITE["name"], "short_name": SITE["name"], "start_url": "/", "display": "standalone",
+                                           "background_color": "#ffffff", "theme_color": "#14213d",
+                                           "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                                                     {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
     print(f"Built for {today}: scheduled={scheduled['id']} live={live['id']} clearance={clearance['id'] if clearance else None} "
           f"products={len(live_items)} clearance_items={len(clr_items)}")
 
