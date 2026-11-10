@@ -111,6 +111,19 @@ def pick_packets(today):
 
 
 # ---------- html helpers ----------
+def signup(src, title, text):
+    """Newsletter signup form (posts to functions/api/subscribe.js via assets/app.js)."""
+    return f"""<form class="nl" data-nl="{src}" novalidate><b class="nl-t">{title}</b><span class="nl-x">{text}</span>
+<div class="nl-row"><label class="sr" for="nl-{src}">Email address</label><input id="nl-{src}" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+<input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button class="btn" type="submit">Sign up</button></div>
+<span class="hint nl-msg" role="status"></span></form>"""
+
+
+def nl_offer():
+    pct = CFG.get("newsletter", {}).get("welcome_percent", 0)
+    return f"Get {pct}% off your first order" if pct else "Get our deals first"
+
+
 def page(title, body, desc="", path="", depth=0):
     up = "../" * depth
     nav = "".join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)
@@ -135,7 +148,7 @@ def page(title, body, desc="", path="", depth=0):
 <a class="cart-link" href="{up}cart.html" aria-label="Cart">Cart <span id="cart-count">0</span></a>
 </div></header>
 <main>{body}</main>
-<footer class="ftr"><div class="wrap ftr-in">
+<footer class="ftr">{"" if 'data-nl="home"' in body else '<div class="wrap">' + signup("footer", nl_offer(), f'New arrivals, clearance drops and members-only deals. Unsubscribe anytime. <a href="{up}help/privacy.html">Privacy</a>') + '</div>'}<div class="wrap ftr-in">
 <div><a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark">SD</span><span>Shop<b>Dress</b></span></a><p>{e(SITE['tagline'])}.</p></div>
 <div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a><a href="mailto:{SITE['support_email']}">{e(SITE['support_email'])}</a></div>
 <div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}<a href="{up}clearance/">Clearance</a></div>
@@ -238,7 +251,8 @@ HELP = {
 <h3>How long does delivery take?</h3><p>Usually 5–10 business days. See <a href="shipping.html">Shipping &amp; delivery</a>.</p>
 <h3>Do you change your styles?</h3><p>Yes. We bring in a new season collection four times a year (Winter, Spring, Summer and Fall). Last season's styles move to <a href="../clearance/">Clearance</a> for a few weeks.</p>
 <h3>Can I return something?</h3><p>Yes, within 30 days. See <a href="returns.html">Returns &amp; refunds</a>.</p>
-<h3>Is sales tax included?</h3><p>Any sales tax that applies is shown at checkout before you pay.</p>"""),
+<h3>Is sales tax included?</h3><p>Any sales tax that applies is shown at checkout before you pay.</p>
+<h3 id="codes">How do I get a discount code?</h3><p>Sign up for our newsletter at the bottom of any page. We email you a one-use code for {CFG.get("newsletter", {}).get("welcome_percent", 10)}% off your first order. Type it in the <b>Discount code</b> box in your <a href="../cart.html">cart</a>. It works on regular-price items, not on Clearance items, which are already at our lowest prices.</p>"""),
     "contact": ("Contact us", f"""
 <p>We answer every message within 1 business day.</p>
 <p>Email: <a href="mailto:{SITE['support_email']}">{SITE['support_email']}</a></p>
@@ -249,6 +263,7 @@ HELP = {
     "privacy": ("Privacy policy", """
 <p>We only collect what we need to fill your order: your name, shipping address, email and the items you buy. Payments are handled by our payment provider. We never see or store your card number.</p>
 <p>We don't sell your information. We share your shipping details only with the warehouse and carrier that deliver your order.</p>
+<p><b>Newsletter:</b> if you sign up, we keep your email with our email provider (Brevo) to send you deals and new arrivals. Every email has a one-click unsubscribe link.</p>
 <p>To see or delete your data, <a href="contact.html">contact us</a>.</p>"""),
     "terms": ("Terms of sale", """
 <p>Prices are in US dollars. Product colors may look slightly different on different screens. We may cancel and fully refund an order if an item goes out of stock. Returns follow our <a href="returns.html">returns policy</a>.</p>"""),
@@ -300,6 +315,7 @@ def build(today):
 <section class="wrap"><h2>Shop by department</h2><div class="tiles">{tiles}</div></section>
 <section class="wrap"><h2>Trending now</h2>{grid(trend, '')}</section>
 {f'<section class="wrap"><h2>{"Clearance: last chance on " + e(clearance["name"]) if clearance else "Clearance: trending styles for less"}</h2>{grid(clr_items[:8], "", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
+<section class="wrap nl-hero">{signup("home", nl_offer() + " ✉️", 'Join the ShopDress list for new season collections, clearance drops and members-only deals. One email a week at most. <a href="help/privacy.html">Privacy</a>')}</section>
 <section class="wrap why"><div><b>🚚 US warehouse</b><p>Ships fast from inside the US. <a href="help/shipping.html">Shipping help</a></p></div>
 <div><b>↩️ 30-day returns</b><p>Not right? Send it back. <a href="help/returns.html">How returns work</a></p></div>
 <div><b>🔄 New every season</b><p>Fresh styles four times a year. <a href="help/faq.html">FAQ</a></p></div></section>
@@ -338,12 +354,13 @@ def build(today):
     co = CFG["checkout"]
     prices = {"updated": today.isoformat(),
               "checkout": {"free_shipping_over": PR["free_shipping_over"], "shipping_flat": co.get("shipping_flat", 0),
-                           "stripe_tax": bool(co.get("stripe_tax"))},
+                           "stripe_tax": bool(co.get("stripe_tax")),
+                           "welcome_percent": CFG.get("newsletter", {}).get("welcome_percent", 0)},
               "items": {}}
     for clr, group in ((False, live_items), (True, clr_items)):
         for p in group:
             prices["items"][p["id"]] = {"name": p["name"], "price": sold_at(p, clr), "image": p["image"],
-                                        "cj_id": p.get("cj_id", ""), "from": has_range(p)}
+                                        "cj_id": p.get("cj_id", ""), "from": has_range(p), "clearance": clr or p["id"] in PICKS}
     write("data/prices.json", json.dumps(prices, indent=1))
 
     # order confirmation (Stripe sends buyers here after they pay)
