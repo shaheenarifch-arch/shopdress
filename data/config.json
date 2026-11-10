@@ -1,5 +1,6 @@
 {
   "_help": "ShopDress settings. Pricing formula: price = (CJ cost + US delivery + tax) x (1 + markup), rounded up to .99. Edit numbers here, then run: python3 scripts/build.py",
+  "_seo_help": "Optional per season: h1 = the home page main heading (SEO), question + answer = the question shoppers ask and the one-sentence answer shown under the H1, also given to search engines and AI assistants as a FAQ answer (AEO). Without them the headline is used.",
   "site": {
     "name": "ShopDress",
     "domain": "https://shopdress.us",
@@ -24,7 +25,6 @@
     { "id": "summer", "name": "Summer", "live_from": "05-15", "emoji": "☀️", "headline": "Summer Steals", "sub": "Sundresses, tees, shorts and sandals." },
     { "id": "fall", "name": "Fall", "live_from": "08-15", "emoji": "🍂", "headline": "Fall Favorites", "sub": "Flannels, denim jackets, joggers and boots." }
   ],
-  "_seo_help": "Optional per season: h1 = the home page main heading (SEO), question + answer = the question shoppers ask and the one-sentence answer shown under the H1, also given to search engines and AI assistants as a FAQ answer (AEO). Without them the headline is used.",
   "_seasons_help": "A packet goes live on its live_from date (month-day). The previous packet becomes Clearance (25% off) for clearance_weeks. If the live packet has no products yet, the newest packet that has products stays live.",
   "clearance_weeks": 4,
   "clearance_discount": 0.25,
