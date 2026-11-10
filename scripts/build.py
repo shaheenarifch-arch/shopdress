@@ -381,8 +381,30 @@ def build(today):
 
     # seo
     urls = ["", "clearance/"] + [d["id"] + "/" for d in DEPTS] + list(dict.fromkeys(f"p/{p['id']}.html" for p in live_items + clr_items)) + [f"help/{s}.html" for s in HELP]
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE['domain']}/{u}</loc></url>" for u in urls) + "</urlset>")
-    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE['domain']}/sitemap.xml\n")
+    # sitemap: lastmod = build date, so Google and Bing re-crawl after each season change
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE['domain']}/{u}</loc><lastmod>{today.isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
+    # robots: search engines and AI assistants may crawl the shop; cart and order pages stay out
+    write("robots.txt", "# ShopDress robots.txt. Help: https://developers.google.com/search/docs/crawling-indexing/robots/intro\n"
+                        "User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /order/\n\n"
+                        f"# Store summary for AI assistants: {SITE['domain']}/llms.txt (format: https://llmstxt.org)\n"
+                        f"Sitemap: {SITE['domain']}/sitemap.xml\n")
+    # llms.txt: plain-language store summary for AI assistants (AEO). Format: https://llmstxt.org
+    def line(p, clr=False):
+        price = clearance_price(p) if clr or p["id"] in PICKS else price_of(p)
+        return f"- [{p['name']}]({SITE['domain']}/p/{p['id']}.html): {'from ' if has_range(p) else ''}${price:.2f}" + (" (clearance)" if clr else "")
+    llms = [f"# {SITE['name']}", "", f"> {answer}", "",
+            f"ShopDress ({SITE['domain']}) is a US online off-price clothing store for women, men and kids. "
+            f"Current collection: {live['name']}. Orders ship from a US warehouse and usually arrive in 5–10 business days. "
+            f"Shipping is free on orders over ${PR['free_shipping_over']}, and unworn items with tags can be returned within 30 days. "
+            f"Contact: {SITE['support_email']}.", "",
+            "## Shop", f"- [Home]({SITE['domain']}/): new {live['name'].lower()} collection",
+            *[f"- [{d['name']}]({SITE['domain']}/{d['id']}/)" for d in DEPTS],
+            f"- [Clearance]({SITE['domain']}/clearance/): trending styles at our lowest prices", "",
+            "## Trending now", *[line(p) for p in trend], "",
+            "## On clearance", *[line(p, True) for p in clr_items[:12]], "",
+            "## Help", *[f"- [{t}]({SITE['domain']}/help/{slug}.html)" for slug, (t, _) in HELP.items()], "",
+            "## Optional", f"- [Sitemap]({SITE['domain']}/sitemap.xml): every page on the site"]
+    write("llms.txt", "\n".join(llms) + "\n")
     write("_headers", "/embed/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n"
                       "/data/*\n  Cache-Control: no-cache\n")
     write("CNAME", "shopdress.us\n")
