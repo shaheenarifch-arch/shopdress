@@ -44,6 +44,7 @@ def crumbs_ld(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE["domain"] + "/" + u} for i, (n, u) in enumerate(items)]}
 PICKS = set()  # ids of the always-on clearance picks, filled in build()
+BANDS = []  # shop-by-price bands that have styles, e.g. [10, 20, 50]; filled in build() from data/config.json -> price_bands
 DEPTS = CFG["departments"]
 e = html.escape
 
@@ -210,7 +211,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <link rel="preconnect" href="https://wsrv.nl" crossorigin>
 <link rel="stylesheet" href="{up}assets/style.css">
 </head><body>
-<div class="topbar">Free US shipping on orders over ${PR['free_shipping_over']} · 30-day returns · <a href="{up}help/shipping.html">Shipping help</a></div>
+<div class="topbar">Free US shipping on orders over ${PR['free_shipping_over']}<span class="tb-x"> · 30-day returns</span> · <a href="{up}help/shipping.html">Shipping help</a></div>
 <header class="hdr"><div class="wrap hdr-in">
 <a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark">SD</span><span>Shop<b>Dress</b></span></a>
 <nav class="nav">{nav}<a class="clr" href="{up}clearance/">Clearance</a></nav>
@@ -220,7 +221,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <footer class="ftr">{"" if 'data-nl="home"' in body else '<div class="wrap">' + signup("footer", nl_offer(), f'New arrivals, clearance drops and members-only deals. Unsubscribe anytime. <a href="{up}help/privacy.html">Privacy</a>') + '</div>'}<div class="wrap ftr-in">
 <div><a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark">SD</span><span>Shop<b>Dress</b></span></a><p>{e(SITE['tagline'])}.</p></div>
 <div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a><a href="mailto:{SITE['support_email']}">{e(SITE['support_email'])}</a></div>
-<div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}<a href="{up}clearance/">Clearance</a></div>
+<div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}<a href="{up}clearance/">Clearance</a>{''.join(f'<a href="{up}under-{n}/">Under ${n}</a>' for n in BANDS)}</div>
 <div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a>{f'<a href="{up}blog/">Style blog</a>' if HAS_BLOG else ''}<a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
 </div><p class="wrap copy">© {dt.date.today().year} ShopDress · shopdress.us</p></footer>
 <script src="{up}assets/app.js"></script>
@@ -303,6 +304,8 @@ def product_page(p, clearance=False, related=()):
 <li>↩️ Easy 30-day returns. <a href="../help/returns.html">How returns work</a></li>
 <li>💬 Questions? <a href="../help/contact.html">Contact us</a></li></ul>
 </div></div>
+<div class="buybar" data-buybar><div><b>${now:.2f}</b><span class="hint" data-buybar-size>{'One size' if len(sizes_for(p)) == 1 else 'Pick a size'}</span></div>
+<button class="btn" data-buy>Add to cart</button></div>
 {f'<section><h2>More {e(dname.lower())} styles you may like</h2><div class="grid">{more}</div></section>' if more else ''}</div>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 <script type="application/ld+json">{json.dumps(bc)}</script>"""
@@ -390,6 +393,10 @@ def build(today):
     PICKS.clear()
     PICKS.update(p["id"] for p in picks)
     clr_items = picks + [p for p in PRODUCTS if clearance and p["packet"] == clearance["id"] and p["id"] not in PICKS]
+    # shop by price: every live style selling below each band (Clearance price counts). Empty bands stay hidden.
+    sell = lambda p: clearance_price(p) if p["id"] in PICKS else price_of(p)
+    band_items = {n: [p for p in live_items if sell(p) < n] for n in CFG.get("price_bands", [])}
+    BANDS[:] = [n for n, items in band_items.items() if items]
 
     global SEASON_HERO
     SEASON_HERO = (live.get("hero") or {}).get("image", "")
@@ -421,7 +428,9 @@ def build(today):
 <h1>{e(h1)}</h1><p><b>{e(live['headline'])}:</b> {e(answer if live.get("answer") else live['sub'] + " " + answer)}</p>
 <a class="btn" href="women/">Shop Women</a> <a class="btn ghost" href="men/">Shop Men</a></div></section>
 <section class="wrap"><h2>Shop by department</h2><div class="tiles">{tiles}</div></section>
+{('<section class="wrap"><h2>Shop by price</h2><div class="bands">' + "".join(f'<a class="band" href="under-{n}/"><small>Under</small><b>${n}</b><span>{len(band_items[n])} styles</span></a>' for n in BANDS) + '</div></section>') if BANDS else ''}
 <section class="wrap"><h2>Trending now</h2>{grid(trend, '')}</section>
+{f'<section class="wrap"><h2>Deals under ${BANDS[0]}</h2>{grid(band_items[BANDS[0]][:8], "")}<p><a href="under-{BANDS[0]}/">See all {len(band_items[BANDS[0]])} styles under ${BANDS[0]} →</a></p></section>' if BANDS else ''}
 {f'<section class="wrap"><h2>{"Clearance: last chance on " + e(clearance["name"]) if clearance else "Clearance: trending styles for less"}</h2>{grid(clr_items[:8], "", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
 <section class="wrap nl-hero">{signup("home", nl_offer() + " ✉️", 'Join the ShopDress list for new season collections, clearance drops and members-only deals. One email a week at most. <a href="help/privacy.html">Privacy</a>')}</section>
 <section class="wrap why"><div><b>🚚 US warehouse</b><p>Ships fast from inside the US. <a href="help/shipping.html">Shipping help</a></p></div>
@@ -444,6 +453,18 @@ def build(today):
         write(f"{d['id']}/index.html", page(f"{dt_} | ShopDress", b, ddesc, f"{d['id']}/", 1, image=items[0]["image"] if items else ""))
     cb = f'<div class="wrap"><h1>Clearance</h1><p class="hint">Trending, designer-look styles at our lowest prices{", plus last season&#39;s " + e(clearance["name"]) + " styles at 25% off" if clearance else ""}. {len(clr_items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/faq.html">How Clearance works</a></p>' + (grid(clr_items, "../", True) if clr_items else '<p class="hint">No clearance right now. When a new season starts, last season\'s styles land here at 25% off for 4 weeks. <a href="../help/faq.html">How seasons work</a></p>') + "</div>"
     write("clearance/index.html", page("Clearance Sale: Family Clothing Deals | ShopDress", cb, f"Shop {len(clr_items)} trending, designer-look clothing styles at ShopDress's lowest prices. Clearance deals for women, men and kids with free US shipping over ${PR['free_shipping_over']}.", "clearance/", 1, image=clr_items[0]["image"] if clr_items else ""))
+
+    # shop-by-price pages: /under-10/ etc. Bands come from data/config.json -> price_bands
+    for n in BANDS:
+        items = band_items[n]
+        others = " · ".join(f'<a href="../under-{m}/">Under ${m}</a>' for m in BANDS if m != n)
+        b = (f'<script type="application/ld+json">{json.dumps(crumbs_ld([("Home", ""), (f"Under ${n}", f"under-{n}/")]))}</script>'
+             f'<div class="wrap"><div class="crumbs"><a href="../index.html">Home</a> › Under ${n}</div><h1>Clothing Under ${n}</h1>'
+             f'<p class="hint">{len(items)} brand-new styles for women, men and kids, all under ${n}, Clearance included. Also shop: {others} · '
+             f'<a href="../help/size-guide.html">Size guide</a> · <a href="../help/shipping.html">Shipping</a></p>{grid(items, "../")}</div>')
+        bdesc = (f"Shop {len(items)} brand-new clothing styles under ${n} for women, men and kids at ShopDress, from ${min(sell(p) for p in items):.2f}. "
+                 f"Free US shipping over ${PR['free_shipping_over']} and 30-day returns.")
+        write(f"under-{n}/index.html", page(f"Clothing Under ${n}: Off-Price Deals | ShopDress", b, bdesc, f"under-{n}/", 1, image=items[0]["image"]))
 
     # products
     def related(p):  # 4 more styles from the same department: internal links for Google + more to browse
@@ -502,7 +523,7 @@ def build(today):
         write("blog/index.html", page("Style Blog: Fashion Tips & Deals | ShopDress",
               f'<div class="wrap help"><h1>ShopDress Style Blog</h1><p class="hint">Outfit ideas, size help and deal guides from the ShopDress team.</p><ul class="posts">{lis}</ul></div>',
               "Outfit ideas, sizing help and off-price fashion guides for women, men and kids from the ShopDress team.", "blog/", 1))
-    urls = ["", "clearance/"] + [d["id"] + "/" for d in DEPTS] + list(dict.fromkeys(f"p/{p['id']}.html" for p in live_items + clr_items)) + [f"help/{s}.html" for s in HELP]
+    urls = ["", "clearance/"] + [d["id"] + "/" for d in DEPTS] + [f"under-{n}/" for n in BANDS] + list(dict.fromkeys(f"p/{p['id']}.html" for p in live_items + clr_items)) + [f"help/{s}.html" for s in HELP]
     urls = list(dict.fromkeys(urls + (["blog/"] if posts else []) + [u for u, _ in posts] + atlas_sitemap_urls()))
     # sitemap: lastmod = build date, so Google and Bing re-crawl after each season change
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE['domain']}/{u}</loc><lastmod>{today.isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
@@ -522,7 +543,8 @@ def build(today):
             f"Contact: {SITE['support_email']}.", "",
             "## Shop", f"- [Home]({SITE['domain']}/): new {live['name'].lower()} collection",
             *[f"- [{d['name']}]({SITE['domain']}/{d['id']}/)" for d in DEPTS],
-            f"- [Clearance]({SITE['domain']}/clearance/): trending styles at our lowest prices", "",
+            f"- [Clearance]({SITE['domain']}/clearance/): trending styles at our lowest prices",
+            *[f"- [Under ${n}]({SITE['domain']}/under-{n}/): {len(band_items[n])} styles under ${n}" for n in BANDS], "",
             "## Trending now", *[line(p) for p in trend], "",
             "## On clearance", *[line(p, True) for p in clr_items[:12]], "",
 *(["## Style blog", *[f"- [{t}]({SITE['domain']}/{u})" for u, t in posts[:20]], ""] if posts else []),
