@@ -1,0 +1,40 @@
+/* ShopDress cart: kept in this browser only. Help: /help/faq.html */
+(function(){
+  var KEY='sd_cart';
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}}
+  function save(c){try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){} count()}
+  function count(){var n=load().reduce(function(a,i){return a+i.qty},0);var el=document.getElementById('cart-count');if(el)el.textContent=n}
+  function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest('[data-add]');if(!b)return;
+    var p=JSON.parse(b.getAttribute('data-add'));
+    p.size=(document.getElementById('size')||{}).value||'';p.color=((document.getElementById('color')||{}).value||'').trim()||'As pictured';
+    var c=load(),hit=c.find(function(i){return i.id===p.id&&i.size===p.size&&i.color===p.color});
+    if(hit)hit.qty++;else{p.qty=1;c.push(p)}save(c);toast('Added to cart ✓');
+  });
+  function money(n){return '$'+n.toFixed(2)}
+  function renderCart(){
+    var box=document.getElementById('cart');if(!box)return;var c=load();
+    if(!c.length){box.innerHTML='<p>Your cart is empty. <a href="index.html">Start shopping →</a></p>';return}
+    var sub=c.reduce(function(a,i){return a+i.price*i.qty},0);
+    box.innerHTML=c.map(function(i,k){return '<div class="cart-row"><img src="'+i.image+'" alt=""><div><b>'+i.name+'</b><div class="hint">Size: '+i.size+' · Color: '+i.color+'</div><button data-rm="'+k+'">Remove</button></div><input class="qty" type="number" min="1" value="'+i.qty+'" data-q="'+k+'"><b>'+money(i.price*i.qty)+'</b></div>'}).join('')+
+      '<div class="total">Subtotal: <b>'+money(sub)+'</b><div class="hint">'+(sub>=window.SD_FREE?'You get free shipping 🎉':'Add '+money(window.SD_FREE-sub)+' more for free shipping')+'</div></div><button class="btn" id="checkout" style="float:right">Checkout</button><div style="clear:both"></div><div id="co-msg" class="hint"></div>';
+  }
+  document.addEventListener('click',function(ev){
+    var r=ev.target.closest('[data-rm]');if(r){var c=load();c.splice(+r.getAttribute('data-rm'),1);save(c);renderCart();return}
+    if(ev.target.id==='checkout'){
+      var items=load().map(function(i){return {id:i.id,qty:i.qty,size:i.size,color:i.color}});
+      if(window.SD_CHECKOUT){
+        ev.target.disabled=true;ev.target.textContent='Opening secure checkout…';
+        fetch(window.SD_CHECKOUT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items})})
+          .then(function(r){return r.json()}).then(function(d){if(d.url)location.href=d.url;else throw 0})
+          .catch(function(){ev.target.disabled=false;ev.target.textContent='Checkout';document.getElementById('co-msg').innerHTML='Checkout is busy. Please try again in a minute or <a href="help/contact.html">contact us</a>.'});
+      }else{
+        var lines=load().map(function(i){return i.qty+' x '+i.name+' ('+i.size+', '+i.color+') '+money(i.price*i.qty)}).join('%0A');
+        document.getElementById('co-msg').innerHTML='Online card checkout opens soon. In the meantime, <a href="mailto:'+window.SD_EMAIL+'?subject=ShopDress%20order&body='+lines+'%0A%0AName:%0AShipping address:">email us your order</a> and we\'ll reply with a secure payment link.';
+      }
+    }
+  });
+  document.addEventListener('change',function(ev){var q=ev.target.getAttribute&&ev.target.getAttribute('data-q');if(q===null||q===undefined)return;var c=load();c[+q].qty=Math.max(1,parseInt(ev.target.value)||1);save(c);renderCart()});
+  count();renderCart();
+})();

@@ -1,0 +1,38 @@
+{
+  "_help": "ShopDress settings. Pricing formula: price = (CJ cost + US delivery + tax) x (1 + markup), rounded up to .99. Edit numbers here, then run: python3 scripts/build.py",
+  "site": {
+    "name": "ShopDress",
+    "domain": "https://shopdress.us",
+    "tagline": "Brand-new styles at off-price prices for the whole family",
+    "support_email": "support@shopdress.us",
+    "operator": "Chambelli (GetServices.ai)"
+  },
+  "pricing": {
+    "tax_rate": 0.0625,
+    "markup": 0.40,
+    "_tax_help": "6.25% = Massachusetts sales tax rate, built into the price as a cost buffer. Sales tax owed by the buyer is still worked out at checkout.",
+    "delivery_usd": { "l": 4.50, "m": 5.95, "h": 7.95 },
+    "_delivery_help": "Estimated CJ US-warehouse delivery by weight class: l = light (leggings, hats, gloves), m = medium (tops, sweaters, hoodies), h = heavy (coats, sets, shoes). Chambelli replaces these with the real CJ freight quote once the CJ API key is set. Items CJ ships free use 0.",
+    "free_shipping_over": 49
+  },
+  "seasons": [
+    { "id": "winter", "name": "Winter", "live_from": "11-15", "emoji": "❄️", "headline": "Winter Warm-Up", "sub": "Cozy coats, knits and fleece. All under $40." },
+    { "id": "spring", "name": "Spring", "live_from": "02-15", "emoji": "🌸", "headline": "Spring Refresh", "sub": "Light layers, blouses, denim and sneakers." },
+    { "id": "summer", "name": "Summer", "live_from": "05-15", "emoji": "☀️", "headline": "Summer Steals", "sub": "Sundresses, tees, shorts and sandals." },
+    { "id": "fall", "name": "Fall", "live_from": "08-15", "emoji": "🍂", "headline": "Fall Favorites", "sub": "Flannels, denim jackets, joggers and boots." }
+  ],
+  "_seasons_help": "A packet goes live on its live_from date (month-day). The previous packet becomes Clearance (25% off) for clearance_weeks. If the live packet has no products yet, the newest packet that has products stays live.",
+  "clearance_weeks": 4,
+  "clearance_discount": 0.25,
+  "departments": [
+    { "id": "women", "name": "Women" },
+    { "id": "men", "name": "Men" },
+    { "id": "kids", "name": "Kids" },
+    { "id": "shoes", "name": "Shoes" },
+    { "id": "active", "name": "Active" }
+  ],
+  "checkout": {
+    "endpoint": "",
+    "_help": "URL of the Chambelli checkout API that creates a Stripe Checkout session (POST {items:[{id,qty,size,color}]}, returns {url}). Empty = checkout shows 'opening soon' and collects an order request by email."
+  }
+}
