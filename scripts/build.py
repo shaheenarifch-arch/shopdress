@@ -228,12 +228,13 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 </body></html>"""
 
 
-def card(p, up, clearance=False, hidden=False):
+def card(p, up, clearance=False, hidden=False, tags_of=None):
     clearance = clearance or p["id"] in PICKS
     price = price_of(p)
     now = clearance_price(p) if clearance else price
     was = f'<s>${price:.2f}</s> ' if clearance else ""
-    tags = f' data-for="{" ".join(p["for"])}"' if p.get("for") else ""
+    t = tags_of(p) if tags_of else p.get("for")
+    tags = f' data-for="{" ".join(t)}"' if t else ""
     return f"""<a class="card{' more' if hidden else ''}"{tags} href="{up}p/{p['id']}.html">
 <div class="img">{img(p['image'], 600, f'alt="{e(p["name"])}" loading="lazy" width="300" height="400"')}{'<span class="tag">Clearance</span>' if clearance else ''}</div>
 <div class="nm">{e(p['name'])}</div><div class="pr">{was}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div></a>"""
@@ -242,8 +243,9 @@ def card(p, up, clearance=False, hidden=False):
 # Department tabs (data/config.json -> departments -> tabs): filter buttons such as Women / Men / Active Women.
 # Each product says who it is for in data/products.json -> "for". assets/app.js does the filtering;
 # a link like /accessories/#men opens that tab directly. Empty tabs are hidden.
-def tab_bar(d, items):
-    tabs = [(t, sum(t["id"] in p.get("for", ()) for p in items)) for t in d.get("tabs", [])]
+def tab_bar(d, items, tags_of=None):
+    tags_of = tags_of or (lambda p: p.get("for", ()))
+    tabs = [(t, sum(t["id"] in tags_of(p) for p in items)) for t in d.get("tabs", [])]
     tabs = [(t, n) for t, n in tabs if n]
     if not tabs:
         return ""
@@ -272,8 +274,8 @@ def shop_more(dept):
 PAGE_SIZE = 48  # cards shown per page on department and Clearance pages; "Show more" reveals the next batch
 
 
-def grid(items, up, clearance=False):
-    cards = "".join(card(p, up, clearance, i >= PAGE_SIZE) for i, p in enumerate(items))
+def grid(items, up, clearance=False, tags_of=None):
+    cards = "".join(card(p, up, clearance, i >= PAGE_SIZE, tags_of) for i, p in enumerate(items))
     if len(items) <= PAGE_SIZE:
         return '<div class="grid">' + cards + "</div>"
     return (f'<div class="grid paged" data-step="{PAGE_SIZE}">' + cards + "</div>"
@@ -482,7 +484,10 @@ def build(today):
                  + (f" from ${low:.2f}" if items else "") + f" at ShopDress. Off-price deals, free US shipping over ${PR['free_shipping_over']} and 30-day returns.")
         b = b.replace("<h1>", '<script type="application/ld+json">' + json.dumps(crumbs_ld([("Home", ""), (d["name"], d["id"] + "/")])) + "</script><h1>", 1)
         write(f"{d['id']}/index.html", page(f"{dt_} | ShopDress", b, ddesc, f"{d['id']}/", 1, image=items[0]["image"] if items else ""))
-    cb = f'<div class="wrap"><h1>Clearance</h1><p class="hint">Trending, designer-look styles at our lowest prices{", plus last season&#39;s " + e(clearance["name"]) + " styles at 25% off" if clearance else ""}. {len(clr_items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/faq.html">How Clearance works</a></p>' + (grid(clr_items, "../", True) if clr_items else '<p class="hint">No clearance right now. When a new season starts, last season\'s styles land here at 25% off for 4 weeks. <a href="../help/faq.html">How seasons work</a></p>') + "</div>"
+    # Clearance tabs (data/config.json -> clearance -> tabs): each style goes in its department's tab
+    clr_tab = lambda p: [CLR.get("tab_of", {}).get(p["dept"], p["dept"])]
+    clr_bar = tab_bar({"name": "Clearance", "tabs": CLR.get("tabs", [])}, clr_items, clr_tab)
+    cb = f'<div class="wrap"><h1>Clearance</h1><p class="hint">Trending, designer-look styles at our lowest prices{", plus last season&#39;s " + e(clearance["name"]) + " styles at 25% off" if clearance else ""}. {len(clr_items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/faq.html">How Clearance works</a></p>' + clr_bar + (grid(clr_items, "../", True, clr_tab) if clr_items else '<p class="hint">No clearance right now. When a new season starts, last season\'s styles land here at 25% off for 4 weeks. <a href="../help/faq.html">How seasons work</a></p>') + "</div>"
     write("clearance/index.html", page("Clearance Sale: Family Clothing Deals | ShopDress", cb, f"Shop {len(clr_items)} trending, designer-look clothing styles at ShopDress's lowest prices. Clearance deals for women, men and kids with free US shipping over ${PR['free_shipping_over']}.", "clearance/", 1, image=clr_items[0]["image"] if clr_items else ""))
 
     # shop-by-price pages: /under-10/ etc. Bands come from data/config.json -> price_bands
