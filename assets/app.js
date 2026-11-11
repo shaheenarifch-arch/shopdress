@@ -135,3 +135,6 @@
   fetch('../data/search.json').then(function(r){return r.json()}).then(function(d){data=d;run();if(!q)inp.focus()})
     .catch(function(){cnt.innerHTML='Search is busy right now. Please try again, or browse the departments in the menu.'});
 })();
+
+/* Shop-by-department carousel: left/right arrows scroll one screen of tiles; each arrow hides at its end */
+(function(){document.querySelectorAll('[data-car]').forEach(function(c){var t=c.querySelector('.tiles'),l=c.querySelector('.ar.l'),r=c.querySelector('.ar.r');function upd(){l.hidden=t.scrollLeft<5;r.hidden=t.scrollLeft+t.clientWidth>=t.scrollWidth-5}l.onclick=function(){t.scrollBy({left:-t.clientWidth*0.8,behavior:'smooth'})};r.onclick=function(){t.scrollBy({left:t.clientWidth*0.8,behavior:'smooth'})};t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd()})})();
