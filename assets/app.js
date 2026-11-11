@@ -15,10 +15,10 @@
   function money(n){return '$'+n.toFixed(2)}
   function renderCart(){
     var box=document.getElementById('cart');if(!box)return;var c=load();
-    if(!c.length){box.innerHTML='<p>Your cart is empty. <a href="index.html">Start shopping →</a></p>';return}
+    if(!c.length){box.innerHTML='<p>Your cart is empty. Find something you love:</p><p class="also"><a href="women/">Women</a> · <a href="men/">Men</a> · <a href="kids/">Kids</a> · <a href="shoes/">Shoes</a> · <a href="accessories/">Accessories</a> · <a href="clearance/">Clearance</a> · <a href="search/">Search</a></p>';return}
     var sub=c.reduce(function(a,i){return a+i.price*i.qty},0);
-    box.innerHTML=c.map(function(i,k){return '<div class="cart-row"><img src="'+i.image+'" alt=""><div><b>'+i.name+'</b><div class="hint">Size: '+i.size+' · Color: '+i.color+'</div><button data-rm="'+k+'">Remove</button></div><input class="qty" type="number" min="1" value="'+i.qty+'" data-q="'+k+'"><b>'+money(i.price*i.qty)+'</b></div>'}).join('')+
-      '<div class="total">Subtotal: <b>'+money(sub)+'</b><div class="hint">'+(sub>=window.SD_FREE?'You get free shipping 🎉':'Add '+money(window.SD_FREE-sub)+' more for free shipping')+'</div></div><div class="code-box"><label for="sd-code">Discount code <a class="help" href="help/faq.html#codes">How to get one</a></label><input id="sd-code" placeholder="WELCOME-XXXXXX" autocomplete="off" autocapitalize="characters"><span class="hint">Applied at checkout. Not valid on Clearance items.</span></div><button class="btn" id="checkout" style="float:right">Checkout</button><div style="clear:both"></div><div id="co-msg" class="hint"></div>';
+    box.innerHTML=c.map(function(i,k){return '<div class="cart-row"><img src="'+i.image+'" alt=""><div><b>'+i.name+'</b><div class="hint">Size: '+i.size+' · Color: '+i.color+'</div><button data-rm="'+k+'" aria-label="Remove '+i.name+'">Remove</button></div><input class="qty" type="number" min="1" value="'+i.qty+'" data-q="'+k+'" aria-label="Quantity of '+i.name+'" title="Change the number to update your cart"><b>'+money(i.price*i.qty)+'</b></div>'}).join('')+
+      '<div class="total">Subtotal: <b>'+money(sub)+'</b><div class="hint">'+(sub>=window.SD_FREE?'You get free shipping 🎉':'Add '+money(window.SD_FREE-sub)+' more for free shipping')+'</div></div><div class="code-box"><label for="sd-code">Discount code <a class="help" href="help/faq.html#codes">How to get one</a></label><input id="sd-code" placeholder="WELCOME-XXXXXX" autocomplete="off" autocapitalize="characters"><span class="hint">Applied at checkout. Not valid on Clearance items.</span></div><p class="hint" style="text-align:right">Wrong size or color? Remove it and add it again from the product page.</p><button class="btn" id="checkout" style="float:right">Checkout securely</button><div style="clear:both"></div><p class="hint" style="text-align:right">You pay on Stripe&#39;s secure page. We never see your card number. <a href="help/faq.html">Questions?</a></p><div id="co-msg" class="hint"></div>';
   }
   document.addEventListener('click',function(ev){
     var r=ev.target.closest('[data-rm]');if(r){var c=load();c.splice(+r.getAttribute('data-rm'),1);save(c);renderCart();return}
@@ -50,7 +50,7 @@
   /* "Show more styles": reveal the next batch of cards on long department/Clearance pages */
   document.addEventListener('click',function(ev){
     var m=ev.target.closest('[data-more]');if(!m)return;
-    var row=m.parentNode,g=row.previousElementSibling,step=+g.getAttribute('data-step')||48;
+    var row=m.parentNode,g=row.previousElementSibling;if(g.hasAttribute('data-ls'))return;var step=+g.getAttribute('data-step')||48;
     var hid=g.querySelectorAll('.card.more');for(var i=0;i<Math.min(step,hid.length);i++)hid[i].classList.remove('more');
     var left=g.querySelectorAll('.card.more').length,all=g.querySelectorAll('.card').length;
     row.querySelector('[data-shown]').textContent='Showing '+(all-left)+' of '+all;if(!left)m.remove();
@@ -69,26 +69,69 @@
   if(document.getElementById('order-done'))save([]); /* paid: empty the cart */
   count();renderCart();
 })();
-/* Department tabs (Accessories, Shoes): show only the styles for the picked tab, e.g. Women, Men, Kids Boys.
-   Cards say who they're for in data-for. The URL hash (#men) keeps the tab, so menu links can open it. Help: README.md */
+/* Listing pages (departments, Clearance, Under $N): tabs + sort + "Show more", all in the browser.
+   Tabs: cards say who they're for in data-for; the URL hash (#men) keeps the tab, so links can open it.
+   Sort: Most popular (page order) or by data-price. "Show more" reveals 48 more styles at a time. Help: README.md */
 (function(){
-  var bar=document.querySelector('[data-tabs]');if(!bar)return;
-  var grid=bar.parentNode.querySelector('.grid'),more=grid&&grid.nextElementSibling&&grid.nextElementSibling.classList.contains('more-row')?grid.nextElementSibling:null;
-  if(!grid)return;var cards=[].slice.call(grid.querySelectorAll('.card'));
-  cards.forEach(function(c){if(c.classList.contains('more'))c.setAttribute('data-paged','')});
-  function pick(id){
-    if(!bar.querySelector('[data-tab="'+id+'"]'))id='';
-    [].forEach.call(bar.querySelectorAll('[data-tab]'),function(b){var on=b.getAttribute('data-tab')===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-    cards.forEach(function(c){
-      if(id){c.classList.remove('more');c.hidden=(' '+(c.getAttribute('data-for')||'')+' ').indexOf(' '+id+' ')<0}
-      else{c.hidden=false;if(c.hasAttribute('data-paged'))c.classList.add('more')}
-    });
-    if(more){more.hidden=!!id;var btn=more.querySelector('[data-more]'),sh=more.querySelector('[data-shown]');if(!id&&sh)sh.textContent='Showing '+grid.querySelectorAll('.card:not(.more)').length+' of '+cards.length}
+  var bar=document.querySelector('[data-tabs]'),sel=document.querySelector('[data-sort]');if(!bar&&!sel)return;
+  var grid=document.querySelector('main .wrap > .grid');if(!grid)return;
+  var more=grid.nextElementSibling&&grid.nextElementSibling.classList.contains('more-row')?grid.nextElementSibling:null;
+  var step=+grid.getAttribute('data-step')||48,shown=step,tab='',sort='';
+  var cards=[].slice.call(grid.querySelectorAll('.card'));cards.forEach(function(c,i){c._i=i});
+  grid.setAttribute('data-ls','');/* tells the generic "Show more" handler to leave this grid to us */
+  function apply(){
+    var list=cards.slice();
+    if(sort)list.sort(function(a,b){var d=(+a.getAttribute('data-price'))-(+b.getAttribute('data-price'));return sort==='price-desc'?-d:(d||a._i-b._i)});
+    list.forEach(function(c){grid.appendChild(c)});
+    var match=list.filter(function(c){return !tab||(' '+(c.getAttribute('data-for')||'')+' ').indexOf(' '+tab+' ')>=0});
+    cards.forEach(function(c){c.hidden=true;c.classList.remove('more')});
+    match.forEach(function(c,i){c.hidden=false;if(!tab&&i>=shown)c.classList.add('more')});
+    if(more){var left=tab?0:Math.max(0,match.length-shown);more.hidden=!left;var sh=more.querySelector('[data-shown]');if(sh)sh.textContent='Showing '+(match.length-left)+' of '+match.length}
+    if(bar)[].forEach.call(bar.querySelectorAll('[data-tab]'),function(b){var on=b.getAttribute('data-tab')===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   }
-  bar.addEventListener('click',function(ev){var b=ev.target.closest('[data-tab]');if(!b)return;var id=b.getAttribute('data-tab');
-    history.replaceState(null,'',id?'#'+id:location.pathname+location.search);pick(id)});
-  window.addEventListener('hashchange',function(){pick(location.hash.slice(1))});
-  /* cards revealed with "Show more" stay revealed when switching back to All */
-  document.addEventListener('click',function(ev){if(ev.target.closest('[data-more]'))cards.forEach(function(c){if(!c.classList.contains('more'))c.removeAttribute('data-paged')})});
-  pick(location.hash.slice(1));
+  function pickTab(id){tab=bar&&id&&bar.querySelector('[data-tab="'+id+'"]')?id:'';apply()}
+  if(bar){
+    bar.addEventListener('click',function(ev){var b=ev.target.closest('[data-tab]');if(!b)return;var id=b.getAttribute('data-tab');
+      history.replaceState(null,'',id?'#'+id:location.pathname+location.search);pickTab(id)});
+    window.addEventListener('hashchange',function(){pickTab(location.hash.slice(1))});
+  }
+  if(sel)sel.addEventListener('change',function(){sort=sel.value;apply()});
+  if(more)more.addEventListener('click',function(ev){if(!ev.target.closest('[data-more]'))return;shown+=step;apply()});
+  pickTab(location.hash.slice(1));
+})();
+/* Back links: go back to the exact page and scroll spot the shopper came from when it was a ShopDress page;
+   otherwise (arrived from Google or a shared link) follow the link to the department or home page. */
+(function(){
+  var ref='';try{ref=document.referrer&&new URL(document.referrer).origin===location.origin?document.referrer:''}catch(e){}
+  [].forEach.call(document.querySelectorAll('[data-back]'),function(a){
+    if(ref&&history.length>1&&!/\/cart\.html/.test(location.pathname)){a.textContent='← Back';a.addEventListener('click',function(ev){ev.preventDefault();history.back()})}
+  });
+})();
+/* Back to top: appears after scrolling down a long page */
+(function(){
+  var b=document.querySelector('[data-totop]');if(!b)return;
+  function t(){b.hidden=window.scrollY<900}window.addEventListener('scroll',t,{passive:true});t();
+  b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});var m=document.getElementById('main');if(m)m.focus({preventScroll:true})});
+})();
+/* Search page: searches data/search.json (every live style) by name, department and who it's for */
+(function(){
+  var f=document.querySelector('[data-search]');if(!f)return;
+  var inp=f.querySelector('input'),out=document.querySelector('[data-search-results]'),cnt=document.querySelector('[data-search-count]'),none=document.querySelector('[data-search-empty]'),data=null;
+  var q=new URLSearchParams(location.search).get('q')||'';inp.value=q;
+  var hq=document.getElementById('hq');if(hq)hq.value=q;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function norm(t){return t.toLowerCase().replace(/[’']/g,'').replace(/s\b/g,'')}
+  function run(){
+    var words=norm(inp.value.trim()).split(/\s+/).filter(Boolean);
+    if(!words.length){out.innerHTML='';cnt.textContent='Type a word above to search every style.';none.hidden=true;return}
+    var hits=data.filter(function(p){var h=norm(p.n+' '+p.d+' '+p.k.replace(/-/g,' ')+(p.w?' clearance':''));return words.every(function(w){return h.indexOf(w)>=0})});
+    cnt.textContent=hits.length?hits.length+' style'+(hits.length>1?'s':'')+' found for “'+inp.value.trim()+'”':'';
+    none.hidden=!!hits.length;
+    out.innerHTML=hits.slice(0,120).map(function(p){return '<a class="card" href="../p/'+p.i+'.html"><div class="img"><img src="'+esc(p.m)+'" alt="'+esc(p.n)+'" loading="lazy" width="300" height="400">'+(p.w?'<span class="tag">Clearance</span>':'')+'</div><div class="nm">'+esc(p.n)+'</div><div class="pr">'+(p.w?'<s>$'+p.w.toFixed(2)+'</s> ':'')+(p.f?'From ':'')+'<b>$'+p.p.toFixed(2)+'</b></div></a>'}).join('')+(hits.length>120?'<p class="hint">Showing the first 120. Add another word to narrow it down.</p>':'');
+  }
+  f.addEventListener('submit',function(ev){ev.preventDefault();history.replaceState(null,'','?q='+encodeURIComponent(inp.value.trim()));run()});
+  inp.addEventListener('input',function(){if(data)run()});
+  cnt.textContent='Loading styles…';
+  fetch('../data/search.json').then(function(r){return r.json()}).then(function(d){data=d;run();if(!q)inp.focus()})
+    .catch(function(){cnt.innerHTML='Search is busy right now. Please try again, or browse the departments in the menu.'});
 })();

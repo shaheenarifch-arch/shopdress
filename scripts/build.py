@@ -211,13 +211,17 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <link rel="preconnect" href="https://wsrv.nl" crossorigin>
 <link rel="stylesheet" href="{up}assets/style.css">
 </head><body>
+<a class="skip" href="#main">Skip to main content</a>
 <div class="topbar">Free US shipping on orders over ${PR['free_shipping_over']}<span class="tb-x"> · 30-day returns</span> · <a href="{up}help/shipping.html">Shipping help</a></div>
 <header class="hdr"><div class="wrap hdr-in">
 <a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark">SD</span><span>Shop<b>Dress</b></span></a>
-<nav class="nav">{nav}<a class="clr" href="{up}clearance/">Clearance</a></nav>
+<nav class="nav" aria-label="Departments">{nav}<a class="clr" href="{up}clearance/">Clearance</a></nav>
+<form class="hsearch" action="{up}search/" role="search"><label class="sr" for="hq">Search styles</label><input id="hq" name="q" type="search" placeholder="Search styles" autocomplete="off"></form>
+<a class="search-link" href="{up}search/" aria-label="Search">Search</a>
 <a class="cart-link" href="{up}cart.html" aria-label="Cart">Cart <span id="cart-count">0</span></a>
 </div></header>
-<main>{body}</main>
+<main id="main" tabindex="-1">{body}</main>
+<button class="totop" type="button" data-totop hidden aria-label="Back to top">↑ Top</button>
 <footer class="ftr">{"" if 'data-nl="home"' in body else '<div class="wrap">' + signup("footer", nl_offer(), f'New arrivals, clearance drops and members-only deals. Unsubscribe anytime. <a href="{up}help/privacy.html">Privacy</a>') + '</div>'}<div class="wrap ftr-trust"><span>Free US shipping over ${PR['free_shipping_over']}</span><span>30-day easy returns</span><span>Secure checkout</span><span>Brand-new styles only</span></div><div class="wrap ftr-in">
 <div><a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark">SD</span><span>Shop<b>Dress</b></span></a><p>{e(SITE['tagline'])}.</p></div>
 <div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a><a class="mail" href="mailto:{SITE['support_email']}">{e(SITE['support_email'])}</a></div>
@@ -235,7 +239,7 @@ def card(p, up, clearance=False, hidden=False, tags_of=None):
     was = f'<s>${price:.2f}</s> ' if clearance else ""
     t = tags_of(p) if tags_of else p.get("for")
     tags = f' data-for="{" ".join(t)}"' if t else ""
-    return f"""<a class="card{' more' if hidden else ''}"{tags} href="{up}p/{p['id']}.html">
+    return f"""<a class="card{' more' if hidden else ''}"{tags} data-price="{now:.2f}" href="{up}p/{p['id']}.html">
 <div class="img">{img(p['image'], 600, f'alt="{e(p["name"])}" loading="lazy" width="300" height="400"')}{'<span class="tag">Clearance</span>' if clearance else ''}</div>
 <div class="nm">{e(p['name'])}</div><div class="pr">{was}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div></a>"""
 
@@ -252,7 +256,7 @@ def tab_bar(d, items, tags_of=None):
     btns = "".join(f'<button type="button" class="tab" data-tab="{t["id"]}" aria-pressed="false">{e(t["name"])} <small>{n}</small></button>' for t, n in tabs)
     return (f'<div class="tabs" data-tabs role="group" aria-label="Filter {e(d["name"].lower())}">'
             f'<button type="button" class="tab on" data-tab="" aria-pressed="true">All <small>{len(items)}</small></button>{btns}</div>'
-            f'<p class="hint">Pick a tab to see styles for women, men, active or kids. Unisex styles show in more than one tab. '
+            f'<p class="hint">{e(d.get("tab_hint") or "Pick a tab to see styles for women, men, active or kids. Unisex styles show in more than one tab.")} '
             f'<a href="../help/size-guide.html">Size guide</a></p>')
 
 
@@ -269,6 +273,29 @@ SHOP_MORE = {
 def shop_more(dept):
     links = SHOP_MORE.get(dept)
     return ('<p class="also">Also shop: ' + " · ".join(f'<a href="../{u}">{e(n)}</a>' for n, u in links) + "</p>") if links else ""
+
+
+def navbar(up, crumbs, back=None):
+    """Back link + breadcrumbs shown at the top of inner pages.
+    crumbs = [(name, href or None)], href relative to the site root. The Back link goes to the page the
+    shopper came from (assets/app.js uses the browser history when they came from ShopDress); if they
+    arrived from Google or a link, it goes to `back` = (label, href), or else to the last linked crumb."""
+    trail = [("Home", "index.html")] + crumbs
+    links = [c for c in trail if c[1]]
+    label, href = back or (links[-1][0], links[-1][1])
+    parts = [f'<a href="{up}{h}">{e(n)}</a>' if h else f'<span aria-current="page">{e(n)}</span>' for n, h in trail]
+    return (f'<div class="navbar"><a class="back" href="{up}{href}" data-back>← Back to {e(label)}</a>'
+            f'<nav class="crumbs" aria-label="Breadcrumb">{" › ".join(parts)}</nav></div>')
+
+
+def tools(n):
+    """Sort menu above a product grid (assets/app.js does the sorting in the browser)."""
+    if n < 2:
+        return ""
+    return ('<div class="tools"><label class="sort">Sort by <select data-sort aria-describedby="sort-help">'
+            '<option value="">Most popular</option><option value="price-asc">Price: low to high</option>'
+            '<option value="price-desc">Price: high to low</option></select></label>'
+            '<span class="hint" id="sort-help">Most popular shows the best sellers first.</span></div>')
 
 
 PAGE_SIZE = 48  # cards shown per page on department and Clearance pages; "Show more" reveals the next batch
@@ -302,7 +329,11 @@ def product_page(p, clearance=False, related=()):
     price = price_of(p)
     now = clearance_price(p) if clearance else price
     opts = "".join(f"<option>{e(s)}</option>" for s in sizes_for(p))
-    dname = next(d["name"] for d in DEPTS if d["id"] == p["dept"])
+    dept = next(d for d in DEPTS if d["id"] == p["dept"])
+    dname = dept["name"]
+    # if this department has tabs (Accessories, Shoes), breadcrumbs point at the product's own tab, e.g. Accessories › Women
+    tab = next((t for t in dept.get("tabs", []) if t["id"] in p.get("for", ())), None)
+    crumbs = [(dname, p["dept"] + "/")] + ([(tab["name"], f'{p["dept"]}/#{tab["id"]}')] if tab else [])
     ld = {
         "@context": "https://schema.org", "@type": "Product", "name": p["name"], "image": [p["image"]],
         "description": p["desc"], "brand": {"@type": "Brand", "name": "ShopDress"}, "sku": p["id"],
@@ -318,7 +349,7 @@ def product_page(p, clearance=False, related=()):
     bc = crumbs_ld([("Home", ""), (dname, p["dept"] + "/"), (p["name"], f"p/{p['id']}.html")])
     more = "".join(card(r, "../") for r in related)
     body = f"""<div class="wrap pd">
-<div class="crumbs"><a href="../index.html">Home</a> › <a href="../{p['dept']}/">{e(dname)}</a></div>
+{navbar("../", crumbs, (dname, p["dept"] + "/"))}<a class="skip" href="#buy">Skip to Add to cart</a>
 <div class="pd-grid">
 <div class="pd-img">{img(p['image'], 1000, f'alt="{e(p["name"])}" fetchpriority="high" width="500" height="667"')}</div>
 <div class="pd-info">
@@ -332,7 +363,7 @@ def product_page(p, clearance=False, related=()):
 <label>Color
 <input id="color" placeholder="As pictured (or type the color you want)"></label>
 <p class="hint">Want a color you see in the photo? Type it here and we'll confirm it before shipping.</p>
-<button class="btn" data-add='{e(json.dumps({"id": p["id"], "name": p["name"], "price": now, "image": p["image"]}))}'>Add to cart</button>
+<button class="btn" id="buy" data-add='{e(json.dumps({"id": p["id"], "name": p["name"], "price": now, "image": p["image"]}))}'>Add to cart</button>
 <ul class="perks"><li>🚚 Ships from a US warehouse. Usually arrives in 5–10 business days. <a href="../help/shipping.html">Shipping help</a></li>
 <li>↩️ Easy 30-day returns. <a href="../help/returns.html">How returns work</a></li>
 <li>💬 Questions? <a href="../help/contact.html">Contact us</a></li></ul>
@@ -512,7 +543,7 @@ def build(today):
     for d in DEPTS:
         items = [p for p in live_items if p["dept"] == d["id"] or d["id"] in p.get("also", ())]
         note = "" if items else '<p class="hint">New styles for this department are on their way. Check back soon or see <a href="../clearance/">Clearance</a>.</p>'
-        b = f'<div class="wrap"><h1>{e(d["name"])} · {e(live["name"])}</h1><p class="hint">{len(items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/shipping.html">Shipping</a></p>{shop_more(d["id"])}{tab_bar(d, items)}{note}{grid(items, "../")}</div>'
+        b = f'<div class="wrap">{navbar("../", [(d["name"], None)], ("Home", "index.html"))}<h1>{e(d["name"])} · {e(live["name"])}</h1><p class="hint">{len(items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/shipping.html">Shipping</a></p>{shop_more(d["id"])}{tab_bar(d, items)}{tools(len(items))}{note}{grid(items, "../")}</div>'
         low = min((price_of(p) for p in items), default=0)
         dt_ = dept_title(d, live["name"])
         ddesc = (f"Shop {len(items)} brand-new {dt_.replace(' on Sale', '').lower()}"
@@ -521,8 +552,8 @@ def build(today):
         write(f"{d['id']}/index.html", page(f"{dt_} | ShopDress", b, ddesc, f"{d['id']}/", 1, image=items[0]["image"] if items else ""))
     # Clearance tabs (data/config.json -> clearance -> tabs): each style goes in its department's tab
     clr_tab = lambda p: [CLR.get("tab_of", {}).get(p["dept"], p["dept"])]
-    clr_bar = tab_bar({"name": "Clearance", "tabs": CLR.get("tabs", [])}, clr_items, clr_tab)
-    cb = f'<div class="wrap"><h1>Clearance</h1><p class="hint">Trending, designer-look styles at our lowest prices{", plus last season&#39;s " + e(clearance["name"]) + " styles at 25% off" if clearance else ""}. {len(clr_items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/faq.html">How Clearance works</a></p>' + clr_bar + (grid(clr_items, "../", True, clr_tab) if clr_items else '<p class="hint">No clearance right now. When a new season starts, last season\'s styles land here at 25% off for 4 weeks. <a href="../help/faq.html">How seasons work</a></p>') + "</div>"
+    clr_bar = tab_bar({"name": "Clearance", "tabs": CLR.get("tabs", []), "tab_hint": "Pick a tab to see clearance styles for women, men, kids, shoes, accessories or active."}, clr_items, clr_tab)
+    cb = f'<div class="wrap">{navbar("../", [("Clearance", None)], ("Home", "index.html"))}<h1>Clearance</h1><p class="hint">Trending, designer-look styles at our lowest prices{", plus last season&#39;s " + e(clearance["name"]) + " styles at 25% off" if clearance else ""}. {len(clr_items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/faq.html">How Clearance works</a></p>' + clr_bar + tools(len(clr_items)) + (grid(clr_items, "../", True, clr_tab) if clr_items else '<p class="hint">No clearance right now. When a new season starts, last season\'s styles land here at 25% off for 4 weeks. <a href="../help/faq.html">How seasons work</a></p>') + "</div>"
     write("clearance/index.html", page("Clearance Sale: Family Clothing Deals | ShopDress", cb, f"Shop {len(clr_items)} trending, designer-look clothing styles at ShopDress's lowest prices. Clearance deals for women, men and kids with free US shipping over ${PR['free_shipping_over']}.", "clearance/", 1, image=clr_items[0]["image"] if clr_items else ""))
 
     # shop-by-price pages: /under-10/ etc. Bands come from data/config.json -> price_bands
@@ -530,16 +561,18 @@ def build(today):
         items = band_items[n]
         others = " · ".join(f'<a href="../under-{m}/">Under ${m}</a>' for m in BANDS if m != n)
         b = (f'<script type="application/ld+json">{json.dumps(crumbs_ld([("Home", ""), (f"Under ${n}", f"under-{n}/")]))}</script>'
-             f'<div class="wrap"><div class="crumbs"><a href="../index.html">Home</a> › Under ${n}</div><h1>Clothing Under ${n}</h1>'
+             f'<div class="wrap">{navbar("../", [(f"Under ${n}", None)], ("Home", "index.html"))}<h1>Clothing Under ${n}</h1>'
              f'<p class="hint">{len(items)} brand-new styles for women, men and kids, all under ${n}, Clearance included. Also shop: {others} · '
-             f'<a href="../help/size-guide.html">Size guide</a> · <a href="../help/shipping.html">Shipping</a></p>{grid(items, "../")}</div>')
+             f'<a href="../help/size-guide.html">Size guide</a> · <a href="../help/shipping.html">Shipping</a></p>{tools(len(items))}{grid(items, "../")}</div>')
         bdesc = (f"Shop {len(items)} brand-new clothing styles under ${n} for women, men and kids at ShopDress, from ${min(sell(p) for p in items):.2f}. "
                  f"Free US shipping over ${PR['free_shipping_over']} and 30-day returns.")
         write(f"under-{n}/index.html", page(f"Clothing Under ${n}: Off-Price Deals | ShopDress", b, bdesc, f"under-{n}/", 1, image=items[0]["image"]))
 
     # products
-    def related(p):  # 4 more styles from the same department: internal links for Google + more to browse
-        return [r for r in live_items if r["dept"] == p["dept"] and r["id"] != p["id"]][:4]
+    def related(p):  # 4 more styles, same tab first (e.g. other women's accessories), then same department
+        same = [r for r in live_items if r["dept"] == p["dept"] and r["id"] != p["id"]]
+        mine = set(p.get("for", ()))
+        return ([r for r in same if mine & set(r.get("for", ()))] + [r for r in same if not mine & set(r.get("for", ()))])[:4]
     for p in live_items:
         write(f"p/{p['id']}.html", product_page(p, related=related(p)))
     for p in clr_items:
@@ -548,12 +581,38 @@ def build(today):
         write(f"p/{p['id']}.html", product_page(p, True, related(p)))
 
     # cart + help
-    cart = f"""<div class="wrap"><h1>Your cart</h1><div id="cart"></div>
+    cart = f"""<div class="wrap">{navbar("", [("Cart", None)], ("shopping", "index.html")).replace("Back to shopping", "Continue shopping")}<h1>Your cart</h1>
+<ol class="steps" aria-label="How checkout works"><li><b>1</b> Check your sizes and colors</li><li><b>2</b> Pay securely with Stripe</li><li><b>3</b> Get tracking by email</li></ol>
+<div id="cart"></div>
 <p class="hint">Shipping is free on orders over ${PR['free_shipping_over']}. Any sales tax is added at checkout. Need help? <a href="help/faq.html">FAQ</a> · <a href="help/contact.html">Contact us</a></p></div>
 <script>window.SD_CHECKOUT={json.dumps(CFG['checkout']['endpoint'])};window.SD_EMAIL={json.dumps(SITE['support_email'])};window.SD_FREE={PR['free_shipping_over']};</script>"""
     write("cart.html", page("Your cart | ShopDress", cart, "", "cart.html", noindex=True))
     for slug, (title, content) in HELP.items():
-        write(f"help/{slug}.html", page(f"{title} | ShopDress", f'<div class="wrap help"><h1>{e(title)}</h1>{content}<p class="hint"><a href="faq.html">More answers in the FAQ</a> · <a href="contact.html">Contact us</a></p></div>', HELP_DESC.get(slug) or f"{title} for ShopDress, the US off-price clothing store for women, men and kids. Free US shipping over ${PR['free_shipping_over']} and 30-day returns.", f"help/{slug}.html", 1))
+        write(f"help/{slug}.html", page(f"{title} | ShopDress", f'<div class="wrap help">{navbar("../", [("Help", "help/faq.html"), (title, None)] if slug != "faq" else [(title, None)])}<h1>{e(title)}</h1>{content}<p class="hint"><a href="faq.html">More answers in the FAQ</a> · <a href="contact.html">Contact us</a></p></div>', HELP_DESC.get(slug) or f"{title} for ShopDress, the US off-price clothing store for women, men and kids. Free US shipping over ${PR['free_shipping_over']} and 30-day returns.", f"help/{slug}.html", 1))
+
+    # search: /search/ page + data/search.json (every live style), searched in the browser by assets/app.js
+    def cdn(url):
+        from urllib.parse import quote
+        return f"https://wsrv.nl/?url={quote(url, safe='')}&w=300&output=webp&q=70" if CFG.get("image_cdn", True) else url
+    dn = {d["id"]: d["name"] for d in DEPTS}
+    idx, seen = [], set()
+    for clr, group in ((False, live_items), (True, clr_items)):
+        for p in group:
+            if p["id"] in seen:
+                continue
+            seen.add(p["id"])
+            c = clr or p["id"] in PICKS
+            idx.append({"i": p["id"], "n": p["name"], "d": dn[p["dept"]], "k": " ".join(p.get("for", ())),
+                        "p": clearance_price(p) if c else price_of(p), "w": price_of(p) if c else 0, "f": has_range(p), "m": cdn(p["image"])})
+    write("data/search.json", json.dumps(idx, separators=(",", ":")))
+    sb = f"""<div class="wrap">{navbar("../", [("Search", None)], ("Home", "index.html"))}<h1>Search</h1>
+<form class="bigsearch" role="search" data-search><label for="sq">What are you looking for?</label>
+<div class="nl-row"><input id="sq" name="q" type="search" placeholder="e.g. lace dress, men's hoodie, kids boots" autocomplete="off" aria-describedby="sq-help"><button class="btn" type="submit">Search</button></div>
+<span class="hint" id="sq-help">Type a style, color or department. Try: sweater, red, boots, scarf, Clearance.</span></form>
+<p class="hint" data-search-count role="status"></p>
+<div class="grid" data-search-results></div>
+<div class="hint" data-search-empty hidden>No styles match that yet. Try a shorter word, or browse: {" · ".join(f'<a href="../{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)} · <a href="../clearance/">Clearance</a>. Still stuck? <a href="../help/contact.html">Ask us</a>.</div></div>"""
+    write("search/index.html", page("Search | ShopDress", sb, "Search every ShopDress style for women, men and kids.", "search/", 1, noindex=True))
 
     # checkout price list: functions/api/checkout.js charges these, never the browser's numbers
     def sold_at(p, clr):
