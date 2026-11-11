@@ -33,6 +33,13 @@ Four packets rotate on their own schedule:
 - Products with `"packet": "core"` stay live all year.
 - Winter is ready now (57 products). Spring, Summer and Fall get filled before their dates.
 
+## Shopping and navigation
+- **Search:** the header search box (a Search button on phones) opens `/search/`, which searches every live style by name, department and tab. Data: `public/data/search.json`, made by the build.
+- **Back links and breadcrumbs:** every inner page has a "← Back" link and a Home › Department › Tab trail. If the shopper came from another ShopDress page, Back returns to the exact spot; otherwise it goes to the department.
+- **Sort:** department, Clearance and Under $N pages have Sort by: Most popular / Price low to high / high to low. It works together with the tabs and "Show more".
+- **Skip links:** "Skip to main content" (all pages) and "Skip to Add to cart" (product pages) appear when you press Tab. There is also a "↑ Top" button on long pages.
+- **Cart:** checkout steps, "Continue shopping", and department links when the cart is empty.
+
 ## Build locally
 ```bash
 python3 scripts/build.py                     # build for today
