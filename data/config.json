@@ -46,14 +46,15 @@
   "_home_hide_help": "Product ids kept off the home page (Trending, Deals, Clearance rows and department tiles), e.g. photos you don't want up front. Their product and department pages stay live.",
   "price_bands": [5, 10, 20, 50],
   "_price_bands_help": "Shop-by-price sections (home page buttons + an /under-N/ page each). Each band lists every live style selling below that price, Clearance prices included. A band with no styles yet is hidden automatically and appears once products that cheap are added.",
+  "_tile_help": "tile = product id whose photo is used for that department on the home page (Shop by department). Pick a stylish model photo. Empty or a product that is not live = the department's most popular style not already on the home page.",
   "departments": [
-    { "id": "women", "name": "Women", "seo_title": "Women's {season} Clothing & Dresses on Sale" },
-    { "id": "intimates", "name": "Intimates", "seo_title": "Women's Intimates & Loungewear on Sale" },
-    { "id": "men", "name": "Men", "seo_title": "Men's {season} Clothing on Sale" },
-    { "id": "kids", "name": "Kids", "seo_title": "Kids' {season} Clothes on Sale" },
-    { "id": "shoes", "name": "Shoes", "seo_title": "{season} Shoes & Boots on Sale" },
-    { "id": "active", "name": "Active", "seo_title": "{season} Activewear on Sale" },
-    { "id": "accessories", "name": "Accessories", "seo_title": "{season} Bags, Hats & Scarves on Sale" }
+    { "id": "women", "name": "Women", "tile": "sd-f44f740f", "seo_title": "Women's {season} Clothing & Dresses on Sale" },
+    { "id": "intimates", "name": "Intimates", "tile": "sd-c63c2137", "seo_title": "Women's Intimates & Loungewear on Sale" },
+    { "id": "men", "name": "Men", "tile": "sd-6ec350ff", "seo_title": "Men's {season} Clothing on Sale" },
+    { "id": "kids", "name": "Kids", "tile": "sd-14996480", "seo_title": "Kids' {season} Clothes on Sale" },
+    { "id": "shoes", "name": "Shoes", "tile": "sd-01b22278", "seo_title": "{season} Shoes & Boots on Sale" },
+    { "id": "active", "name": "Active", "tile": "sd-fb85b117", "seo_title": "{season} Activewear on Sale" },
+    { "id": "accessories", "name": "Accessories", "tile": "sd-5d122f8c", "seo_title": "{season} Bags, Hats & Scarves on Sale" }
   ],
   "newsletter": {
     "welcome_percent": 10,
