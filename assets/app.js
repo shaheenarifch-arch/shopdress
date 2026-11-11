@@ -92,3 +92,6 @@
   document.addEventListener('click',function(ev){if(ev.target.closest('[data-more]'))cards.forEach(function(c){if(!c.classList.contains('more'))c.removeAttribute('data-paged')})});
   pick(location.hash.slice(1));
 })();
+
+/* Shop-by-department carousel: left/right arrows scroll one screen of tiles; each arrow hides at its end */
+(function(){document.querySelectorAll('[data-car]').forEach(function(c){var t=c.querySelector('.tiles'),l=c.querySelector('.ar.l'),r=c.querySelector('.ar.r');function upd(){l.hidden=t.scrollLeft<5;r.hidden=t.scrollLeft+t.clientWidth>=t.scrollWidth-5}l.onclick=function(){t.scrollBy({left:-t.clientWidth*0.8,behavior:'smooth'})};r.onclick=function(){t.scrollBy({left:t.clientWidth*0.8,behavior:'smooth'})};t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd()})})();

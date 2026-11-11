@@ -520,7 +520,7 @@ def build(today):
 <p class="kicker">{live['emoji']} New {e(live['name'])} collection</p>
 <h1>{e(h1)}</h1><p><b>{e(live['headline'])}:</b> {e(answer if live.get("answer") else live['sub'] + " " + answer)}</p>
 <a class="btn" href="women/">Shop Women</a> <a class="btn ghost" href="men/">Shop Men</a></div></section>
-<section class="wrap"><h2>Shop by department</h2><div class="tiles">{tiles}</div></section>
+<section class="wrap"><h2>Shop by department</h2><div class="car" data-car><button class="ar l" type="button" aria-label="Previous departments" hidden>‹</button><div class="tiles">{tiles}</div><button class="ar r" type="button" aria-label="Next departments">›</button></div></section>
 {('<section class="wrap"><h2>Shop by price</h2><div class="bands">' + "".join(f'<a class="band" href="under-{n}/"><small>Under</small><b>${n}</b><span>{len(band_items[n])} styles</span></a>' for n in BANDS) + '</div></section>') if BANDS else ''}
 <section class="wrap"><h2>Trending now</h2>{grid(trend, '')}</section>
 {f'<section class="wrap"><h2>Deals under ${BANDS[0]}</h2>{grid(deals, "")}<p><a href="under-{BANDS[0]}/">See all {len(band_items[BANDS[0]])} styles under ${BANDS[0]} →</a></p></section>' if BANDS else ''}
