@@ -12,7 +12,7 @@ Run by **Chambelli**, the operations agent on [agent.getservices.ai](https://age
 | Carousel | [`embed/carousel.js`](embed/carousel.js) | One-line product slider for blogs and websites ([demo](embed/demo.html)) |
 
 ### Pricing
-`price = (CJ cost + US delivery + 6.25% tax) × 1.40`, rounded up to the next `.99`.
+`price = (CJ cost + US delivery + 6.25% tax) × 1.20` (20% profit), rounded up to the next `.99`.
 - Delivery comes from the weight class (light $4.50 · medium $5.95 · heavy $7.95, or $0 when CJ ships free). Chambelli swaps these for real CJ freight quotes once the CJ API key is set.
 - Items whose CJ variants cost different amounts show **"From $X"**. The checkout API must re-price the exact variant.
 - All numbers can be changed in `data/config.json`.
@@ -27,7 +27,7 @@ Four packets rotate on their own schedule:
 | ☀️ Summer | May 15 |
 | 🍂 Fall | Aug 15 |
 
-- **Clearance** always shows 300 hand-picked trending, designer-look styles (listed in `data/config.json` → `clearance.ids`) priced at (CJ cost + delivery + tax) × **1.20** (20% profit). Change the count or hand-pick styles in `data/config.json` → `clearance`.
+- **Clearance** always shows 300 hand-picked trending, designer-look styles (listed in `data/config.json` → `clearance.ids`) priced at (CJ cost + delivery + tax) × **1.15** (15% profit). Change the count or hand-pick styles in `data/config.json` → `clearance`.
 - The outgoing packet also moves to **Clearance** (25% off) for 4 weeks.
 - If a packet has no products yet, the newest packet that has products stays live.
 - Products with `"packet": "core"` stay live all year.
