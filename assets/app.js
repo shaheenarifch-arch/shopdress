@@ -69,3 +69,26 @@
   if(document.getElementById('order-done'))save([]); /* paid: empty the cart */
   count();renderCart();
 })();
+/* Department tabs (Accessories, Shoes): show only the styles for the picked tab, e.g. Women, Men, Kids Boys.
+   Cards say who they're for in data-for. The URL hash (#men) keeps the tab, so menu links can open it. Help: README.md */
+(function(){
+  var bar=document.querySelector('[data-tabs]');if(!bar)return;
+  var grid=bar.parentNode.querySelector('.grid'),more=grid&&grid.nextElementSibling&&grid.nextElementSibling.classList.contains('more-row')?grid.nextElementSibling:null;
+  if(!grid)return;var cards=[].slice.call(grid.querySelectorAll('.card'));
+  cards.forEach(function(c){if(c.classList.contains('more'))c.setAttribute('data-paged','')});
+  function pick(id){
+    if(!bar.querySelector('[data-tab="'+id+'"]'))id='';
+    [].forEach.call(bar.querySelectorAll('[data-tab]'),function(b){var on=b.getAttribute('data-tab')===id;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+    cards.forEach(function(c){
+      if(id){c.classList.remove('more');c.hidden=(' '+(c.getAttribute('data-for')||'')+' ').indexOf(' '+id+' ')<0}
+      else{c.hidden=false;if(c.hasAttribute('data-paged'))c.classList.add('more')}
+    });
+    if(more){more.hidden=!!id;var btn=more.querySelector('[data-more]'),sh=more.querySelector('[data-shown]');if(!id&&sh)sh.textContent='Showing '+grid.querySelectorAll('.card:not(.more)').length+' of '+cards.length}
+  }
+  bar.addEventListener('click',function(ev){var b=ev.target.closest('[data-tab]');if(!b)return;var id=b.getAttribute('data-tab');
+    history.replaceState(null,'',id?'#'+id:location.pathname+location.search);pick(id)});
+  window.addEventListener('hashchange',function(){pick(location.hash.slice(1))});
+  /* cards revealed with "Show more" stay revealed when switching back to All */
+  document.addEventListener('click',function(ev){if(ev.target.closest('[data-more]'))cards.forEach(function(c){if(!c.classList.contains('more'))c.removeAttribute('data-paged')})});
+  pick(location.hash.slice(1));
+})();

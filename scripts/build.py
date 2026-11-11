@@ -65,10 +65,10 @@ def price_of(p, markup=None):
 
 
 def clearance_price(p):
-    """Always-on clearance picks: cost + delivery + tax + clearance markup (20%).
+    """Always-on clearance picks: cost + delivery + tax + clearance markup (15%).
     Last season's packet: the regular price minus clearance_discount (25%)."""
     if p["id"] in PICKS:
-        return price_of(p, CLR.get("markup", 0.20))
+        return price_of(p, CLR.get("markup", 0.15))
     return round(to_99(price_of(p) * (1 - CFG["clearance_discount"])), 2)
 
 
@@ -233,9 +233,40 @@ def card(p, up, clearance=False, hidden=False):
     price = price_of(p)
     now = clearance_price(p) if clearance else price
     was = f'<s>${price:.2f}</s> ' if clearance else ""
-    return f"""<a class="card{' more' if hidden else ''}" href="{up}p/{p['id']}.html">
+    tags = f' data-for="{" ".join(p["for"])}"' if p.get("for") else ""
+    return f"""<a class="card{' more' if hidden else ''}"{tags} href="{up}p/{p['id']}.html">
 <div class="img">{img(p['image'], 600, f'alt="{e(p["name"])}" loading="lazy" width="300" height="400"')}{'<span class="tag">Clearance</span>' if clearance else ''}</div>
 <div class="nm">{e(p['name'])}</div><div class="pr">{was}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div></a>"""
+
+
+# Department tabs (data/config.json -> departments -> tabs): filter buttons such as Women / Men / Active Women.
+# Each product says who it is for in data/products.json -> "for". assets/app.js does the filtering;
+# a link like /accessories/#men opens that tab directly. Empty tabs are hidden.
+def tab_bar(d, items):
+    tabs = [(t, sum(t["id"] in p.get("for", ()) for p in items)) for t in d.get("tabs", [])]
+    tabs = [(t, n) for t, n in tabs if n]
+    if not tabs:
+        return ""
+    btns = "".join(f'<button type="button" class="tab" data-tab="{t["id"]}" aria-pressed="false">{e(t["name"])} <small>{n}</small></button>' for t, n in tabs)
+    return (f'<div class="tabs" data-tabs role="group" aria-label="Filter {e(d["name"].lower())}">'
+            f'<button type="button" class="tab on" data-tab="" aria-pressed="true">All <small>{len(items)}</small></button>{btns}</div>'
+            f'<p class="hint">Pick a tab to see styles for women, men, active or kids. Unisex styles show in more than one tab. '
+            f'<a href="../help/size-guide.html">Size guide</a></p>')
+
+
+# "Also shop" links on clothing pages that open the matching Accessories / Shoes tab
+SHOP_MORE = {
+    "women": [("Women's accessories", "accessories/#women"), ("Women's shoes", "shoes/#women")],
+    "men": [("Men's accessories", "accessories/#men"), ("Men's shoes", "shoes/#men")],
+    "kids": [("Boys' accessories", "accessories/#boys"), ("Girls' accessories", "accessories/#girls"),
+             ("Boys' shoes", "shoes/#boys"), ("Girls' shoes", "shoes/#girls")],
+    "active": [("Active accessories for women", "accessories/#active-women"), ("Active accessories for men", "accessories/#active-men")],
+}
+
+
+def shop_more(dept):
+    links = SHOP_MORE.get(dept)
+    return ('<p class="also">Also shop: ' + " · ".join(f'<a href="../{u}">{e(n)}</a>' for n, u in links) + "</p>") if links else ""
 
 
 PAGE_SIZE = 48  # cards shown per page on department and Clearance pages; "Show more" reveals the next batch
@@ -442,9 +473,9 @@ def build(today):
 
     # departments
     for d in DEPTS:
-        items = [p for p in live_items if p["dept"] == d["id"]]
+        items = [p for p in live_items if p["dept"] == d["id"] or d["id"] in p.get("also", ())]
         note = "" if items else '<p class="hint">New styles for this department are on their way. Check back soon or see <a href="../clearance/">Clearance</a>.</p>'
-        b = f'<div class="wrap"><h1>{e(d["name"])} · {e(live["name"])}</h1><p class="hint">{len(items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/shipping.html">Shipping</a></p>{note}{grid(items, "../")}</div>'
+        b = f'<div class="wrap"><h1>{e(d["name"])} · {e(live["name"])}</h1><p class="hint">{len(items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/shipping.html">Shipping</a></p>{shop_more(d["id"])}{tab_bar(d, items)}{note}{grid(items, "../")}</div>'
         low = min((price_of(p) for p in items), default=0)
         dt_ = dept_title(d, live["name"])
         ddesc = (f"Shop {len(items)} brand-new {dt_.replace(' on Sale', '').lower()}"
