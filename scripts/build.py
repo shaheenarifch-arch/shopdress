@@ -431,9 +431,44 @@ def build(today):
 
     global SEASON_HERO
     SEASON_HERO = (live.get("hero") or {}).get("image", "")
-    # home
-    tiles = "".join(f'<a class="tile" href="{d["id"]}/">{img(next((p["image"] for p in live_items if p["dept"] == d["id"]), ""), 500, f'alt="{e(d["name"])}" loading="lazy" width="250" height="333"')}<span>{e(d["name"])}</span></a>' for d in DEPTS)
-    trend = live_items[:12]
+    # home: every product and photo appears only once on the page, and each row mixes departments
+    # (no run of look-alike slippers). Order: Trending, Deals, Clearance, then department tiles.
+    seen_ids, seen_imgs = set(), set()
+    HOME_HIDE = set(CFG.get("home_hide", []))  # products kept off the home page (their own pages stay live)
+
+    def mixed(pool, n):
+        """Up to n items from pool not shown yet on the home page, taking turns between departments."""
+        queues = {}
+        for p in pool:
+            if p["id"] in HOME_HIDE:
+                continue
+            if p["id"] not in seen_ids and p["image"] not in seen_imgs:
+                queues.setdefault(p["dept"], []).append(p)
+        out, kinds = [], set()  # kind = last word of the name (Slippers, Beanie, Shorts): one of each per row when possible
+        kind = lambda p: p["name"].split()[-1].lower().rstrip("s")
+        while len(out) < n and any(queues.values()):
+            for q in list(queues.values()):
+                while q and (q[0]["image"] in seen_imgs or q[0]["id"] in seen_ids):
+                    q.pop(0)
+                if q and len(out) < n:
+                    p = next((x for x in q if kind(x) not in kinds and x["image"] not in seen_imgs and x["id"] not in seen_ids), q[0])
+                    q.remove(p)
+                    kinds.add(kind(p))
+                    out.append(p)
+                    seen_ids.add(p["id"])
+                    seen_imgs.add(p["image"])
+        return out
+    trend = mixed([p for p in live_items if p["id"] not in PICKS], 12)
+    deals = mixed(band_items[BANDS[0]], 8) if BANDS else []
+    clr_home = mixed(clr_items, 8)
+
+    def tile_img(dept):
+        p = next((p for p in live_items if p["dept"] == dept and p["image"] not in seen_imgs and p["id"] not in HOME_HIDE), None) \
+            or next((p for p in live_items if p["dept"] == dept), None)
+        if p:
+            seen_imgs.add(p["image"])
+        return p["image"] if p else ""
+    tiles = "".join(f'<a class="tile" href="{d["id"]}/">{img(tile_img(d["id"]), 500, f'alt="{e(d["name"])}" loading="lazy" width="250" height="333"')}<span>{e(d["name"])}</span></a>' for d in DEPTS)
     h1 = live.get("h1") or live["headline"]
     answer = live.get("answer") or "Brand-new styles at off-price prices for the whole family."
     # AEO: the H1 question and its answer as FAQ structured data (matches the visible hero text)
@@ -461,8 +496,8 @@ def build(today):
 <section class="wrap"><h2>Shop by department</h2><div class="tiles">{tiles}</div></section>
 {('<section class="wrap"><h2>Shop by price</h2><div class="bands">' + "".join(f'<a class="band" href="under-{n}/"><small>Under</small><b>${n}</b><span>{len(band_items[n])} styles</span></a>' for n in BANDS) + '</div></section>') if BANDS else ''}
 <section class="wrap"><h2>Trending now</h2>{grid(trend, '')}</section>
-{f'<section class="wrap"><h2>Deals under ${BANDS[0]}</h2>{grid(band_items[BANDS[0]][:8], "")}<p><a href="under-{BANDS[0]}/">See all {len(band_items[BANDS[0]])} styles under ${BANDS[0]} →</a></p></section>' if BANDS else ''}
-{f'<section class="wrap"><h2>{"Clearance: last chance on " + e(clearance["name"]) if clearance else "Clearance: trending styles for less"}</h2>{grid(clr_items[:8], "", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
+{f'<section class="wrap"><h2>Deals under ${BANDS[0]}</h2>{grid(deals, "")}<p><a href="under-{BANDS[0]}/">See all {len(band_items[BANDS[0]])} styles under ${BANDS[0]} →</a></p></section>' if BANDS else ''}
+{f'<section class="wrap"><h2>{"Clearance: last chance on " + e(clearance["name"]) if clearance else "Clearance: trending styles for less"}</h2>{grid(clr_home, "", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
 <section class="wrap nl-hero">{signup("home", nl_offer() + " ✉️", 'Join the ShopDress list for new season collections, clearance drops and members-only deals. One email a week at most. <a href="help/privacy.html">Privacy</a>')}</section>
 <section class="wrap why"><div><b>🚚 US warehouse</b><p>Ships fast from inside the US. <a href="help/shipping.html">Shipping help</a></p></div>
 <div><b>↩️ 30-day returns</b><p>Not right? Send it back. <a href="help/returns.html">How returns work</a></p></div>
