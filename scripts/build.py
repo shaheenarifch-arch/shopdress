@@ -218,9 +218,9 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <a class="cart-link" href="{up}cart.html" aria-label="Cart">Cart <span id="cart-count">0</span></a>
 </div></header>
 <main>{body}</main>
-<footer class="ftr">{"" if 'data-nl="home"' in body else '<div class="wrap">' + signup("footer", nl_offer(), f'New arrivals, clearance drops and members-only deals. Unsubscribe anytime. <a href="{up}help/privacy.html">Privacy</a>') + '</div>'}<div class="wrap ftr-in">
+<footer class="ftr">{"" if 'data-nl="home"' in body else '<div class="wrap">' + signup("footer", nl_offer(), f'New arrivals, clearance drops and members-only deals. Unsubscribe anytime. <a href="{up}help/privacy.html">Privacy</a>') + '</div>'}<div class="wrap ftr-trust"><span>Free US shipping over ${PR['free_shipping_over']}</span><span>30-day easy returns</span><span>Secure checkout</span><span>Brand-new styles only</span></div><div class="wrap ftr-in">
 <div><a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark">SD</span><span>Shop<b>Dress</b></span></a><p>{e(SITE['tagline'])}.</p></div>
-<div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a><a href="mailto:{SITE['support_email']}">{e(SITE['support_email'])}</a></div>
+<div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a><a class="mail" href="mailto:{SITE['support_email']}">{e(SITE['support_email'])}</a></div>
 <div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}<a href="{up}clearance/">Clearance</a>{''.join(f'<a href="{up}under-{n}/">Under ${n}</a>' for n in BANDS)}</div>
 <div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a>{f'<a href="{up}blog/">Style blog</a>' if HAS_BLOG else ''}<a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
 </div><p class="wrap copy">© {dt.date.today().year} ShopDress · shopdress.us</p></footer>
