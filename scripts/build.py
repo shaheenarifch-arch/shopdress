@@ -403,11 +403,14 @@ def build(today):
     # home: every product and photo appears only once on the page, and each row mixes departments
     # (no run of look-alike slippers). Order: Trending, Deals, Clearance, then department tiles.
     seen_ids, seen_imgs = set(), set()
+    HOME_HIDE = set(CFG.get("home_hide", []))  # products kept off the home page (their own pages stay live)
 
     def mixed(pool, n):
         """Up to n items from pool not shown yet on the home page, taking turns between departments."""
         queues = {}
         for p in pool:
+            if p["id"] in HOME_HIDE:
+                continue
             if p["id"] not in seen_ids and p["image"] not in seen_imgs:
                 queues.setdefault(p["dept"], []).append(p)
         out, kinds = [], set()  # kind = last word of the name (Slippers, Beanie, Shorts): one of each per row when possible
@@ -429,7 +432,7 @@ def build(today):
     clr_home = mixed(clr_items, 8)
 
     def tile_img(dept):
-        p = next((p for p in live_items if p["dept"] == dept and p["image"] not in seen_imgs), None) \
+        p = next((p for p in live_items if p["dept"] == dept and p["image"] not in seen_imgs and p["id"] not in HOME_HIDE), None) \
             or next((p for p in live_items if p["dept"] == dept), None)
         if p:
             seen_imgs.add(p["image"])
