@@ -218,9 +218,9 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <a class="cart-link" href="{up}cart.html" aria-label="Cart">Cart <span id="cart-count">0</span></a>
 </div></header>
 <main>{body}</main>
-<footer class="ftr">{"" if 'data-nl="home"' in body else '<div class="wrap">' + signup("footer", nl_offer(), f'New arrivals, clearance drops and members-only deals. Unsubscribe anytime. <a href="{up}help/privacy.html">Privacy</a>') + '</div>'}<div class="wrap ftr-in">
+<footer class="ftr">{"" if 'data-nl="home"' in body else '<div class="wrap">' + signup("footer", nl_offer(), f'New arrivals, clearance drops and members-only deals. Unsubscribe anytime. <a href="{up}help/privacy.html">Privacy</a>') + '</div>'}<div class="wrap ftr-trust"><span>Free US shipping over ${PR['free_shipping_over']}</span><span>30-day easy returns</span><span>Secure checkout</span><span>Brand-new styles only</span></div><div class="wrap ftr-in">
 <div><a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark">SD</span><span>Shop<b>Dress</b></span></a><p>{e(SITE['tagline'])}.</p></div>
-<div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a><a href="mailto:{SITE['support_email']}">{e(SITE['support_email'])}</a></div>
+<div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a><a class="mail" href="mailto:{SITE['support_email']}">{e(SITE['support_email'])}</a></div>
 <div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}<a href="{up}clearance/">Clearance</a>{''.join(f'<a href="{up}under-{n}/">Under ${n}</a>' for n in BANDS)}</div>
 <div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a>{f'<a href="{up}blog/">Style blog</a>' if HAS_BLOG else ''}<a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
 </div><p class="wrap copy">© {dt.date.today().year} ShopDress · shopdress.us</p></footer>
@@ -252,6 +252,33 @@ def tab_bar(d, items):
             f'<button type="button" class="tab on" data-tab="" aria-pressed="true">All <small>{len(items)}</small></button>{btns}</div>'
             f'<p class="hint">Pick a tab to see styles for women, men, active or kids. Unisex styles show in more than one tab. '
             f'<a href="../help/size-guide.html">Size guide</a></p>')
+
+
+# Department sections (data/config.json -> departments -> sections), e.g. Men: Jackets / Blazers / Coats / Shorts.
+# Each product lands in the first section (in section_order) whose match words are in its name, or in
+# products.json -> "section" if set. Jump buttons at the top link to each section; each section has its own grid.
+def section_of(d, p):
+    if p.get("section"):
+        return p["section"]
+    secs = {s_["id"]: s_ for s_ in d["sections"]}
+    for sid in d.get("section_order") or list(secs):
+        if re.search(r"\b(" + secs[sid]["match"] + r")", p["name"], re.I):
+            return sid
+    return "more"
+
+
+def sectioned_grid(d, items, up):
+    groups = {}
+    for p in items:
+        groups.setdefault(section_of(d, p), []).append(p)
+    secs = [(s_["id"], s_["name"]) for s_ in d["sections"]] + [("more", "More styles")]
+    secs = [(sid, name, groups[sid]) for sid, name in secs if groups.get(sid)]
+    nav = ('<nav class="tabs" aria-label="Jump to a section">'
+           + "".join(f'<a class="tab" href="#{sid}">{e(name)} <small>{len(g)}</small></a>' for sid, name, g in secs) + "</nav>"
+           + '<p class="hint">Tap a button to jump to that section. <a href="../help/size-guide.html">Size guide</a></p>')
+    body = "".join(f'<section class="dept-sec" id="{sid}"><h2>{e(d["name"])}\'s {e(name.lower())} <small class="hint">{len(g)} styles</small></h2>{grid(g, up)}</section>'
+                   for sid, name, g in secs)
+    return nav + body
 
 
 # "Also shop" links on clothing pages that open the matching Accessories / Shoes tab
@@ -493,7 +520,7 @@ def build(today):
 <p class="kicker">{live['emoji']} New {e(live['name'])} collection</p>
 <h1>{e(h1)}</h1><p><b>{e(live['headline'])}:</b> {e(answer if live.get("answer") else live['sub'] + " " + answer)}</p>
 <a class="btn" href="women/">Shop Women</a> <a class="btn ghost" href="men/">Shop Men</a></div></section>
-<section class="wrap"><h2>Shop by department</h2><div class="tiles">{tiles}</div></section>
+<section class="wrap"><h2>Shop by department</h2><div class="car" data-car><button class="ar l" type="button" aria-label="Previous departments" hidden>‹</button><div class="tiles">{tiles}</div><button class="ar r" type="button" aria-label="Next departments">›</button></div></section>
 {('<section class="wrap"><h2>Shop by price</h2><div class="bands">' + "".join(f'<a class="band" href="under-{n}/"><small>Under</small><b>${n}</b><span>{len(band_items[n])} styles</span></a>' for n in BANDS) + '</div></section>') if BANDS else ''}
 <section class="wrap"><h2>Trending now</h2>{grid(trend, '')}</section>
 {f'<section class="wrap"><h2>Deals under ${BANDS[0]}</h2>{grid(deals, "")}<p><a href="under-{BANDS[0]}/">See all {len(band_items[BANDS[0]])} styles under ${BANDS[0]} →</a></p></section>' if BANDS else ''}
@@ -510,7 +537,7 @@ def build(today):
     for d in DEPTS:
         items = [p for p in live_items if p["dept"] == d["id"] or d["id"] in p.get("also", ())]
         note = "" if items else '<p class="hint">New styles for this department are on their way. Check back soon or see <a href="../clearance/">Clearance</a>.</p>'
-        b = f'<div class="wrap"><h1>{e(d["name"])} · {e(live["name"])}</h1><p class="hint">{len(items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/shipping.html">Shipping</a></p>{shop_more(d["id"])}{tab_bar(d, items)}{note}{grid(items, "../")}</div>'
+        b = f'<div class="wrap"><h1>{e(d["name"])} · {e(live["name"])}</h1><p class="hint">{len(items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/shipping.html">Shipping</a></p>{shop_more(d["id"])}{tab_bar(d, items)}{note}{sectioned_grid(d, items, "../") if d.get("sections") and items else grid(items, "../")}</div>'
         low = min((price_of(p) for p in items), default=0)
         dt_ = dept_title(d, live["name"])
         ddesc = (f"Shop {len(items)} brand-new {dt_.replace(' on Sale', '').lower()}"
