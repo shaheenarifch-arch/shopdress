@@ -431,8 +431,10 @@ def build(today):
     deals = mixed(band_items[BANDS[0]], 8) if BANDS else []
     clr_home = mixed(clr_items, 8)
 
+    TILES = CFG.get("home_tiles", {})  # data/config.json -> home_tiles: hand-picked model photo per department
+
     def tile_img(dept):
-        p = next((p for p in live_items if p["dept"] == dept and p["image"] not in seen_imgs and p["id"] not in HOME_HIDE), None) \
+        p = next((p for p in live_items if p["id"] == TILES.get(dept)), None) or next((p for p in live_items if p["dept"] == dept and p["image"] not in seen_imgs and p["id"] not in HOME_HIDE), None) \
             or next((p for p in live_items if p["dept"] == dept), None)
         if p:
             seen_imgs.add(p["image"])
