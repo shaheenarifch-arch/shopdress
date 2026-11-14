@@ -52,7 +52,19 @@
   "_tabs_help": "tabs = filter buttons at the top of a department page (e.g. Accessories: Women, Men, Active Women...). Each product lists who it is for in data/products.json -> \"for\" (tab ids). A product filed in another department can also appear here with \"also\": [\"accessories\"]. Empty tabs are hidden. Links like /accessories/#men open a tab directly.",
   "_sections_help": "sections = headed groups on a department page (e.g. Men: Jackets, Blazers, Coats, Shorts), in the order listed, with jump buttons at the top. Each product goes to the first section in section_order whose match words appear in its name (\"Polo & Shorts Set\" -> Sets). Optional per product: \"section\": \"coats\" in data/products.json to override. Styles matching nothing go under More styles.",
   "departments": [
-    { "id": "women", "name": "Women", "seo_title": "Women's {season} Clothing & Dresses on Sale" },
+    { "id": "women", "name": "Women", "seo_title": "Women's {season} Clothing & Dresses on Sale",
+      "sections": [
+        { "id": "dresses", "name": "Dresses", "match": "dress|gown|jumpsuit|romper" },
+        { "id": "coats", "name": "Coats & Jackets", "match": "coat|jacket|puffer|parka|blazer|trench|vest|overcoat" },
+        { "id": "sweaters", "name": "Sweaters & Cardigans", "match": "sweater|cardigan|pullover|knit|jumper" },
+        { "id": "sets", "name": "Sets", "match": "set|two-piece|3-piece|sports suit" },
+        { "id": "tops", "name": "Tops & Blouses", "match": "top|blouse|shirt|tee|t-shirt|bodysuit|tank|cami" },
+        { "id": "bottoms", "name": "Pants & Skirts", "match": "pants|trousers|jeans|jeggings|leggings|skirt|shorts|overalls" },
+        { "id": "hoodies", "name": "Hoodies & Sweatshirts", "match": "hoodie|sweatshirt" },
+        { "id": "sleep", "name": "Pajamas & Lounge", "match": "pajama|lounge|sleep|robe|nightdress|nightgown|onesie" },
+        { "id": "accessories", "name": "Accessories", "match": "sock|beanie|hat|scarf|glove|tights|pantyhose|belt" }
+      ],
+      "section_order": ["sleep", "dresses", "sets", "hoodies", "coats", "sweaters", "tops", "bottoms", "accessories"] },
     { "id": "intimates", "name": "Intimates", "seo_title": "Women's Intimates & Loungewear on Sale" },
     { "id": "men", "name": "Men", "seo_title": "Men's {season} Clothing on Sale",
       "sections": [
