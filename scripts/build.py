@@ -216,6 +216,17 @@ def amazon_strip(path):
             f'<a href="https://affiliate-program.amazon.com/help/operating/agreement" target="_blank" rel="noopener">What this means</a></p></section>')
 
 
+def chambelli_strip(path):
+    """Chambelli carousel (30-50 CJ products, left/right arrows) at the top of the home page and
+    blog. It hides itself when no products are approved. Manage: chambelli.getservices.ai/carousels"""
+    if path not in ("", "index.html") and not path.startswith("blog"):
+        return ""
+    api = "https://chambelli.getservices.ai"
+    return (f'<div class="chambelli-store wrap" role="region" aria-label="Shop Chambelli picks">'
+            f'<script async src="{api}/widget.js" data-api="{api}" data-site="shopdress" '
+            f'data-placement="article-footer" data-title="Shop Chambelli picks"></script></div>')
+
+
 def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_type="website"):
     up = "../" * depth
     desc = fit(desc or SITE["tagline"])
@@ -247,6 +258,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <a class="search-link" href="{up}search/" aria-label="Search">Search</a>
 <a class="cart-link" href="{up}cart.html" aria-label="Cart">Cart <span id="cart-count">0</span></a>
 </div></header>
+{chambelli_strip(path)}
 <main id="main" tabindex="-1">{body}</main>
 {"" if path.startswith(("cart", "checkout")) else amazon_strip(path)}
 <button class="totop" type="button" data-totop hidden aria-label="Back to top">↑ Top</button>
