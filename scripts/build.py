@@ -222,9 +222,9 @@ def chambelli_strip(path):
     if path not in ("", "index.html") and not path.startswith("blog"):
         return ""
     api = "https://chambelli.getservices.ai"
-    return (f'<section class="chambelli-store wrap" aria-label="Shop Chambelli picks">'
+    return (f'<div class="chambelli-store wrap" role="region" aria-label="Shop Chambelli picks">'
             f'<script async src="{api}/widget.js" data-api="{api}" data-site="shopdress" '
-            f'data-placement="article-footer" data-title="Shop Chambelli picks"></script></section>')
+            f'data-placement="article-footer" data-title="Shop Chambelli picks"></script></div>')
 
 
 def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_type="website"):
