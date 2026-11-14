@@ -17,13 +17,13 @@
     "free_shipping_over": 49
   },
   "seasons": [
-    { "id": "winter", "name": "Winter", "live_from": "11-15", "emoji": "❄️", "headline": "Winter Warm-Up", "sub": "Cozy coats, knits and fleece. All under $40.",
+    { "id": "winter", "name": "Winter", "live_from": "11-15", "emoji": "❄️", "headline": "Holiday Party Glam", "sub": "Cozy coats, knits and fleece. All under $40.",
       "title": "Affordable Winter Clothing for Women, Men & Kids",
       "h1": "Most Affordable Winter Dresses & Clothing Deals for Women, Men and Kids",
       "question": "Where can I buy affordable winter dresses and discounted clothing for women, men and kids?",
       "answer": "ShopDress sells brand-new winter dresses, sweaters, coats and hoodies for women, men and kids at off-price prices, most under $40, with free US shipping over $49 and 30-day returns.",
-      "hero": { "image": "https://images.unsplash.com/photo-1636462306387-c4cc14e97424", "alt": "Model in a knit winter sweater dress and black knee-high boots in a snowy forest",
-                "credit": "Logan Gutierrez", "credit_url": "https://unsplash.com/photos/a-woman-in-a-purple-sweater-dress-and-black-boots-bEdcci6Ij_E" } },
+      "hero": { "image": "https://images.unsplash.com/photo-1612336307429-8a898d10e223", "alt": "Model in a red long-sleeve mini dress with a draped red train and heels, ready for a holiday party",
+                "credit": "Süheyl Burak", "credit_url": "https://unsplash.com/photos/woman-in-red-long-sleeve-dress-p7I07kuPSyU" } },
     { "id": "spring", "name": "Spring", "live_from": "02-15", "emoji": "🌸", "headline": "Spring Refresh", "sub": "Light layers, blouses, denim and sneakers." },
     { "id": "summer", "name": "Summer", "live_from": "05-15", "emoji": "☀️", "headline": "Summer Steals", "sub": "Sundresses, tees, shorts and sandals." },
     { "id": "fall", "name": "Fall", "live_from": "08-15", "emoji": "🍂", "headline": "Fall Favorites", "sub": "Flannels, denim jackets, joggers and boots." }
