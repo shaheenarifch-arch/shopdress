@@ -1,7 +1,7 @@
 {
- "_help": "Amazon picks carousel shown above the footer on every page (not cart/checkout). 30 winter dresses + accessories. Links carry the Associates tag. img = Amazon image ID, shown straight from Amazon's image server (m.media-amazon.com), never re-hosted, per Amazon Associates rules. Prices are not shown because Amazon only allows prices pulled live from its API. Help: https://affiliate-program.amazon.com/help/operating/agreement",
+ "_help": "Amazon picks carousel shown above the footer on every page (not cart/checkout). 15 winter dresses + 15 accessories + 10 girls' + 10 boys' shoes. Links carry the Associates tag. img = Amazon image ID, shown straight from Amazon's image server (m.media-amazon.com), never re-hosted, per Amazon Associates rules. Prices are not shown because Amazon only allows prices pulled live from its API. Help: https://affiliate-program.amazon.com/help/operating/agreement",
  "tag": "get786-20",
- "title": "Winter dresses & accessories on Amazon",
+ "title": "Winter dresses, accessories & kids' shoes on Amazon",
  "items": [
   {
    "asin": "B0C7MKYMNM",
@@ -182,6 +182,126 @@
    "img": "71OkKIoRwuL",
    "name": "Senker Winter Ear Muffs",
    "kind": "accessory"
+  },
+  {
+   "asin": "B07TJWYZV3",
+   "img": "715rs44dGML",
+   "name": "DREAM PAIRS Girls' Waterproof Snow Boots",
+   "kind": "girls-shoes"
+  },
+  {
+   "asin": "B07S8VP34Y",
+   "img": "71HfopdziQL",
+   "name": "GUBARUN Kids' Waterproof Snow Boots",
+   "kind": "boys-shoes"
+  },
+  {
+   "asin": "B0BSMQZ9MC",
+   "img": "81fKyZGZszL",
+   "name": "Skechers Girls' Microspec Swirl Sweet Sneakers",
+   "kind": "girls-shoes"
+  },
+  {
+   "asin": "B0C33PGSHK",
+   "img": "61ZUHrj-LbL",
+   "name": "Skechers Boys' Dynamatic Sneakers",
+   "kind": "boys-shoes"
+  },
+  {
+   "asin": "B09F66DBKV",
+   "img": "71uxP3sBS-L",
+   "name": "WIKENCY Girls' Mary Jane Dress Shoes",
+   "kind": "girls-shoes"
+  },
+  {
+   "asin": "B0FPPHW3QQ",
+   "img": "71PCR8S4WSL",
+   "name": "Amazon Essentials Boys' Derby Dress Shoes",
+   "kind": "boys-shoes"
+  },
+  {
+   "asin": "B09R6KBJSB",
+   "img": "617YvDkagBL",
+   "name": "K KomForme Kids' Insulated Snow Boots",
+   "kind": "girls-shoes"
+  },
+  {
+   "asin": "B07FL87GY1",
+   "img": "71wFf-YOvzL",
+   "name": "DREAM PAIRS Kids' Waterproof Winter Boots",
+   "kind": "boys-shoes"
+  },
+  {
+   "asin": "B0C4RTXXJ1",
+   "img": "81YE4AOrAVL",
+   "name": "Skechers Kids' Power Jams Light-Up Sneakers",
+   "kind": "girls-shoes"
+  },
+  {
+   "asin": "B0DWFRSZLD",
+   "img": "61LQLojrseL",
+   "name": "Nike Kids' Court Borough Low Sneakers",
+   "kind": "boys-shoes"
+  },
+  {
+   "asin": "B08J283XKW",
+   "img": "61CoVyjvfVL",
+   "name": "Felix & Flora Girls' Mary Jane Shoes",
+   "kind": "girls-shoes"
+  },
+  {
+   "asin": "B098K1STZ8",
+   "img": "71hf+hM-xpL",
+   "name": "Bruno Marc Boys' Oxford Dress Shoes",
+   "kind": "boys-shoes"
+  },
+  {
+   "asin": "B0D63KX3ZZ",
+   "img": "71LMu1ivp1L",
+   "name": "Jessica Simpson Girls' Platform Slippers",
+   "kind": "girls-shoes"
+  },
+  {
+   "asin": "B0CSBK4K8B",
+   "img": "71sr7pFKfxL",
+   "name": "OWIF Boys' Dinosaur Slippers",
+   "kind": "boys-shoes"
+  },
+  {
+   "asin": "B0CMBTG2XV",
+   "img": "61B0JE+R27L",
+   "name": "adidas Kids' VL Court 3.0 Sneakers",
+   "kind": "girls-shoes"
+  },
+  {
+   "asin": "B09XBXD88Q",
+   "img": "516Y8tEN9bL",
+   "name": "Under Armour Kids' Assert 10 Running Shoes",
+   "kind": "boys-shoes"
+  },
+  {
+   "asin": "B08KDPBYFH",
+   "img": "71gwyh+9CoL",
+   "name": "LseLom Girls' Mary Jane Dress Shoes",
+   "kind": "girls-shoes"
+  },
+  {
+   "asin": "B0DK916SQC",
+   "img": "81n6DJoG8LL",
+   "name": "PolarPals Kids' Snow Boots",
+   "kind": "boys-shoes"
+  },
+  {
+   "asin": "B0HD36PVQ3",
+   "img": "81IBG9SnapL",
+   "name": "Lands' End Kids' Flurry Waterproof Snow Boots",
+   "kind": "girls-shoes"
+  },
+  {
+   "asin": "B0CJSW5WX3",
+   "img": "51i+I3Jo6DL",
+   "name": "Under Armour Kids' Lockdown 7 Basketball Shoes",
+   "kind": "boys-shoes"
   }
  ]
 }
