@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects. Help: https://developers.cloudflare.com/pages/configuration/redirects/
+# Old product links that were replaced: keep them working by sending shoppers to the new product.
+/p/sd-5a50c142.html /p/sd-ceb46800.html 301
+/p/sd-5a50c142 /p/sd-ceb46800.html 301
