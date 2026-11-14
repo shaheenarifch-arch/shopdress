@@ -1,307 +1,1303 @@
 {
- "_help": "Amazon picks carousel shown above the footer on every page (not cart/checkout). 15 winter dresses + 15 accessories + 10 girls' + 10 boys' shoes. Links carry the Associates tag. img = Amazon image ID, shown straight from Amazon's image server (m.media-amazon.com), never re-hosted, per Amazon Associates rules. Prices are not shown because Amazon only allows prices pulled live from its API. Help: https://affiliate-program.amazon.com/help/operating/agreement",
+ "_help": "Amazon picks carousels, shown just above the footer. Each item's depts list says where it appears: a department id puts it on that department page and its product pages; 'home' puts it on the home page and every other page (not cart/checkout). titles = carousel heading per page. Links carry the Associates tag. img = Amazon image ID, shown straight from Amazon's image server (m.media-amazon.com), never re-hosted, per Amazon Associates rules. Prices are not shown because Amazon only allows prices pulled live from its API. Help: https://affiliate-program.amazon.com/help/operating/agreement",
  "tag": "get786-20",
- "title": "Winter dresses, accessories & kids' shoes on Amazon",
+ "titles": {
+  "home": "Winter dresses, accessories & kids' shoes on Amazon",
+  "women": "Women's winter dresses & accessories on Amazon",
+  "intimates": "Pajamas, thermals & bras on Amazon",
+  "men": "Men's winter sweaters, jackets & accessories on Amazon",
+  "kids": "Kids' winter coats & shoes on Amazon",
+  "shoes": "Kids' shoes on Amazon",
+  "active": "Activewear on Amazon",
+  "accessories": "Winter accessories on Amazon"
+ },
  "items": [
   {
    "asin": "B0C7MKYMNM",
    "img": "61mEacM4-HL",
    "name": "Cable Knit Turtleneck Bodycon Sweater Dress",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B0CC2JKVVF",
    "img": "81cOQRoMe0L",
    "name": "Fleece Knit Beanie, Scarf & Gloves Set",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B0D2VXLHT2",
    "img": "61yPlcDc3rL",
    "name": "Crew Neck Long Sleeve Dress with Pockets",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B0D7HKFSVW",
    "img": "71BNORK8IuL",
    "name": "Pleneal Hat, Circle Scarf & Gloves Set",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B0D5Q4YS6V",
    "img": "61g7x-gKb7L",
    "name": "Ruched Bodycon Mini Sweater Dress",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B0FD3V9QWT",
    "img": "814aPfdTiEL",
    "name": "Tavaleu Beanie, Scarf & Touchscreen Gloves",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B0FJLTDW6P",
    "img": "81faOxCEP0L",
    "name": "Turtleneck Sweater Dress, 3 Pack",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B0FJ4QZCFB",
    "img": "81nloBslo8L",
    "name": "FURTALK Beanie, Touchscreen Gloves & Scarf",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B0CDH25FLZ",
    "img": "513QQh5-IlL",
    "name": "Tie Waist A-Line Turtleneck Sweater Dress",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B099WLBVX6",
    "img": "81kLbZ1YyOL",
    "name": "URATOT Knitted Beanie, Scarf & Gloves",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B0DHL6L3ZP",
    "img": "613jw2dRelL",
    "name": "Long Sleeve Bodycon Maxi Sweater Dress",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B0BHV939BK",
    "img": "71Tp-hyymsL",
    "name": "Hicdaw Beanie, Scarf & Gloves Set",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B08FCM9NGS",
    "img": "51LOAqfXOxL",
    "name": "Off Shoulder Knit Bodycon Sweater Dress",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B07VFNL572",
    "img": "81jljBihinL",
    "name": "FURTALK Oversized Plaid Blanket Scarf",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B0FSCYJGZ9",
    "img": "61paHW378LL",
    "name": "Cable Knit Short Sweater Dress",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B0757HW7TW",
    "img": "81lDj4IShFL",
    "name": "American Trends Winter Scarf",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B0H1W592ZN",
    "img": "81mydCNzyVL",
    "name": "Wrap Sweater Dress with Pockets",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B01KJP4KOM",
    "img": "61UmneMivlL",
    "name": "YSense Long Plaid Winter Scarf",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B0F7XQCWHJ",
    "img": "81KMEZxldLL",
    "name": "Long Sleeve Casual Sweater Dress",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B01MZZY8OL",
    "img": "81koHPa-Z3L",
    "name": "Loritta Soft Winter Scarf",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B0FP4ZM1VZ",
    "img": "71K7SViYxIL",
    "name": "V Neck A-Line Sweater Dress",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B07G43XJ63",
    "img": "81XXnDPEu-L",
    "name": "FURTALK Shawl Wrap Scarf",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B0D5HKRD9F",
    "img": "71MrNs3GPkL",
    "name": "Wool Blend Midi Sweater Dress",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B0H8WRH2LM",
    "img": "71Z0ldmSUzL",
    "name": "Zhamate Ear Muffs & Touchscreen Gloves",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B0FJ25DCPK",
    "img": "71wrQhLd-8L",
    "name": "V Neck Cable Knit Sweater Dress",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B0H2NZBMLV",
    "img": "7116b-swn6L",
    "name": "Senker Faux Fur Ear Muffs",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B0H3K3GMPM",
    "img": "71rerDlcOIL",
    "name": "Crew Neck Long Sleeve Sweater Dress",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B0FGHGPLR3",
    "img": "71ULTXPgl3L",
    "name": "Premillow Ear Muffs & Gloves Set",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B0H4JJGL3W",
    "img": "718FMlttEkL",
    "name": "Pleated Cable Knit Sweater Dress",
-   "kind": "dress"
+   "depts": [
+    "home",
+    "women"
+   ]
   },
   {
    "asin": "B0B5WSGDC5",
    "img": "71OkKIoRwuL",
    "name": "Senker Winter Ear Muffs",
-   "kind": "accessory"
+   "depts": [
+    "home",
+    "women",
+    "accessories"
+   ]
   },
   {
    "asin": "B07TJWYZV3",
    "img": "715rs44dGML",
    "name": "DREAM PAIRS Girls' Waterproof Snow Boots",
-   "kind": "girls-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B07S8VP34Y",
    "img": "71HfopdziQL",
    "name": "GUBARUN Kids' Waterproof Snow Boots",
-   "kind": "boys-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B0BSMQZ9MC",
    "img": "81fKyZGZszL",
    "name": "Skechers Girls' Microspec Swirl Sweet Sneakers",
-   "kind": "girls-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B0C33PGSHK",
    "img": "61ZUHrj-LbL",
    "name": "Skechers Boys' Dynamatic Sneakers",
-   "kind": "boys-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B09F66DBKV",
    "img": "71uxP3sBS-L",
    "name": "WIKENCY Girls' Mary Jane Dress Shoes",
-   "kind": "girls-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B0FPPHW3QQ",
    "img": "71PCR8S4WSL",
    "name": "Amazon Essentials Boys' Derby Dress Shoes",
-   "kind": "boys-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B09R6KBJSB",
    "img": "617YvDkagBL",
    "name": "K KomForme Kids' Insulated Snow Boots",
-   "kind": "girls-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B07FL87GY1",
    "img": "71wFf-YOvzL",
    "name": "DREAM PAIRS Kids' Waterproof Winter Boots",
-   "kind": "boys-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B0C4RTXXJ1",
    "img": "81YE4AOrAVL",
    "name": "Skechers Kids' Power Jams Light-Up Sneakers",
-   "kind": "girls-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B0DWFRSZLD",
    "img": "61LQLojrseL",
    "name": "Nike Kids' Court Borough Low Sneakers",
-   "kind": "boys-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B08J283XKW",
    "img": "61CoVyjvfVL",
    "name": "Felix & Flora Girls' Mary Jane Shoes",
-   "kind": "girls-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B098K1STZ8",
    "img": "71hf+hM-xpL",
    "name": "Bruno Marc Boys' Oxford Dress Shoes",
-   "kind": "boys-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B0D63KX3ZZ",
    "img": "71LMu1ivp1L",
    "name": "Jessica Simpson Girls' Platform Slippers",
-   "kind": "girls-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B0CSBK4K8B",
    "img": "71sr7pFKfxL",
    "name": "OWIF Boys' Dinosaur Slippers",
-   "kind": "boys-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B0CMBTG2XV",
    "img": "61B0JE+R27L",
    "name": "adidas Kids' VL Court 3.0 Sneakers",
-   "kind": "girls-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B09XBXD88Q",
    "img": "516Y8tEN9bL",
    "name": "Under Armour Kids' Assert 10 Running Shoes",
-   "kind": "boys-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B08KDPBYFH",
    "img": "71gwyh+9CoL",
    "name": "LseLom Girls' Mary Jane Dress Shoes",
-   "kind": "girls-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B0DK916SQC",
    "img": "81n6DJoG8LL",
    "name": "PolarPals Kids' Snow Boots",
-   "kind": "boys-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B0HD36PVQ3",
    "img": "81IBG9SnapL",
    "name": "Lands' End Kids' Flurry Waterproof Snow Boots",
-   "kind": "girls-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
   },
   {
    "asin": "B0CJSW5WX3",
    "img": "51i+I3Jo6DL",
    "name": "Under Armour Kids' Lockdown 7 Basketball Shoes",
-   "kind": "boys-shoes"
+   "depts": [
+    "home",
+    "kids",
+    "shoes"
+   ]
+  },
+  {
+   "asin": "B079RDWBGV",
+   "img": "91nG7tYFJ4L",
+   "name": "Amazon Essentials Men's Cable Knit Sweater",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B0F6JMNZTD",
+   "img": "812zIvUkxhL",
+   "name": "Mylldey Men's 1/4 Zip Pullover Sweater",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B0H9JX9N3H",
+   "img": "81NaJ-ry6aL",
+   "name": "Halo Opal Men's Crewneck Sweater",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B01L8JJ5KC",
+   "img": "61azFaUG-XL",
+   "name": "Hanes Men's EcoSmart Sweatshirt",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B0DM59DFN2",
+   "img": "71EAeDCOQ3L",
+   "name": "QOSOQ Men's Casual Pullover Sweatshirt",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B0BN79JWGF",
+   "img": "61nqHKST+bL",
+   "name": "SCODI Men's Fleece Flannel Shirt Jacket",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B08C4N17X2",
+   "img": "71+kviAJDTL",
+   "name": "Kallspin Men's Wool Blend Crewneck Sweater",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B08617BXR4",
+   "img": "91bxX3N6hhL",
+   "name": "Amazon Essentials Men's Cotton Crewneck Sweater",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B0H4GNP5TY",
+   "img": "81Qzq-u457L",
+   "name": "COOFANDY Men's Plaid Crew Neck Sweater",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B07Z7B47NB",
+   "img": "710ymcNLhbL",
+   "name": "TACVASEN Men's Waterproof Ski Jacket",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B0D3V242Q7",
+   "img": "61qQ8FhH2WL",
+   "name": "MAOYSSEN Men's Ski Jacket Winter Coat",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B0H6K4THCM",
+   "img": "61VeMeZn89L",
+   "name": "Yufawow Men's Insulated Puffer Jacket",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B07PZ8M9H4",
+   "img": "819oi+5aDmL",
+   "name": "Amazon Essentials Men's Hooded Puffer Coat",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B09M6NHW95",
+   "img": "61iBJGpSSVL",
+   "name": "TACVASEN Men's Hooded Winter Jacket",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B0FGPWZVRF",
+   "img": "612NjsUhsDL",
+   "name": "Rdruko Men's Puffer Jacket, Detachable Hood",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B07BN4C7XP",
+   "img": "81SzjyKLJmL",
+   "name": "Amazon Essentials Men's Packable Puffer",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B0B4S4CRQX",
+   "img": "61PYFaaZSVL",
+   "name": "CAMEL CROWN Men's Waterproof Snow Jacket",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B0H6LF3C4R",
+   "img": "71fFzdAS-GL",
+   "name": "Yufawow Men's Warm Puffer Coat",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B0GP36B6QG",
+   "img": "71C1SmagfwL",
+   "name": "CANADA WEATHER GEAR Men's Puffer Jacket",
+   "depts": [
+    "men"
+   ]
+  },
+  {
+   "asin": "B0DHTWL6B1",
+   "img": "61ytgFMm0wL",
+   "name": "LCZTN Beanie & Touchscreen Gloves Set",
+   "depts": [
+    "men",
+    "accessories"
+   ]
+  },
+  {
+   "asin": "B0FM88ZS2W",
+   "img": "81cypIal-RL",
+   "name": "floconssy Men's Hat, Scarf & Gloves Set",
+   "depts": [
+    "men",
+    "accessories"
+   ]
+  },
+  {
+   "asin": "B0FNM51VHP",
+   "img": "81Xjo-uHJbL",
+   "name": "Men's Winter Knit Hat",
+   "depts": [
+    "men",
+    "accessories"
+   ]
+  },
+  {
+   "asin": "B0DJ87FNSM",
+   "img": "814K7SzW7HL",
+   "name": "FURTALK Knit Beanie & Scarf Set",
+   "depts": [
+    "men",
+    "accessories"
+   ]
+  },
+  {
+   "asin": "B0B9H2DTG7",
+   "img": "81pA4-F1zdL",
+   "name": "Men's Knit Scarf & Beanie Set",
+   "depts": [
+    "men",
+    "accessories"
+   ]
+  },
+  {
+   "asin": "B0DDQ24S83",
+   "img": "81DceYLTKaL",
+   "name": "Winter Hat, Gloves & Scarf Set",
+   "depts": [
+    "men",
+    "accessories"
+   ]
+  },
+  {
+   "asin": "B0FK9WZ2HR",
+   "img": "71cLexHo5QL",
+   "name": "Slouchy Beanie, Scarf & Gloves Set",
+   "depts": [
+    "men",
+    "accessories"
+   ]
+  },
+  {
+   "asin": "B0D3HDD2YD",
+   "img": "71xBpCNCbIL",
+   "name": "Darller Men's Winter Scarf",
+   "depts": [
+    "men",
+    "accessories"
+   ]
+  },
+  {
+   "asin": "B07WCF3RZG",
+   "img": "81t7gc-AQjL",
+   "name": "Men's Hat, Scarf & Gloves Set",
+   "depts": [
+    "men",
+    "accessories"
+   ]
+  },
+  {
+   "asin": "B073W882M9",
+   "img": "71m5D55l-kL",
+   "name": "Loritta Men's Winter Hat",
+   "depts": [
+    "men",
+    "accessories"
+   ]
+  },
+  {
+   "asin": "B0FCBCTC8F",
+   "img": "51c6S24-QCL",
+   "name": "Tyusatu Fleece Lined Tights Leggings",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B099DHWF2F",
+   "img": "51gSFWm0GVL",
+   "name": "Fleece Lined Thermal Leggings",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0HG5LF2DX",
+   "img": "61GRMVEfh3L",
+   "name": "Moozava Fleece Lined Thermal Leggings",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0FCBYPZYF",
+   "img": "514H7OJnhwL",
+   "name": "Spring Water Fleece Lined Leggings",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0C7GFK353",
+   "img": "61fs+R4JBiL",
+   "name": "we fleece Fleece Lined Leggings, 3 Pack",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0C6DM67MZ",
+   "img": "71uGDxhsB0L",
+   "name": "CHRLEISURE Fleece Lined Tights",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B07ZFTMRDZ",
+   "img": "61DSdLS3GSL",
+   "name": "IUGA Fleece Lined Thermal Leggings",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0C7VN9P2S",
+   "img": "71Uw6O0D06L",
+   "name": "FULLSOFT Fleece Lined Leggings, 4 Pack",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B09CGD7XB8",
+   "img": "61BZSiHg1pL",
+   "name": "Fleece Lined Leggings, 2 Pack",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0FC2C71X7",
+   "img": "61VHA60ewZL",
+   "name": "we fleece Thermal Leggings, 3 Pack",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0CHRZ2ZWP",
+   "img": "71W-oCeraUL",
+   "name": "MoFiz Fleece Lined Zip Up Hoodie",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0CDLPLNG3",
+   "img": "51oCHMM4zOL",
+   "name": "Trendy Queen Lightweight Zip Up Jacket",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0DCJG593P",
+   "img": "71Qf4HaWzML",
+   "name": "Women's Fleece Lined Running Jacket",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0FW4ZWV22",
+   "img": "611Elkf+MPL",
+   "name": "Bosmeer Cropped Workout Jacket",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B09JSPL46F",
+   "img": "71Rj37Z8aXL",
+   "name": "Hibelle Full-Zip Fleece Lined Hoodie",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0CBC4P5TY",
+   "img": "719D1cF59JL",
+   "name": "Trendy Queen Cropped Zip Up Hoodie",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0FBW694BF",
+   "img": "61qzV9NYapL",
+   "name": "Rapbin Full Zip Running Jacket",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B098W4HFJQ",
+   "img": "61bBpiirYiL",
+   "name": "baleaf Fleece Running Jacket",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0D9D5TLMS",
+   "img": "61AEruWvPxL",
+   "name": "Xyvolix Hooded Track Jacket",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0D6B6GZ5L",
+   "img": "71D4yWLVstL",
+   "name": "Zeagoo Oversized Zip Up Hoodie",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B09ZCZS9KN",
+   "img": "91XUMIlN-fL",
+   "name": "PURE CHAMP Men's Fleece Sweatpants, 3 Pack",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B07HDM7XG5",
+   "img": "61kQ0VWArCL",
+   "name": "Hanes Men's Fleece Joggers",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0DF7DTZH7",
+   "img": "71pqeYkGA5L",
+   "name": "lomsoe Men's Tapered Sweatpants, 3 Pack",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B07F1FHMB1",
+   "img": "71jk-WJxgoL",
+   "name": "Amazon Essentials Men's Fleece Joggers",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B09ZD1VP4J",
+   "img": "81R6L3aVSHL",
+   "name": "PURE CHAMP Men's Joggers, 3 Pack",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B07F1D2KMY",
+   "img": "71jAe4Zk2+L",
+   "name": "Amazon Essentials Men's Jogger Sweatpants",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B0FY2N96QG",
+   "img": "61WrRABw4uL",
+   "name": "FOGFIRE Men's Sweatpants, Zip Pockets",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B08LTBW4BR",
+   "img": "81cuSaRamtL",
+   "name": "Ultra Performance Men's Sweatpants, 3 Pack",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B09ZD9WFGM",
+   "img": "81sOO26hrTL",
+   "name": "PURE CHAMP Men's Athletic Joggers",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B07HDLCTMT",
+   "img": "61IAAoyEMbL",
+   "name": "Hanes Men's Jersey Joggers",
+   "depts": [
+    "active"
+   ]
+  },
+  {
+   "asin": "B08X8T6NRV",
+   "img": "71vZPpqtf5L",
+   "name": "Amazon Essentials Women's Flannel Pajama Set",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B08X8S83ZX",
+   "img": "81NJ0pABaCL",
+   "name": "Amazon Essentials Flannel Pajamas, Plaid",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B08HD334QT",
+   "img": "71Cp1x7KuaL",
+   "name": "HEARTNICE Soft Plaid Pajama Set",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0CBPF4VTF",
+   "img": "719mAjyCrYL",
+   "name": "HEARTNICE Warm Plaid Pajamas",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0DCZS63ZC",
+   "img": "61NUUS4uUCL",
+   "name": "Anymiss Winter Long Sleeve Pajama Set",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0FG7GC3SV",
+   "img": "71MaFUv+2UL",
+   "name": "Anymeet Fall Winter Pajama Set",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0DC5Y5SRM",
+   "img": "61-lAM7uRhL",
+   "name": "Anydoll 2 Piece Lounge Pajama Set",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0913H3P51",
+   "img": "61sS25NLlpS",
+   "name": "PajamaMania Cotton Flannel Pajamas",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0F2M2X9SB",
+   "img": "71xQTbL6APL",
+   "name": "Amazon Essentials Holiday Pajamas",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0GWF1CMSJ",
+   "img": "61EgWaAsk3L",
+   "name": "HEARTNICE Flannel Pajama Set",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B088H5DWV3",
+   "img": "51mEHEaFiZL",
+   "name": "Women's Thermal Long Johns Set",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0F9F2NVYT",
+   "img": "61EU7d9wnzL",
+   "name": "Sampeel Thermal Underwear Set",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0H6FQ7YG3",
+   "img": "81UaPD101KL",
+   "name": "Patelai Fleece Thermal Sets, 3 Pack",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0BV8QGYDY",
+   "img": "61GZ8Tq6rwL",
+   "name": "Cuddl Duds Heavyweight Base Layer Set",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B09FKZLFSB",
+   "img": "51DVx31QpSL",
+   "name": "SIMIYA Thermal Underwear Set",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0H4QLBD5R",
+   "img": "513ejlLXR6L",
+   "name": "TNNZEET Thermal Long Johns",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0HF4BV6X5",
+   "img": "61IrFVwyREL",
+   "name": "Missclub Thermal Underwear Set",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0H4FM36BK",
+   "img": "61Elr-eeqqL",
+   "name": "Fleece Lined Thermal Set",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0F9NYTZ2G",
+   "img": "61PgMUhDZ7L",
+   "name": "Fleece Lined Base Layer Set",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0FX3XJ2Z7",
+   "img": "71DzKO6hEaL",
+   "name": "Thermal Long Johns Base Layer",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0D9RS4MRN",
+   "img": "71TW7yJk1YL",
+   "name": "Angelhood Seamless Wireless Bra",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0D61ZZHW5",
+   "img": "71zUNapZGbL",
+   "name": "habibee Wireless Comfort Bra",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0D6277TCX",
+   "img": "7158LMX88hL",
+   "name": "habibee Wireless Jelly Bra",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0GCNN8CJ4",
+   "img": "81nIVHUiRXL",
+   "name": "EUYZOU Full Coverage Wireless Bra",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0D8F9WJ1J",
+   "img": "71T9bG0qJAL",
+   "name": "OEAK Deep V Wireless Bra",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B07BLFQ8NC",
+   "img": "8199bnCdSZL",
+   "name": "Warner's Blissful Benefits Wireless Bra",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0D1YFCK9M",
+   "img": "81KsZUVKu4L",
+   "name": "HBselect No Underwire Bra",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0FGXSKQVY",
+   "img": "81FFmzq44jL",
+   "name": "Seamless Wireless Bras, 3 Pack",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0D8GQ969K",
+   "img": "71KztqK8SUL",
+   "name": "OEAK Seamless Deep V Bra",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B0FZJVW5Q2",
+   "img": "717164eLMUL",
+   "name": "DB MOON Seamless Wireless Bra",
+   "depts": [
+    "intimates"
+   ]
+  },
+  {
+   "asin": "B07Q1DFWZY",
+   "img": "71RNw9awwYL",
+   "name": "Amazon Essentials Girls' Puffer Coat",
+   "depts": [
+    "kids"
+   ]
+  },
+  {
+   "asin": "B0FCZT4ZTJ",
+   "img": "61L-oapzs0L",
+   "name": "Gerry Boys' Heavyweight Puffer Jacket",
+   "depts": [
+    "kids"
+   ]
+  },
+  {
+   "asin": "B089SPB5X7",
+   "img": "71l4jy0liEL",
+   "name": "ZSHOW Girls' Long Insulated Winter Coat",
+   "depts": [
+    "kids"
+   ]
+  },
+  {
+   "asin": "B0D3PTFRDK",
+   "img": "71eR012BcAL",
+   "name": "BYLESIN Boys' Winter Coat",
+   "depts": [
+    "kids"
+   ]
+  },
+  {
+   "asin": "B0CTPJNFPK",
+   "img": "71l+5LaDS1L",
+   "name": "The Children's Place Girls' Quilted Jacket",
+   "depts": [
+    "kids"
+   ]
+  },
+  {
+   "asin": "B09XD3Z6QR",
+   "img": "61nsOCj2zwL",
+   "name": "The Children's Place Boys' Puffer Jacket",
+   "depts": [
+    "kids"
+   ]
+  },
+  {
+   "asin": "B0D16Z6HY5",
+   "img": "51-BNXNRubL",
+   "name": "CICVSOC Girls' Waterproof Winter Coat",
+   "depts": [
+    "kids"
+   ]
+  },
+  {
+   "asin": "B0DDB19Q84",
+   "img": "61s3zxwv+FL",
+   "name": "Spyder Boys' Packable Puffer Jacket",
+   "depts": [
+    "kids"
+   ]
+  },
+  {
+   "asin": "B0FH9SJWC3",
+   "img": "71PicobiSwL",
+   "name": "MAJSEBI Girls' Long Puffer Coat",
+   "depts": [
+    "kids"
+   ]
+  },
+  {
+   "asin": "B0GYZRC6F5",
+   "img": "51aVLq28YrL",
+   "name": "Ultra Performance Boys' Puffer Jacket",
+   "depts": [
+    "kids"
+   ]
   }
  ]
 }
