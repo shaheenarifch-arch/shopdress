@@ -241,7 +241,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <a class="skip" href="#main">Skip to main content</a>
 <div class="topbar">Free US shipping on orders over ${PR['free_shipping_over']}<span class="tb-x"> · 30-day returns</span> · <a href="{up}help/shipping.html">Shipping help</a></div>
 <header class="hdr"><div class="wrap hdr-in">
-<a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark">SD</span><span>Shop<b>Dress</b></span></a>
+<a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark" aria-hidden="true"><svg viewBox="8 4 48 56" width="20" height="22"><path fill="#fff" d="M25 7h3.6l2.2 8.4h2.4L35.4 7H39l-2 12.6c2.6 1.7 3.6 4.2 2.8 6.9L51 53.5c-12.2 4.6-25.8 4.6-38 0l11.2-27c-.8-2.7.2-5.2 2.8-6.9z"/><path fill="#e63946" d="M24.6 25.2h14.8l1.1 3.6H23.5z"/></svg></span><span>Shop<b>Dress</b></span></a>
 <nav class="nav" aria-label="Departments">{nav}<a class="clr" href="{up}clearance/">Clearance</a></nav>
 <form class="hsearch" action="{up}search/" role="search"><label class="sr" for="hq">Search styles</label><input id="hq" name="q" type="search" placeholder="Search styles" autocomplete="off"></form>
 <a class="search-link" href="{up}search/" aria-label="Search">Search</a>
@@ -251,7 +251,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 {"" if path.startswith(("cart", "checkout")) else amazon_strip(path)}
 <button class="totop" type="button" data-totop hidden aria-label="Back to top">↑ Top</button>
 <footer class="ftr">{"" if 'data-nl="home"' in body else '<div class="wrap">' + signup("footer", nl_offer(), f'New arrivals, clearance drops and members-only deals. Unsubscribe anytime. <a href="{up}help/privacy.html">Privacy</a>') + '</div>'}<div class="wrap ftr-trust"><span>Free US shipping over ${PR['free_shipping_over']}</span><span>30-day easy returns</span><span>Secure checkout</span><span>Brand-new styles only</span></div><div class="wrap ftr-in">
-<div><a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark">SD</span><span>Shop<b>Dress</b></span></a><p>{e(SITE['tagline'])}.</p></div>
+<div><a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark" aria-hidden="true"><svg viewBox="8 4 48 56" width="20" height="22"><path fill="#fff" d="M25 7h3.6l2.2 8.4h2.4L35.4 7H39l-2 12.6c2.6 1.7 3.6 4.2 2.8 6.9L51 53.5c-12.2 4.6-25.8 4.6-38 0l11.2-27c-.8-2.7.2-5.2 2.8-6.9z"/><path fill="#e63946" d="M24.6 25.2h14.8l1.1 3.6H23.5z"/></svg></span><span>Shop<b>Dress</b></span></a><p>{e(SITE['tagline'])}.</p></div>
 <div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a><a class="mail" href="mailto:{SITE['support_email']}">{e(SITE['support_email'])}</a></div>
 <div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}<a href="{up}clearance/">Clearance</a>{''.join(f'<a href="{up}under-{n}/">Under ${n}</a>' for n in BANDS)}</div>
 <div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a>{f'<a href="{up}blog/">Style blog</a>' if HAS_BLOG else ''}<a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
