@@ -580,7 +580,7 @@ def build(today):
     body = f"""<section class="hero{' has-img' if hero_img else ''}">{hero_img}<div class="wrap hero-txt">
 <p class="kicker">{live['emoji']} New {e(live['name'])} collection</p>
 <h1>{e(h1)}</h1><p><b>{e(live['headline'])}:</b> {e(answer if live.get("answer") else live['sub'] + " " + answer)}</p>
-<a class="btn" href="women/">Shop Women</a> <a class="btn ghost" href="men/">Shop Men</a></div></section>
+<a class="btn" href="women/">Shop Women</a> <a class="btn ghost" href="men/">Shop Men</a> <a class="btn ghost btn-dino" href="kids/"><svg viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><path fill="#e63946" d="M9.6 11.4l1.4-2.6 1.2 2.2zM13 10.2l1.6-2.5 1 2.4zM16.4 10.1l1.6-2.2.7 2.6z"/><path fill="currentColor" d="M1 17.5C5 16.5 6 11 13 10c4-.5 6 .5 7 1.5L22.5 5c.5-2 2-3 4-3h2c1.5 0 2.3 1 2.3 2s-.8 2-2.3 2h-2L24 14c-.4 2-1.5 3.3-3 3.8V22h-2.4v-3.8h-7V22H9.2v-4.4c-2.7-.2-5.2.2-8 1-.8.2-1-.8-.2-1.1z"/><circle cx="28.4" cy="3.6" r=".7" fill="#14213d"/></svg>Shop Kids</a></div></section>
 <section class="wrap"><h2>Shop by department</h2><div class="car" data-car><button class="ar l" type="button" aria-label="Previous departments" hidden>‹</button><div class="tiles">{tiles}</div><button class="ar r" type="button" aria-label="Next departments">›</button></div></section>
 {('<section class="wrap"><h2>Shop by price</h2><div class="bands">' + "".join(f'<a class="band" href="under-{n}/"><small>Under</small><b>${n}</b><span>{len(band_items[n])} styles</span></a>' for n in BANDS) + '</div></section>') if BANDS else ''}
 <section class="wrap"><h2>Trending now</h2>{grid(trend, '')}</section>
