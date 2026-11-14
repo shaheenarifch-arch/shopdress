@@ -22,8 +22,8 @@
       "h1": "Most Affordable Winter Dresses & Clothing Deals for Women, Men and Kids",
       "question": "Where can I buy affordable winter dresses and discounted clothing for women, men and kids?",
       "answer": "ShopDress sells brand-new winter dresses, sweaters, coats and hoodies for women, men and kids at off-price prices, most under $40, with free US shipping over $49 and 30-day returns.",
-      "hero": { "image": "https://images.unsplash.com/photo-1704989974977-8f0983f9d681", "alt": "Model in a winter fur coat posing in the snow",
-                "credit": "Samanta Sokolova", "credit_url": "https://unsplash.com/photos/a-woman-sitting-in-the-snow-wearing-a-fur-coat-G0_PcSqq4C8" } },
+      "hero": { "image": "https://images.unsplash.com/photo-1562349486-3355f0c8cefa", "alt": "Model in a flowing red maxi dress with a thigh-high slit",
+                "credit": "Vladimir Fedotov", "credit_url": "https://unsplash.com/photos/woman-wearing-red-34-sleeved-dress-kEC0A-dOw4g" } },
     { "id": "spring", "name": "Spring", "live_from": "02-15", "emoji": "🌸", "headline": "Spring Refresh", "sub": "Light layers, blouses, denim and sneakers." },
     { "id": "summer", "name": "Summer", "live_from": "05-15", "emoji": "☀️", "headline": "Summer Steals", "sub": "Sundresses, tees, shorts and sandals." },
     { "id": "fall", "name": "Fall", "live_from": "08-15", "emoji": "🍂", "headline": "Fall Favorites", "sub": "Flannels, denim jackets, joggers and boots." }

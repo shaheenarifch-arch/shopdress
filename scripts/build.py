@@ -567,8 +567,8 @@ def build(today):
     hero = live.get("hero") or {}
     hero_img = ""
     if hero.get("image"):
-        hs = lambda w: f'{hero["image"]}?auto=format&amp;fit=crop&amp;w={w}&amp;q=70'
-        hero_img = (f'<img class="hero-img" src="{hs(900)}" srcset="{hs(480)} 480w, {hs(900)} 900w, {hs(1400)} 1400w" '
+        hs = lambda w: f'{hero["image"]}?auto=format&amp;fit=crop&amp;w={w}&amp;q=82'
+        hero_img = (f'<img class="hero-img" src="{hs(900)}" srcset="{hs(480)} 480w, {hs(900)} 900w, {hs(1400)} 1400w, {hs(2000)} 2000w" '
                     f'sizes="(max-width:760px) 100vw, 50vw" alt="{e(hero.get("alt", ""))}" fetchpriority="high" decoding="async" width="900" height="1200">'
                     + (f'<a class="credit" href="{e(hero["credit_url"])}" target="_blank" rel="noopener">Photo: {e(hero["credit"])} / Unsplash</a>' if hero.get("credit") else ""))
     # Organization + WebSite structured data: brand name, logo and contact for Google's knowledge panel
