@@ -1,0 +1,187 @@
+{
+ "_help": "Amazon picks carousel shown above the footer on every page (not cart/checkout). 30 winter dresses + accessories. Links carry the Associates tag. img = Amazon image ID, shown straight from Amazon's image server (m.media-amazon.com), never re-hosted, per Amazon Associates rules. Prices are not shown because Amazon only allows prices pulled live from its API. Help: https://affiliate-program.amazon.com/help/operating/agreement",
+ "tag": "get786-20",
+ "title": "Winter dresses & accessories on Amazon",
+ "items": [
+  {
+   "asin": "B0C7MKYMNM",
+   "img": "61mEacM4-HL",
+   "name": "Cable Knit Turtleneck Bodycon Sweater Dress",
+   "kind": "dress"
+  },
+  {
+   "asin": "B0CC2JKVVF",
+   "img": "81cOQRoMe0L",
+   "name": "Fleece Knit Beanie, Scarf & Gloves Set",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B0D2VXLHT2",
+   "img": "61yPlcDc3rL",
+   "name": "Crew Neck Long Sleeve Dress with Pockets",
+   "kind": "dress"
+  },
+  {
+   "asin": "B0D7HKFSVW",
+   "img": "71BNORK8IuL",
+   "name": "Pleneal Hat, Circle Scarf & Gloves Set",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B0D5Q4YS6V",
+   "img": "61g7x-gKb7L",
+   "name": "Ruched Bodycon Mini Sweater Dress",
+   "kind": "dress"
+  },
+  {
+   "asin": "B0FD3V9QWT",
+   "img": "814aPfdTiEL",
+   "name": "Tavaleu Beanie, Scarf & Touchscreen Gloves",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B0FJLTDW6P",
+   "img": "81faOxCEP0L",
+   "name": "Turtleneck Sweater Dress, 3 Pack",
+   "kind": "dress"
+  },
+  {
+   "asin": "B0FJ4QZCFB",
+   "img": "81nloBslo8L",
+   "name": "FURTALK Beanie, Touchscreen Gloves & Scarf",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B0CDH25FLZ",
+   "img": "513QQh5-IlL",
+   "name": "Tie Waist A-Line Turtleneck Sweater Dress",
+   "kind": "dress"
+  },
+  {
+   "asin": "B099WLBVX6",
+   "img": "81kLbZ1YyOL",
+   "name": "URATOT Knitted Beanie, Scarf & Gloves",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B0DHL6L3ZP",
+   "img": "613jw2dRelL",
+   "name": "Long Sleeve Bodycon Maxi Sweater Dress",
+   "kind": "dress"
+  },
+  {
+   "asin": "B0BHV939BK",
+   "img": "71Tp-hyymsL",
+   "name": "Hicdaw Beanie, Scarf & Gloves Set",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B08FCM9NGS",
+   "img": "51LOAqfXOxL",
+   "name": "Off Shoulder Knit Bodycon Sweater Dress",
+   "kind": "dress"
+  },
+  {
+   "asin": "B07VFNL572",
+   "img": "81jljBihinL",
+   "name": "FURTALK Oversized Plaid Blanket Scarf",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B0FSCYJGZ9",
+   "img": "61paHW378LL",
+   "name": "Cable Knit Short Sweater Dress",
+   "kind": "dress"
+  },
+  {
+   "asin": "B0757HW7TW",
+   "img": "81lDj4IShFL",
+   "name": "American Trends Winter Scarf",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B0H1W592ZN",
+   "img": "81mydCNzyVL",
+   "name": "Wrap Sweater Dress with Pockets",
+   "kind": "dress"
+  },
+  {
+   "asin": "B01KJP4KOM",
+   "img": "61UmneMivlL",
+   "name": "YSense Long Plaid Winter Scarf",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B0F7XQCWHJ",
+   "img": "81KMEZxldLL",
+   "name": "Long Sleeve Casual Sweater Dress",
+   "kind": "dress"
+  },
+  {
+   "asin": "B01MZZY8OL",
+   "img": "81koHPa-Z3L",
+   "name": "Loritta Soft Winter Scarf",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B0FP4ZM1VZ",
+   "img": "71K7SViYxIL",
+   "name": "V Neck A-Line Sweater Dress",
+   "kind": "dress"
+  },
+  {
+   "asin": "B07G43XJ63",
+   "img": "81XXnDPEu-L",
+   "name": "FURTALK Shawl Wrap Scarf",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B0D5HKRD9F",
+   "img": "71MrNs3GPkL",
+   "name": "Wool Blend Midi Sweater Dress",
+   "kind": "dress"
+  },
+  {
+   "asin": "B0H8WRH2LM",
+   "img": "71Z0ldmSUzL",
+   "name": "Zhamate Ear Muffs & Touchscreen Gloves",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B0FJ25DCPK",
+   "img": "71wrQhLd-8L",
+   "name": "V Neck Cable Knit Sweater Dress",
+   "kind": "dress"
+  },
+  {
+   "asin": "B0H2NZBMLV",
+   "img": "7116b-swn6L",
+   "name": "Senker Faux Fur Ear Muffs",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B0H3K3GMPM",
+   "img": "71rerDlcOIL",
+   "name": "Crew Neck Long Sleeve Sweater Dress",
+   "kind": "dress"
+  },
+  {
+   "asin": "B0FGHGPLR3",
+   "img": "71ULTXPgl3L",
+   "name": "Premillow Ear Muffs & Gloves Set",
+   "kind": "accessory"
+  },
+  {
+   "asin": "B0H4JJGL3W",
+   "img": "718FMlttEkL",
+   "name": "Pleated Cable Knit Sweater Dress",
+   "kind": "dress"
+  },
+  {
+   "asin": "B0B5WSGDC5",
+   "img": "71OkKIoRwuL",
+   "name": "Senker Winter Ear Muffs",
+   "kind": "accessory"
+  }
+ ]
+}

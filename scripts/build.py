@@ -22,6 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public")
 CFG = json.load(open(os.path.join(ROOT, "data", "config.json")))
 PRODUCTS = json.load(open(os.path.join(ROOT, "data", "products.json")))
+AMZ = json.load(open(os.path.join(ROOT, "data", "amazon.json")))  # Amazon picks carousel (edit data/amazon.json)
 SITE = CFG["site"]
 PR = CFG["pricing"]
 CLR = CFG.get("clearance", {})
@@ -189,6 +190,22 @@ def atlas_sitemap_urls():
     return [l.replace(SITE["domain"] + "/", "", 1) for l in locs if l.startswith(SITE["domain"] + "/") and l != SITE["domain"] + "/"]
 
 
+def amazon_strip():
+    """Amazon picks carousel, placed just above the footer. Links carry the Associates tag;
+    images load straight from Amazon (never re-hosted). Help: https://affiliate-program.amazon.com/help/operating/agreement"""
+    if not AMZ.get("items"):
+        return ""
+    cards = "".join(
+        f'<a class="amz-card" href="https://www.amazon.com/dp/{e(i["asin"])}?tag={e(AMZ["tag"])}" target="_blank" rel="nofollow sponsored noopener">'
+        f'<div class="img"><img src="https://m.media-amazon.com/images/I/{e(i["img"])}._AC_SL400_.jpg" alt="{e(i["name"])}" loading="lazy" width="300" height="400"></div>'
+        f'<div class="nm">{e(i["name"])}</div><span class="amz-btn">See price on Amazon</span></a>' for i in AMZ["items"])
+    return (f'<section class="wrap amz" aria-label="Amazon picks"><h2>{e(AMZ["title"])}</h2>'
+            f'<div class="car" data-car><button class="ar l" type="button" aria-label="Previous Amazon picks" hidden>‹</button>'
+            f'<div class="tiles">{cards}</div><button class="ar r" type="button" aria-label="Next Amazon picks">›</button></div>'
+            f'<p class="amz-note">Sold and shipped by Amazon sellers, not ShopDress. As an Amazon Associate we earn from qualifying purchases. '
+            f'<a href="https://affiliate-program.amazon.com/help/operating/agreement" target="_blank" rel="noopener">What this means</a></p></section>')
+
+
 def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_type="website"):
     up = "../" * depth
     desc = fit(desc or SITE["tagline"])
@@ -221,6 +238,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <a class="cart-link" href="{up}cart.html" aria-label="Cart">Cart <span id="cart-count">0</span></a>
 </div></header>
 <main id="main" tabindex="-1">{body}</main>
+{"" if path.startswith(("cart", "checkout")) else amazon_strip()}
 <button class="totop" type="button" data-totop hidden aria-label="Back to top">↑ Top</button>
 <footer class="ftr">{"" if 'data-nl="home"' in body else '<div class="wrap">' + signup("footer", nl_offer(), f'New arrivals, clearance drops and members-only deals. Unsubscribe anytime. <a href="{up}help/privacy.html">Privacy</a>') + '</div>'}<div class="wrap ftr-trust"><span>Free US shipping over ${PR['free_shipping_over']}</span><span>30-day easy returns</span><span>Secure checkout</span><span>Brand-new styles only</span></div><div class="wrap ftr-in">
 <div><a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark">SD</span><span>Shop<b>Dress</b></span></a><p>{e(SITE['tagline'])}.</p></div>
