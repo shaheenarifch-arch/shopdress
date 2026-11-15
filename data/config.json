@@ -83,7 +83,11 @@
         { "id": "accessories", "name": "Accessories", "match": "glove|hat|scarf|beanie|belt|neck" }
       ],
       "section_order": ["sets", "blazers", "coats", "jackets", "shorts", "hoodies", "shirts", "sweaters", "tees", "pants", "accessories"] },
-    { "id": "kids", "name": "Kids", "seo_title": "Kids' {season} Clothes on Sale" },
+    { "id": "kids", "name": "Kids", "seo_title": "Kids' {season} Clothes on Sale",
+      "tabs": [{ "id": "boys", "name": "Kids Boys" }, { "id": "girls", "name": "Kids Girls" }],
+      "tab_hint": "Pick Kids Boys or Kids Girls. Baby and unisex styles show in both tabs.",
+      "tab_match": { "boys": "boys?|baby boy|toddler boy|son", "girls": "girls?|baby girl|toddler girl|daughter|princess|dress|skirt|tutu" },
+      "_tab_match_help": "Kids tabs (shopdress.us/kids/#boys and /kids/#girls). A kids style with no \"for\" in data/products.json goes in the tab whose words appear in its name; styles matching neither (Kids..., Baby...) show in both. Set \"for\": [\"girls\"] on a product to override. Regex help: https://docs.python.org/3/library/re.html" },
     { "id": "shoes", "name": "Shoes", "seo_title": "{season} Shoes & Boots on Sale",
       "tabs": [{ "id": "women", "name": "Women" }, { "id": "men", "name": "Men" }, { "id": "boys", "name": "Kids Boys" }, { "id": "girls", "name": "Kids Girls" }] },
     { "id": "active", "name": "Active", "seo_title": "{season} Activewear on Sale" },

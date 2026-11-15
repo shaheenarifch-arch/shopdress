@@ -22,6 +22,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public")
 CFG = json.load(open(os.path.join(ROOT, "data", "config.json")))
 PRODUCTS = json.load(open(os.path.join(ROOT, "data", "products.json")))
+# Departments with "tab_match" (e.g. Kids: boys / girls): a product with no "for" gets the tabs whose words are in
+# its name, or every tab when none match (unisex). Set "for" in data/products.json to override.
+for _d in CFG["departments"]:
+    if _d.get("tab_match"):
+        for _p in PRODUCTS:
+            if _p["dept"] == _d["id"] and not _p.get("for"):
+                _p["for"] = [t for t, rx in _d["tab_match"].items() if re.search(r"\b(" + rx + r")\b", _p["name"], re.I)] or list(_d["tab_match"])
 AMZ = json.load(open(os.path.join(ROOT, "data", "amazon.json")))  # Amazon picks carousel (edit data/amazon.json)
 SITE = CFG["site"]
 PR = CFG["pricing"]
