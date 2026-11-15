@@ -571,10 +571,10 @@ def build(today):
     # hand-picked winter styles lead the row (data/config.json -> home_party_ids), then the rest of the section
     by_id = {p["id"]: p for p in live_items}
     party_picks = [by_id[i] for i in CFG.get("home_party_ids", []) if i in by_id]
-    party = [p for p in party_picks if p["id"] not in HOME_HIDE][:8]
+    party = [p for p in party_picks if p["id"] not in HOME_HIDE]
     seen_ids.update(p["id"] for p in party)
     seen_imgs.update(p["image"] for p in party)
-    party += mixed([p for p in party_all if p not in party_picks], 8 - len(party))
+    party += mixed([p for p in party_all if p not in party_picks], max(0, 8 - len(party)))
     trend = mixed([p for p in live_items if p["id"] not in PICKS], 12)
     deals = mixed(band_items[BANDS[0]], 8) if BANDS else []
     clr_home = mixed(clr_items, 8)
