@@ -50,7 +50,7 @@ def dept_title(d, season):
 def crumbs_ld(items):
     """BreadcrumbList structured data. Help: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb"""
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE["domain"] + "/" + u} for i, (n, u) in enumerate(items)]}
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE["domain"] + "/" + clean_url(u)} for i, (n, u) in enumerate(items)]}
 PICKS = set()  # ids of the always-on clearance picks, filled in build()
 BANDS = []  # shop-by-price bands that have styles, e.g. [10, 20, 50]; filled in build() from data/config.json -> price_bands
 DEPTS = CFG["departments"]
@@ -234,12 +234,19 @@ def chambelli_strip(path):
             f'data-placement="article-footer" data-title="Shop Chambelli picks"></script></div>')
 
 
+def clean_url(path):
+    """Public URL for a built file. The host serves x.html at /x (it 301s the .html form), so
+    canonicals and the sitemap use the final URL; otherwise Google logs "Page with redirect".
+    Help: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"""
+    return path[:-5] if path.endswith(".html") and not path.endswith("index.html") else path
+
+
 def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_type="website"):
     up = "../" * depth
     desc = fit(desc or SITE["tagline"])
     image = image or (SEASON_HERO + "?auto=format&fit=crop&w=1200&h=630&q=70" if SEASON_HERO else "")
     nav = "".join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)
-    canonical = SITE["domain"] + "/" + path
+    canonical = SITE["domain"] + "/" + clean_url(path)
     return f"""<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -412,7 +419,7 @@ def product_page(p, clearance=False, related=()):
         "@context": "https://schema.org", "@type": "Product", "name": p["name"], "image": [p["image"]],
         "description": p["desc"], "brand": {"@type": "Brand", "name": "ShopDress"}, "sku": p["id"],
         "offers": {"@type": "Offer", "priceCurrency": "USD", "price": f"{now:.2f}", "itemCondition": "https://schema.org/NewCondition",
-                   "availability": "https://schema.org/InStock", "url": f"{SITE['domain']}/p/{p['id']}.html",
+                   "availability": "https://schema.org/InStock", "url": f"{SITE['domain']}/p/{p['id']}",
                    "seller": {"@type": "Organization", "name": SITE["name"]},
                    "shippingDetails": dict(SHIP, shippingRate={"@type": "MonetaryAmount", "currency": "USD",
                                            "value": 0 if now >= PR["free_shipping_over"] else CFG["checkout"].get("shipping_flat", 0)}),
@@ -741,7 +748,7 @@ def build(today):
     urls = ["", "clearance/"] + [d["id"] + "/" for d in DEPTS] + [f"under-{n}/" for n in BANDS] + list(dict.fromkeys(f"p/{p['id']}.html" for p in live_items + clr_items)) + [f"help/{s}.html" for s in HELP]
     urls = list(dict.fromkeys(urls + (["blog/"] if posts else []) + [u for u, _ in posts] + atlas_sitemap_urls()))
     # sitemap: lastmod = build date, so Google and Bing re-crawl after each season change
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE['domain']}/{u}</loc><lastmod>{today.isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE['domain']}/{clean_url(u)}</loc><lastmod>{today.isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     # robots: search engines and AI assistants may crawl the shop; cart and order pages stay out
     write("robots.txt", "# ShopDress robots.txt. Help: https://developers.google.com/search/docs/crawling-indexing/robots/intro\n"
                         "User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /order/\n\n"
