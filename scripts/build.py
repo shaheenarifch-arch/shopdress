@@ -251,7 +251,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}">{f'<meta property="og:image" content="{e(image)}">' if image else ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#14213d">
-<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="{up}assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="{up}assets/icon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="{up}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png"><link rel="manifest" href="{up}site.webmanifest">
 <link rel="preconnect" href="https://wsrv.nl" crossorigin>
 <link rel="stylesheet" href="{up}assets/style.css">
