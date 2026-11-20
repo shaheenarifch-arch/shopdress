@@ -2,7 +2,7 @@
  "_help": "Amazon picks carousels, shown just above the footer. Each item's depts list says where it appears: a department id puts it on that department page and its product pages; 'home' puts it on the home page and every other page (not cart/checkout). titles = carousel heading per page. Links carry the Associates tag. img = Amazon image ID, shown straight from Amazon's image server (m.media-amazon.com), never re-hosted, per Amazon Associates rules. Prices are not shown because Amazon only allows prices pulled live from its API. Help: https://affiliate-program.amazon.com/help/operating/agreement",
  "tag": "get786-20",
  "titles": {
-  "home": "Winter dresses, accessories & kids' shoes on Amazon",
+  "home": "Shop Amazon",
   "women": "Women's winter dresses & accessories on Amazon",
   "intimates": "Pajamas, thermals & bras on Amazon",
   "men": "Men's winter sweaters, jackets & accessories on Amazon",
