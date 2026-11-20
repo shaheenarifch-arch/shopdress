@@ -224,7 +224,7 @@ def amazon_strip(path):
 
 
 def chambelli_strip(path):
-    """Chambelli carousel (30-50 CJ products, left/right arrows) at the top of the home page and
+    """Chambelli carousel (30-50 CJ products, left/right arrows) above the footer on the home page and
     blog. It hides itself when no products are approved. Manage: chambelli.getservices.ai/carousels"""
     if path not in ("", "index.html") and not path.startswith("blog"):
         return ""
@@ -272,9 +272,9 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <a class="search-link" href="{up}search/" aria-label="Search">Search</a>
 <a class="cart-link" href="{up}cart.html" aria-label="Cart">Cart <span id="cart-count">0</span></a>
 </div></header>
-{chambelli_strip(path)}
 <main id="main" tabindex="-1">{body}</main>
 {"" if path.startswith(("cart", "checkout")) else amazon_strip(path)}
+{chambelli_strip(path)}
 <button class="totop" type="button" data-totop hidden aria-label="Back to top">↑ Top</button>
 <footer class="ftr">{"" if 'data-nl="home"' in body else '<div class="wrap">' + signup("footer", nl_offer(), f'New arrivals, clearance drops and members-only deals. Unsubscribe anytime. <a href="{up}help/privacy.html">Privacy</a>') + '</div>'}<div class="wrap ftr-trust"><span>Free US shipping over ${PR['free_shipping_over']}</span><span>30-day easy returns</span><span>Secure checkout</span><span>Brand-new styles only</span></div><div class="wrap ftr-in">
 <div><a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark" aria-hidden="true"><svg viewBox="8 4 48 56" width="20" height="22"><path fill="#fff" d="M25 7h3.6l2.2 8.4h2.4L35.4 7H39l-2 12.6c2.6 1.7 3.6 4.2 2.8 6.9L51 53.5c-12.2 4.6-25.8 4.6-38 0l11.2-27c-.8-2.7.2-5.2 2.8-6.9z"/><path fill="#e63946" d="M24.6 25.2h14.8l1.1 3.6H23.5z"/></svg></span><span>Shop<b>Dress</b></span></a><p>{e(SITE['tagline'])}.</p></div>
