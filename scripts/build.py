@@ -216,7 +216,7 @@ def amazon_strip(path):
         f'<a class="amz-card" href="https://www.amazon.com/dp/{e(i["asin"])}?tag={e(AMZ["tag"])}" target="_blank" rel="nofollow sponsored noopener">'
         f'<div class="img"><img src="https://m.media-amazon.com/images/I/{e(i["img"])}._AC_SL400_.jpg" alt="{e(i["name"])}" loading="lazy" width="300" height="400"></div>'
         f'<div class="nm">{e(i["name"])}</div><span class="amz-btn">See price on Amazon</span></a>' for i in items)
-    return (f'<section class="wrap amz" aria-label="Amazon picks"><h2>{e(AMZ["titles"][dept])}</h2>'
+    return (f'<section class="wrap amz" aria-label="Amazon picks"><h2>{e(AMZ["titles"][dept]).replace("Amazon", "<span>Amazon</span>")}</h2>'
             f'<div class="car" data-car><button class="ar l" type="button" aria-label="Previous Amazon picks" hidden>‹</button>'
             f'<div class="tiles">{cards}</div><button class="ar r" type="button" aria-label="Next Amazon picks">›</button></div>'
             f'<p class="amz-note">Sold and shipped by Amazon sellers, not ShopDress. As an Amazon Associate we earn from qualifying purchases. '
