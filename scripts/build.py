@@ -29,6 +29,9 @@ for _d in CFG["departments"]:
         for _p in PRODUCTS:
             if _p["dept"] == _d["id"] and not _p.get("for"):
                 _p["for"] = [t for t, rx in _d["tab_match"].items() if re.search(r"\b(" + rx + r")\b", _p["name"], re.I)] or list(_d["tab_match"])
+# Color buttons: real CJ colors + photos per product (data/colors.json, made by scripts/merge_colors.py)
+_COLORS_PATH = os.path.join(ROOT, "data", "colors.json")
+COLORS = json.load(open(_COLORS_PATH)) if os.path.exists(_COLORS_PATH) else {}
 AMZ = json.load(open(os.path.join(ROOT, "data", "amazon.json")))  # Amazon picks carousel (edit data/amazon.json)
 SITE = CFG["site"]
 PR = CFG["pricing"]
@@ -405,6 +408,28 @@ def sizes_for(p):
     return SIZES.get(p["dept"], ["S", "M", "L", "XL", "2XL", "3XL"])
 
 
+def color_picker(p):
+    """Color buttons with the real CJ photo of each color (data/colors.json, filled by scripts/cj_colors.js +
+    scripts/merge_colors.py). Products with no color list yet keep the type-a-color box."""
+    cols = [c for c in COLORS.get(p.get("cj_id", "")) or [] if c.get("name")]
+    if not cols:
+        return ('<label>Color\n<input id="color" placeholder="As pictured (or type the color you want)"></label>\n'
+                '<p class="hint">Want a color you see in the photo? Type it here and we\'ll confirm it before shipping.</p>')
+    one = len(cols) == 1
+    def btn(c):
+        photo = c.get("image", "")
+        data = f' data-img="{e(photo)}"' if photo else ""
+        thumb = img(photo, 120, 'alt="" loading="lazy" width="60" height="60"') if photo else '<span class="sw-x"></span>'
+        return (f'<label class="sw" title="{e(c["name"])}"><input type="radio" name="sd-color" value="{e(c["name"])}"'
+                f'{" checked" if one else ""}{data}>{thumb}<span>{e(c["name"])}</span></label>')
+    btns = "".join(btn(c) for c in cols)
+    return (f'<fieldset class="colors" data-colors><legend>Color: <b data-color-name>{e(cols[0]["name"]) if one else "pick one"}</b>'
+            f' <a class="help" href="../help/faq.html#colors">Color help</a></legend>'
+            f'<input type="hidden" id="color" value="{e(cols[0]["name"]) if one else ""}"><div class="sw-row">{btns}</div></fieldset>\n'
+            f'<p class="hint">{"Only one color for this style." if one else "Tap a color to see its photo."} '
+            'Colors can look slightly different on different screens.</p>')
+
+
 def product_page(p, clearance=False, related=()):
     clearance = clearance or p["id"] in PICKS
     price = price_of(p)
@@ -441,9 +466,7 @@ def product_page(p, clearance=False, related=()):
 <label>Size <a class="help" href="../help/size-guide.html">Size guide</a>
 <select id="size">{opts}</select></label>
 <p class="hint">These styles often run 1–2 sizes small. If you're between sizes, pick the larger one. See the <a href="../help/size-guide.html">size guide</a> for measurements.</p>
-<label>Color
-<input id="color" placeholder="As pictured (or type the color you want)"></label>
-<p class="hint">Want a color you see in the photo? Type it here and we'll confirm it before shipping.</p>
+{color_picker(p)}
 <button class="btn" id="buy" data-add='{e(json.dumps({"id": p["id"], "name": p["name"], "price": now, "image": p["image"]}))}'>Add to cart</button>
 <ul class="perks"><li>🚚 Ships from a US warehouse. Usually arrives in 5–10 business days. <a href="../help/shipping.html">Shipping help</a></li>
 <li>↩️ Easy 30-day returns. <a href="../help/returns.html">How returns work</a></li>
@@ -497,6 +520,7 @@ HELP = {
 <h3>Why are prices so low?</h3><p>We sell brand-new, unbranded fashion straight from the supplier's US warehouse, the same off-price idea as big discount stores, with no store rent to pay for.</p>
 <h3>How long does delivery take?</h3><p>Usually 5–10 business days. See <a href="shipping.html">Shipping &amp; delivery</a>.</p>
 <h3>Do you change your styles?</h3><p>Yes. We bring in a new season collection four times a year (Winter, Spring, Summer and Fall). Last season's styles move to <a href="../clearance/">Clearance</a> for a few weeks.</p>
+<h3 id="colors">How do I pick a color?</h3><p>On the product page, tap a color button. The photo changes to show that color, and your pick shows in your <a href="../cart.html">cart</a>. Colors can look slightly different on different screens. If a style has no color buttons, type the color you want and we'll confirm it by email before it ships. Picked the wrong color? Remove it from your cart and add it again, or <a href="contact.html">contact us</a> before it ships.</p>
 <h3>Can I return something?</h3><p>Yes, within 30 days. See <a href="returns.html">Returns &amp; refunds</a>.</p>
 <h3>Is sales tax included?</h3><p>Any sales tax that applies is shown at checkout before you pay.</p>
 <h3 id="codes">How do I get a discount code?</h3><p>Sign up for our newsletter at the bottom of any page. We email you a one-use code for {CFG.get("newsletter", {}).get("welcome_percent", 10)}% off your first order. Type it in the <b>Discount code</b> box in your <a href="../cart.html">cart</a>. It works on regular-price items, not on Clearance items, which are already at our lowest prices.</p>"""),

@@ -81,3 +81,13 @@ body:has(.buybar) .ftr{padding-bottom:84px}body:has(.buybar) .toast{bottom:86px}
 .amz h2{display:inline-block;background:#232F3E;color:#fff;padding:8px 18px;border-radius:8px;border-bottom:3px solid #FF9900}.amz h2 span{color:#FF9900}.amz-btn{background:#FFA41C;color:#0F1111}.amz-card:hover .amz-btn{background:#FA8900;color:#0F1111}
 /* Hero "Shop Kids" button with dinosaur icon */
 .btn-dino{display:inline-flex;align-items:center;gap:8px}.btn-dino svg{flex:none;margin:-4px 0}.btn-dino:hover svg{transform:rotate(-6deg)}
+/* color buttons on product pages: real CJ photo of each color + its name. Help: /help/faq.html#colors */
+.colors{border:0;padding:0;margin:14px 0 0;min-width:0}.colors legend{font-weight:700;padding:0}.colors legend b{font-weight:400;color:var(--mute)}
+.sw-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sw{position:relative;display:grid;justify-items:center;gap:3px;width:72px;margin:0;font-weight:400;font-size:12px;line-height:1.2;text-align:center;color:var(--ink);cursor:pointer}
+.sw input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.sw img,.sw-x{width:60px;height:60px;object-fit:cover;border-radius:8px;border:2px solid var(--line);background:var(--soft)}
+.sw span{max-width:72px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sw:hover img,.sw:hover .sw-x{border-color:var(--mute)}
+.sw input:checked~img,.sw input:checked~.sw-x{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}.sw input:checked~span{font-weight:700}
+.sw input:focus-visible~img,.sw input:focus-visible~.sw-x{outline:3px solid var(--ink);outline-offset:2px}
