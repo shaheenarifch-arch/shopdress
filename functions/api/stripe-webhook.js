@@ -45,7 +45,7 @@ async function lineItems(sessionId, env) {
   return d.data.map((li) => {
     const m = (li.price && li.price.product && li.price.product.metadata) || {};
     return {
-      sd_id: m.sd_id, cj_id: m.cj_id, size: m.size, color: m.color,
+      sd_id: m.sd_id, cj_id: m.cj_id, vid: m.vid || "", size: m.size, color: m.color,
       variant_check: m.variant_check === "yes",
       name: li.description, qty: li.quantity,
       unit_usd: li.price ? li.price.unit_amount / 100 : null,

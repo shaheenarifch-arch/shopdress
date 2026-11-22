@@ -43,7 +43,7 @@
     var root = el.attachShadow ? el.attachShadow({ mode: "open" }) : el;
     root.innerHTML = "<style>" + CSS + "</style>" +
       '<div class="hd"><h3>' + esc(title) + '</h3><a href="' + esc(tag(feed.shop_url, feed.season)) + '" target="_blank" rel="noopener">See all →</a></div>' +
-      '<p class="by">Off-price family fashion · ships from the US · 30-day returns</p>' +
+      '<p class="by">Off-price family fashion · ships from the US · free US shipping over $49</p>' +
       '<div class="row"><button class="ar l" aria-label="Previous">‹</button><div class="track">' +
       items.map(function (i) {
         return '<a class="c" href="' + esc(tag(i.url, feed.season)) + '" target="_blank" rel="noopener"><div class="im"><img loading="lazy" src="' + esc(i.image) + '" alt="' + esc(i.name) + '"></div>' +
