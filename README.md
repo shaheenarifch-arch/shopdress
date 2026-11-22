@@ -40,6 +40,16 @@ Four packets rotate on their own schedule:
 - **Skip links:** "Skip to main content" (all pages) and "Skip to Add to cart" (product pages) appear when you press Tab. There is also a "↑ Top" button on long pages.
 - **Cart:** checkout steps, "Continue shopping", and department links when the cart is empty.
 
+## Color buttons
+Product pages show a button for each real CJ color, with that color's real CJ photo. Tapping one swaps the big photo, and the pick goes to the cart, Stripe and the CJ order. Shoppers must pick a color before Add to cart. Products with no color list keep the "type the color you want" box. Shopper help: [FAQ › How do I pick a color?](https://shopdress.us/help/faq.html#colors)
+
+Colors live in [`data/colors.json`](data/colors.json) (`{cj_id: [{name, image}]}`). To add or refresh them (no CJ API key needed):
+1. `python3 scripts/merge_colors.py --ids` and copy the list it prints.
+2. Open any product on [cjdropshipping.com](https://cjdropshipping.com) in Chrome, open the Console (F12), paste [`scripts/cj_colors.js`](scripts/cj_colors.js), then run `sdColors(<the list>)`. Chrome downloads `cj-colors.json`.
+3. `python3 scripts/merge_colors.py cj-colors.json`, then commit `data/colors.json`.
+
+Run it again whenever new CJ products are added.
+
 ## Build locally
 ```bash
 python3 scripts/build.py                     # build for today

@@ -7,6 +7,8 @@
   function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
   document.addEventListener('click',function(ev){
     var b=ev.target.closest('[data-add]');if(!b)return;
+    var cs=document.querySelector('[data-colors]'),cv=document.getElementById('color');
+    if(cs&&cv&&!cv.value){cs.scrollIntoView({behavior:'smooth',block:'center'});toast('Pick a color first');return}
     var p=JSON.parse(b.getAttribute('data-add'));
     p.size=(document.getElementById('size')||{}).value||'';p.color=((document.getElementById('color')||{}).value||'').trim()||'As pictured';
     /* real CJ colors/sizes (product pages with a color picker): the exact variant, its price and photo */
@@ -93,10 +95,22 @@
   var bar=document.querySelector('[data-buybar]'),main=document.querySelector('.pd-info [data-add]'),sz=document.getElementById('size'),picked=!sz||sz.options.length<2;
   if(bar&&main){
     if('IntersectionObserver' in window)new IntersectionObserver(function(en){bar.classList.toggle('off',en[0].isIntersecting)}).observe(main);
-    if(sz)sz.addEventListener('change',function(){picked=true;var l=bar.querySelector('[data-buybar-size]');if(l)l.textContent='Size: '+sz.value});
+    var cv=document.getElementById('color'),hasC=!!document.querySelector('[data-colors]');
+    function label(){var l=bar.querySelector('[data-buybar-size]');if(!l)return;var t=[];if(sz&&picked&&sz.options.length>1)t.push('Size: '+sz.value);if(hasC&&cv.value)t.push(cv.value);if(t.length)l.textContent=t.join(' · ')}
+    if(sz)sz.addEventListener('change',function(){picked=true;label()});
+    document.addEventListener('sd-color',label);
     bar.querySelector('[data-buy]').addEventListener('click',function(){
       if(!picked){sz.scrollIntoView({behavior:'smooth',block:'center'});sz.focus();toast('Pick your size first');return}
       main.click();
+    });
+  }
+  /* color buttons (product pages): store the pick, show its name and swap the big photo to that color's real photo */
+  var cbox=document.querySelector('[data-colors]');
+  if(cbox){var big=document.querySelector('.pd-img img');
+    cbox.addEventListener('change',function(ev){var r=ev.target;if(r.name!=='sd-color')return;
+      document.getElementById('color').value=r.value;var n=cbox.querySelector('[data-color-name]');if(n)n.textContent=r.value;
+      var src=r.getAttribute('data-img');if(big&&src){big.removeAttribute('srcset');big.src='https://wsrv.nl/?url='+encodeURIComponent(src)+'&w=1000&output=webp&q=75';big.onerror=function(){big.onerror=null;big.src=src}}
+      document.dispatchEvent(new Event('sd-color'));
     });
   }
   if(document.getElementById('order-done'))save([]); /* paid: empty the cart */
