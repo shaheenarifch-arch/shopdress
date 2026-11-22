@@ -101,3 +101,13 @@ select option:disabled{color:#9aa3b5}
 /* Cart: PayPal button under "Checkout securely" */
 .paypal-box{max-width:340px;margin:8px 0 18px auto}.paypal-box .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:6px 0 10px}.paypal-box .or:before,.paypal-box .or:after{content:"";flex:1;border-top:1px solid var(--line)}
 .ftr-bottom .copy{border:0;padding:0;margin:0}.ftr-bottom{padding-right:70px}@media (max-width:760px){.ftr-bottom{padding-right:0}}
+/* Home section colours: Trending = parrot green, Deals = orange, Clearance = red (navy + red stay the brand colours).
+   Each section gets a soft tinted band, a coloured heading pill and matching carousel arrows. Change the colours here. */
+:root{--parrot:#1fa03a;--parrot-soft:#ecf9ef;--orange:#e86a00;--orange-soft:#fff3e6;--red-soft:#fdecee}
+.band-sec{--sec:var(--red);--sec-soft:var(--red-soft);background:var(--sec-soft);border-radius:16px;padding:20px 22px 14px;margin-top:28px}
+.sec-trend{--sec:var(--parrot);--sec-soft:var(--parrot-soft)}.sec-deals{--sec:var(--orange);--sec-soft:var(--orange-soft)}
+.band-sec>h2{display:inline-block;background:var(--sec);color:#fff;padding:6px 16px;border-radius:999px;font-size:20px;margin:0 0 14px}
+.band-sec>p a{color:var(--sec);font-weight:700}
+.band-sec .pcar .ar{border-color:var(--sec);color:var(--sec)}.band-sec .pcar .ar:hover{background:var(--sec);color:#fff}
+.band-sec .card .pr b{color:var(--sec)}.sec-deals .tag{background:var(--orange)}
+@media (max-width:760px){.band-sec{padding:16px 12px 10px;border-radius:12px}}
