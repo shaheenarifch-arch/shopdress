@@ -66,7 +66,7 @@ ${code ? `<p>Here is <b>${percent}% off your first order</b>:</p>
 <p style="font-size:24px;font-weight:700;letter-spacing:2px;background:#f4f5f8;padding:14px;text-align:center;border-radius:10px">${code}</p>
 <p style="font-size:13px;color:#5c6475">Enter it in your cart before checkout. One use. Not valid on Clearance items, which are already at our lowest prices.</p>` : ""}
 <p><a style="${btn}" href="${origin}/?utm_source=newsletter&utm_medium=email&utm_campaign=welcome">Shop the new collection</a></p>
-<p style="font-size:12px;color:#5c6475">Free US shipping over $49 · 30-day returns · <a href="${origin}/help/faq.html">FAQ</a> · <a href="${origin}/help/contact.html">Contact us</a><br>
+<p style="font-size:12px;color:#5c6475">Free US shipping over $49 · Damaged or wrong item? <a href="${origin}/help/returns.html">Free replacement or refund</a> ·<a href="${origin}/help/faq.html">FAQ</a> · <a href="${origin}/help/contact.html">Contact us</a><br>
 You can unsubscribe from any newsletter with one click.</p></div>`;
 }
 
