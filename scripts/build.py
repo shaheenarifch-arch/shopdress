@@ -40,6 +40,11 @@ for _p in PRODUCTS:
         _p["cost"], _p["cost_max"] = min(v["cost"] for v in _vs), max(v["cost"] for v in _vs)
 AMZ = json.load(open(os.path.join(ROOT, "data", "amazon.json")))  # Amazon picks carousel (edit data/amazon.json)
 SITE = CFG["site"]
+# Cache-busting: style.css and app.js links carry a fingerprint of their contents (?v=...), so browsers that saved an
+# older copy (the host lets them keep it for 4 hours) load the new one right after each deploy.
+# Help: https://developer.mozilla.org/docs/Web/HTTP/Caching#cache_busting
+import hashlib
+ASSET_V = hashlib.md5(b"".join(open(os.path.join(ROOT, "assets", n), "rb").read() for n in ("style.css", "app.js"))).hexdigest()[:8]
 PR = CFG["pricing"]
 CLR = CFG.get("clearance", {})
 SEASON_HERO = ""  # live season's hero photo, used as the default social sharing image (set in build())
@@ -252,14 +257,19 @@ def amazon_strip(path):
 
 
 def chambelli_strip(path):
-    """Chambelli carousel (30-50 CJ products, left/right arrows) above the footer on the home page and
-    blog. It hides itself when no products are approved. Manage: chambelli.getservices.ai/carousels"""
+    """Shop Chambelli picks: Chambelli's approved products for ShopDress (20-50 CJ items), drawn by assets/app.js
+    in the same style as the Shop Amazon section, on the home page and blog. Products come from Chambelli's feed
+    (chambelli.getservices.ai/v1/carousels/shopdress/article-footer) and loads, views and clicks are reported to
+    Chambelli analytics, the same as its widget. The section stays hidden when no products are approved.
+    Manage products: chambelli.getservices.ai/carousels"""
     if path not in ("", "index.html") and not path.startswith("blog"):
         return ""
     api = "https://chambelli.getservices.ai"
-    return (f'<div class="chambelli-store wrap" role="region" aria-label="Shop Chambelli picks">'
-            f'<script async src="{api}/widget.js" data-api="{api}" data-site="shopdress" '
-            f'data-placement="article-footer" data-title="Shop Chambelli picks"></script></div>')
+    return (f'<section class="wrap amz chm" aria-label="Shop Chambelli picks" data-chambelli data-api="{api}" data-site="shopdress" '
+            f'data-placement="article-footer" hidden><h2>Shop <span>Chambelli</span> picks</h2>'
+            f'<div class="car" data-car><button class="ar l" type="button" aria-label="Previous Chambelli picks" hidden>‹</button>'
+            f'<div class="tiles"></div><button class="ar r" type="button" aria-label="Next Chambelli picks">›</button></div>'
+            f'<p class="amz-note">Sold and shipped by the Chambelli store, our partner shop. Prices in US dollars. Each item opens on the Chambelli store page.</p></section>')
 
 
 def clean_url(path):
@@ -321,7 +331,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="{up}assets/icon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="{up}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png"><link rel="manifest" href="{up}site.webmanifest">
 <link rel="preconnect" href="https://wsrv.nl" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/style.css?v={ASSET_V}">
 </head><body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="topbar">Free US shipping on orders over ${PR['free_shipping_over']}<span class="tb-x"> · Damaged or wrong? Free replacement</span> · <a href="{up}help/shipping.html">Shipping help</a></div>
@@ -343,7 +353,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <div><h4>Deals</h4><a href="{up}clearance/">Clearance</a>{''.join(f'<a href="{up}under-{n}/">Under ${n}</a>' for n in BANDS)}<a href="{up}women/#party-dresses">Party dresses</a></div>
 <div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a>{f'<a href="{up}blog/">Style blog</a>' if HAS_BLOG else ''}<a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
 </div><div class="wrap ftr-bottom"><p class="copy">© {dt.date.today().year} ShopDress · shopdress.us</p><p class="pay" aria-label="Ways to pay"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>PayPal</span><span>Apple Pay</span></p>{f'<p class="powered">Powered by <a href="{e(SITE["powered_by"]["url"])}" target="_blank" rel="noopener">{e(SITE["powered_by"]["name"])}</a></p>' if SITE.get("powered_by") else ''}</div></footer>
-<script src="{up}assets/app.js"></script>
+<script src="{up}assets/app.js?v={ASSET_V}"></script>
 </body></html>"""
 
 
@@ -728,9 +738,9 @@ def build(today):
 {f'<section class="wrap"><h2>{e(live["name"])} Party Dresses</h2><p class="hint">Sequin, satin and velvet dresses for holiday parties and nights out. <a href="help/size-guide.html">Size guide</a></p>{grid(party, "")}<p><a href="women/#party-dresses">See all {len(party_all)} party dresses →</a></p></section>' if party else ''}
 <section class="wrap"><h2>Shop by department</h2><div class="car" data-car><button class="ar l" type="button" aria-label="Previous departments" hidden>‹</button><div class="tiles">{tiles}</div><button class="ar r" type="button" aria-label="Next departments">›</button></div></section>
 {('<section class="wrap"><h2>Shop by price</h2><div class="bands">' + "".join(f'<a class="band" href="under-{n}/"><small>Under</small><b>${n}</b><span>{len(band_items[n])} styles</span></a>' for n in BANDS) + '</div></section>') if BANDS else ''}
-<section class="wrap"><h2>Trending now</h2>{carousel(trend, '', 'trending styles')}</section>
-{f'<section class="wrap"><h2>Deals under ${BANDS[0]}</h2>{carousel(deals, "", f"deals under ${BANDS[0]}")}<p><a href="under-{BANDS[0]}/">See all {len(band_items[BANDS[0]])} styles under ${BANDS[0]} →</a></p></section>' if BANDS else ''}
-{f'<section class="wrap"><h2>{"Clearance: last chance on " + e(clearance["name"]) if clearance else "Clearance: trending styles for less"}</h2>{carousel(clr_home, "", "clearance styles", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
+<section class="wrap band-sec sec-trend"><h2>Trending now</h2>{carousel(trend, '', 'trending styles')}</section>
+{f'<section class="wrap band-sec sec-deals"><h2>Deals under ${BANDS[0]}</h2>{carousel(deals, "", f"deals under ${BANDS[0]}")}<p><a href="under-{BANDS[0]}/">See all {len(band_items[BANDS[0]])} styles under ${BANDS[0]} →</a></p></section>' if BANDS else ''}
+{f'<section class="wrap band-sec sec-clr"><h2>{"Clearance: last chance on " + e(clearance["name"]) if clearance else "Clearance: trending styles for less"}</h2>{carousel(clr_home, "", "clearance styles", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
 <section class="wrap nl-hero">{signup("home", nl_offer() + " ✉️", 'Join the ShopDress list for new season collections, clearance drops and members-only deals. One email a week at most. <a href="help/privacy.html">Privacy</a>')}</section>
 <section class="wrap why"><div><b>🚚 US warehouse</b><p>Ships fast from inside the US. <a href="help/shipping.html">Shipping help</a></p></div>
 <div><b>🛡️ Damaged or wrong? Free fix</b><p>Send a photo and we replace or refund it. <a href="help/returns.html">How it works</a></p></div>

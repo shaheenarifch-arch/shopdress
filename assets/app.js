@@ -169,6 +169,31 @@
     .catch(function(){cnt.innerHTML='Search is busy right now. Please try again, or browse the departments in the menu.'});
 })();
 
+/* Shop Chambelli picks (home page + blog, above the footer): Chambelli's approved products for ShopDress, drawn in the
+   Shop Amazon style. Feed: <api>/v1/carousels/<site>/<placement>. Reports CAROUSEL_LOAD, IMPRESSION and CLICK to
+   <api>/v1/analytics like Chambelli's own widget. Hidden when the feed is empty. Manage: chambelli.getservices.ai/carousels */
+(function(){
+  var sec=document.querySelector('[data-chambelli]');if(!sec)return;
+  var api=sec.getAttribute('data-api'),site=sec.getAttribute('data-site'),place=sec.getAttribute('data-placement'),tiles=sec.querySelector('.tiles');
+  var sid;try{sid=sessionStorage.getItem('chambelli-session');if(!sid){sid=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());sessionStorage.setItem('chambelli-session',sid)}}catch(e){sid=String(Date.now())}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function track(type,p){try{fetch(api+'/v1/analytics',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({websiteSlug:site,productId:p&&p.id,eventType:type,placement:place,position:p&&p.position,sessionId:sid})}).catch(function(){})}catch(e){}}
+  function money(n,c){try{return new Intl.NumberFormat('en-US',{style:'currency',currency:c||'USD'}).format(n)}catch(e){return '$'+(+n).toFixed(2)}}
+  function short(t){t=String(t||'');var w=t.split(/\s+/);return w.length>9?w.slice(0,9).join(' ')+'…':t}
+  fetch(api+'/v1/carousels/'+encodeURIComponent(site)+'/'+encodeURIComponent(place)).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(d){
+    var list=(d&&d.products)||[];if(!list.length)return;
+    var byId={};
+    tiles.innerHTML=list.map(function(p){byId[p.id]=p;
+      var url=api+'/us/p/'+encodeURIComponent(p.slug)+'?site='+encodeURIComponent(site);
+      return '<a class="amz-card" data-id="'+esc(p.id)+'" href="'+esc(url)+'" target="_blank" rel="noopener"><div class="img"><img src="'+esc(p.imageUrl)+'" alt="'+esc(p.title)+'" loading="lazy" width="300" height="400"></div>'+
+        '<div class="nm" title="'+esc(p.title)+'">'+esc(short(p.title))+'</div><div class="chm-pr">'+(p.compareAtPrice?'<s>'+money(p.compareAtPrice,p.currency)+'</s> ':'')+'<b>'+money(p.price,p.currency)+'</b></div><span class="amz-btn">Shop now</span></a>'}).join('');
+    sec.hidden=false;tiles.dispatchEvent(new Event('scroll'));
+    track('CAROUSEL_LOAD');
+    tiles.addEventListener('click',function(ev){var a=ev.target.closest('.amz-card');if(a)track('CLICK',byId[a.getAttribute('data-id')])});
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);track('IMPRESSION',byId[e.target.getAttribute('data-id')])})},{threshold:0.5});
+      [].forEach.call(tiles.querySelectorAll('.amz-card'),function(c){io.observe(c)})}
+  }).catch(function(){});
+})();
 /* Shop-by-department carousel: left/right arrows scroll one screen of tiles; each arrow hides at its end */
 (function(){document.querySelectorAll('[data-car]').forEach(function(c){var t=c.querySelector('.tiles'),l=c.querySelector('.ar.l'),r=c.querySelector('.ar.r');function upd(){l.hidden=t.scrollLeft<5;r.hidden=t.scrollLeft+t.clientWidth>=t.scrollWidth-5}l.onclick=function(){t.scrollBy({left:-t.clientWidth*0.8,behavior:'smooth'})};r.onclick=function(){t.scrollBy({left:t.clientWidth*0.8,behavior:'smooth'})};t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd()})})();
 /* Product page color + size picker (real CJ variants, data in #sd-variants, made by scripts/build.py from data/variants.json).
