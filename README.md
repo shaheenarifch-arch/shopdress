@@ -136,5 +136,42 @@ Card checkout runs on this site as Cloudflare Pages Functions (no server to mana
 
 Help: [Pages Functions](https://developers.cloudflare.com/pages/functions/) · [Pages secrets](https://developers.cloudflare.com/pages/functions/bindings/#environment-variables) · [Stripe Checkout](https://docs.stripe.com/payments/checkout) · [Stripe webhooks](https://docs.stripe.com/webhooks)
 
+## PayPal
+Stripe can't take PayPal for US businesses, so the cart has its own **PayPal** button under "Checkout securely". It uses the same prices, welcome code and shipping as the card checkout (`lib/pricing.js`), and paid PayPal orders go to Chambelli in the same format as Stripe orders (with `"payment": "paypal"`).
+
+| Piece | File | What it does |
+|---|---|---|
+| Shared pricing | [`lib/pricing.js`](lib/pricing.js) | Prices a cart from `prices.json` (exact CJ variant when the cart has one), welcome code, shipping. Used by Stripe and PayPal |
+| Button setup | [`functions/api/paypal-config.js`](functions/api/paypal-config.js) | Gives the cart the public Client ID. No Client ID = no PayPal button |
+| Create order | [`functions/api/paypal-order.js`](functions/api/paypal-order.js) | Cart → PayPal order (brand name ShopDress, buyer's saved address) |
+| Take payment | [`functions/api/paypal-capture.js`](functions/api/paypal-capture.js) | Checks the address is in the US (otherwise no charge), takes the money, switches the welcome code off, sends the order to Chambelli |
+
+**One-time setup** (sandbox first, then live):
+1. [PayPal Developer → Apps & Credentials](https://developer.paypal.com/dashboard/applications/sandbox) → **Create App** (Merchant). Copy the **Client ID** and **Secret**.
+2. Cloudflare → Workers & Pages → **shopdress** → Settings → **Variables and Secrets**: add `PAYPAL_CLIENT_ID`, `PAYPAL_SECRET` (type: Secret) and `PAYPAL_ENV` = `sandbox`. Redeploy.
+3. Test with a [sandbox buyer account](https://developer.paypal.com/dashboard/accounts). When it works, switch to the **Live** tab in PayPal Developer, copy the live Client ID and Secret into Cloudflare and set `PAYPAL_ENV` = `live`.
+
+If a PayPal order can't reach Chambelli, the Cloudflare log says "PAYPAL ORDER NOT SENT TO CHAMBELLI" and the order is still in [PayPal → Activity](https://www.paypal.com/myaccount/activities/). Help: [PayPal Checkout](https://developer.paypal.com/docs/checkout/standard/integrate/) · [Orders API](https://developer.paypal.com/docs/api/orders/v2/)
+
+## Stripe page branding
+The Stripe payment page shows **ShopDress**, the ShopDress logo and a red Pay button, and card statements end in **SHOPDRESS**, set per checkout in `functions/api/checkout.js` (`branding_settings` + `statement_descriptor_suffix`). Stripe still shows the Stripe account's business name in its receipts and terms; only a separate ShopDress Stripe account changes those. If Stripe ever refuses the branding fields, checkout opens the plain Stripe page instead of failing. Help: [Checkout branding](https://docs.stripe.com/payments/checkout/customization/appearance)
+
+## Colors and sizes (CJ variants)
+Product pages show **real color swatches** (CJ's photo of each color), only the **sizes that exist** for the picked color, and the **exact price** of the pick. The cart and both checkouts carry CJ's variant id (`vid`), so Chambelli orders the exact item.
+
+| Piece | File |
+|---|---|
+| Puller (CJ API) | [`scripts/cj_variants.py`](scripts/cj_variants.py) → `data/variants.json` |
+| Nightly run + commit | [`.github/workflows/cj-variants.yml`](.github/workflows/cj-variants.yml) (400 products a night, each re-checked every 14 days) |
+| Swatches, sizes, prices | `scripts/build.py` (`variant_options`, `variant_picker`) + `assets/app.js` (picker) |
+
+Setup: copy your API key from CJ → My CJ → Authorization → API, add it to this repo as the secret **`CJ_API_KEY`** (Settings → Secrets and variables → Actions), then Actions → **CJ colors and sizes** → Run workflow with **all** ticked (about 16 minutes). Products without variant data yet keep the plain Size list and "As pictured" color, and their orders are flagged `needs_variant_check`. Help: [CJ product API](https://developers.cjdropshipping.com/en/api/api2/api/product.html)
+
+## Footer, contact and returns
+- **Footer** (`page()` in `scripts/build.py`): brand + contact + social icons, Help, Shop, Deals, Company, then ways to pay and "Powered by GetServices.ai". Settings in `data/config.json` → `site`: `phone`, `address` (hidden while empty), `social` (icons in order), `powered_by`.
+- **Returns policy:** damaged, faulty or wrong items are replaced or refunded free (photo within 7 days, nothing sent back); all other sales are final, because CJ doesn't take items back. Wording lives in `HELP["returns"]` and the `RETURNS` structured data in `scripts/build.py`.
+- **Home page carousels:** Trending now, Deals under $N and Clearance are swipeable rows of `HOME_CAROUSEL` (20) products with ← → arrows.
+
 ## Still to connect
-- **CJ API key:** live stock, per-variant prices and real freight quotes. Until then, "From $X" items are charged the From price, and orders that include one are marked `needs_variant_check` for Chambelli.
+- **CJ API key** (`CJ_API_KEY` repo secret): real colors, sizes and per-variant prices (see Colors and sizes). Real freight quotes and live stock are still to come; until then delivery uses the weight-class estimates.
+- **PayPal** (`PAYPAL_CLIENT_ID`, `PAYPAL_SECRET`, `PAYPAL_ENV` in Cloudflare): see PayPal.

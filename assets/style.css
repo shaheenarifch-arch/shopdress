@@ -81,13 +81,37 @@ body:has(.buybar) .ftr{padding-bottom:84px}body:has(.buybar) .toast{bottom:86px}
 .amz h2{display:inline-block;background:#232F3E;color:#fff;padding:8px 18px;border-radius:8px;border-bottom:3px solid #FF9900}.amz h2 span{color:#FF9900}.amz-btn{background:#FFA41C;color:#0F1111}.amz-card:hover .amz-btn{background:#FA8900;color:#0F1111}
 /* Hero "Shop Kids" button with dinosaur icon */
 .btn-dino{display:inline-flex;align-items:center;gap:8px}.btn-dino svg{flex:none;margin:-4px 0}.btn-dino:hover svg{transform:rotate(-6deg)}
-/* color buttons on product pages: real CJ photo of each color + its name. Help: /help/faq.html#colors */
-.colors{border:0;padding:0;margin:14px 0 0;min-width:0}.colors legend{font-weight:700;padding:0}.colors legend b{font-weight:400;color:var(--mute)}
-.sw-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.sw{position:relative;display:grid;justify-items:center;gap:3px;width:72px;margin:0;font-weight:400;font-size:12px;line-height:1.2;text-align:center;color:var(--ink);cursor:pointer}
-.sw input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.sw img,.sw-x{width:60px;height:60px;object-fit:cover;border-radius:8px;border:2px solid var(--line);background:var(--soft)}
-.sw span{max-width:72px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.sw:hover img,.sw:hover .sw-x{border-color:var(--mute)}
-.sw input:checked~img,.sw input:checked~.sw-x{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}.sw input:checked~span{font-weight:700}
-.sw input:focus-visible~img,.sw input:focus-visible~.sw-x{outline:3px solid var(--ink);outline-offset:2px}
+/* Footer: brand + contact + social | Help | Shop | Deals | Company, then copyright / ways to pay / powered by */
+.ftr-in{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;align-items:start}
+.ftr-contact{margin:14px 0 0}.ftr-contact a,.ftr-contact .addr{display:flex;align-items:center;gap:8px;margin:6px 0;color:#fff;font-weight:600}.ftr-contact .addr{font-weight:400;color:#c9d1e3;line-height:1.5}
+.ftr .social{display:flex;gap:10px;margin-top:16px}.ftr .social a{display:grid;place-items:center;width:38px;height:38px;margin:0;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff}.ftr .social a:hover{background:var(--red);border-color:var(--red);transform:translateY(-2px)}
+.ftr-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:13px}.ftr-bottom p{margin:0}
+.ftr .pay{display:flex;flex-wrap:wrap;gap:6px}.ftr .pay span{border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:3px 8px;color:#fff;font-weight:600;font-size:12px}
+.ftr .powered a{display:inline;color:#fff;font-weight:700;margin:0}.ftr .powered a:hover{color:#ff8a93}
+@media (max-width:760px){.ftr-in{grid-template-columns:1fr 1fr}.ftr-brand{grid-column:1/-1}.ftr-bottom{justify-content:center;text-align:center}}
+/* Home page product carousels (Trending, Deals, Clearance): 5 per screen on desktop, 2 on phones */
+.pcar .tiles{gap:16px;padding:2px}.pcar .card{flex:0 0 calc((100% - 64px)/5);scroll-snap-align:start}
+.pcar .ar{position:absolute;top:38%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(20,33,61,.2)}.pcar .ar:hover{background:var(--ink);color:#fff}.pcar .ar.l{left:-10px}.pcar .ar.r{right:-10px}.pcar .ar[hidden]{display:none}
+@media (max-width:760px){.pcar .card{flex:0 0 46%}.pcar .ar{display:none}}
+/* Product page color swatches (real CJ colors) */
+.swatches{border:0;padding:0;margin:4px 0 14px}.swatches legend{font-weight:700;margin-bottom:8px;padding:0}.swatches legend .hint{font-weight:400}
+.sw{width:56px;height:56px;padding:2px;margin:0 8px 8px 0;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;overflow:hidden;vertical-align:top}.sw img{width:100%;height:100%;object-fit:cover;border-radius:7px}.sw span{font-size:11px;font-weight:600;line-height:1.1;display:grid;place-items:center;height:100%;color:var(--ink)}
+.sw:hover{border-color:var(--ink)}.sw.on{border-color:var(--red);box-shadow:0 0 0 2px rgba(230,57,70,.25)}.sw:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+select option:disabled{color:#9aa3b5}
+/* Cart: PayPal button under "Checkout securely" */
+.paypal-box{max-width:340px;margin:8px 0 18px auto}.paypal-box .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:6px 0 10px}.paypal-box .or:before,.paypal-box .or:after{content:"";flex:1;border-top:1px solid var(--line)}
+.ftr-bottom .copy{border:0;padding:0;margin:0}.ftr-bottom{padding-right:70px}@media (max-width:760px){.ftr-bottom{padding-right:0}}
+/* Home section colours: Trending = parrot green, Deals = orange, Clearance = red (navy + red stay the brand colours).
+   Each section gets a soft tinted band, a coloured heading pill and matching carousel arrows. Change the colours here. */
+:root{--parrot:#1fa03a;--parrot-soft:#ecf9ef;--orange:#e86a00;--orange-soft:#fff3e6;--red-soft:#fdecee}
+.band-sec{--sec:var(--red);--sec-soft:var(--red-soft);background:var(--sec-soft);border-radius:16px;padding:20px 22px 14px;margin-top:28px}
+.sec-trend{--sec:var(--parrot);--sec-soft:var(--parrot-soft)}.sec-deals{--sec:var(--orange);--sec-soft:var(--orange-soft)}
+.band-sec>h2{display:inline-block;background:var(--sec);color:#fff;padding:6px 16px;border-radius:999px;font-size:20px;margin:0 0 14px}
+.band-sec>p a{color:var(--sec);font-weight:700}
+.band-sec .pcar .ar{border-color:var(--sec);color:var(--sec)}.band-sec .pcar .ar:hover{background:var(--sec);color:#fff}
+.band-sec .card .pr b{color:var(--sec)}.sec-deals .tag{background:var(--orange)}
+@media (max-width:760px){.band-sec{padding:16px 12px 10px;border-radius:12px}}
+/* Shop Chambelli picks: same look as Shop Amazon (dark heading bar, white cards, button), with Chambelli's red accent */
+.chm h2{background:#14213d;border-bottom-color:var(--red)}.chm h2 span{color:#ff8a93}
+.chm .amz-btn{background:var(--red);color:#fff}.chm .amz-card:hover .amz-btn{background:#c92f3b;color:#fff}
+.chm-pr{font-size:15px;color:var(--ink)}.chm-pr b{color:var(--red)}.chm-pr s{color:var(--mute);font-size:13px;margin-right:4px}
