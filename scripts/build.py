@@ -257,14 +257,19 @@ def amazon_strip(path):
 
 
 def chambelli_strip(path):
-    """Chambelli carousel (30-50 CJ products, left/right arrows) above the footer on the home page and
-    blog. It hides itself when no products are approved. Manage: chambelli.getservices.ai/carousels"""
+    """Shop Chambelli picks: Chambelli's approved products for ShopDress (20-50 CJ items), drawn by assets/app.js
+    in the same style as the Shop Amazon section, on the home page and blog. Products come from Chambelli's feed
+    (chambelli.getservices.ai/v1/carousels/shopdress/article-footer) and loads, views and clicks are reported to
+    Chambelli analytics, the same as its widget. The section stays hidden when no products are approved.
+    Manage products: chambelli.getservices.ai/carousels"""
     if path not in ("", "index.html") and not path.startswith("blog"):
         return ""
     api = "https://chambelli.getservices.ai"
-    return (f'<div class="chambelli-store wrap" role="region" aria-label="Shop Chambelli picks">'
-            f'<script async src="{api}/widget.js" data-api="{api}" data-site="shopdress" '
-            f'data-placement="article-footer" data-title="Shop Chambelli picks"></script></div>')
+    return (f'<section class="wrap amz chm" aria-label="Shop Chambelli picks" data-chambelli data-api="{api}" data-site="shopdress" '
+            f'data-placement="article-footer" hidden><h2>Shop <span>Chambelli</span> picks</h2>'
+            f'<div class="car" data-car><button class="ar l" type="button" aria-label="Previous Chambelli picks" hidden>‹</button>'
+            f'<div class="tiles"></div><button class="ar r" type="button" aria-label="Next Chambelli picks">›</button></div>'
+            f'<p class="amz-note">Sold and shipped by the Chambelli store, our partner shop. Prices in US dollars. Each item opens on the Chambelli store page.</p></section>')
 
 
 def clean_url(path):
