@@ -40,6 +40,11 @@ for _p in PRODUCTS:
         _p["cost"], _p["cost_max"] = min(v["cost"] for v in _vs), max(v["cost"] for v in _vs)
 AMZ = json.load(open(os.path.join(ROOT, "data", "amazon.json")))  # Amazon picks carousel (edit data/amazon.json)
 SITE = CFG["site"]
+# Cache-busting: style.css and app.js links carry a fingerprint of their contents (?v=...), so browsers that saved an
+# older copy (the host lets them keep it for 4 hours) load the new one right after each deploy.
+# Help: https://developer.mozilla.org/docs/Web/HTTP/Caching#cache_busting
+import hashlib
+ASSET_V = hashlib.md5(b"".join(open(os.path.join(ROOT, "assets", n), "rb").read() for n in ("style.css", "app.js"))).hexdigest()[:8]
 PR = CFG["pricing"]
 CLR = CFG.get("clearance", {})
 SEASON_HERO = ""  # live season's hero photo, used as the default social sharing image (set in build())
@@ -321,7 +326,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="{up}assets/icon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="{up}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png"><link rel="manifest" href="{up}site.webmanifest">
 <link rel="preconnect" href="https://wsrv.nl" crossorigin>
-<link rel="stylesheet" href="{up}assets/style.css">
+<link rel="stylesheet" href="{up}assets/style.css?v={ASSET_V}">
 </head><body>
 <a class="skip" href="#main">Skip to main content</a>
 <div class="topbar">Free US shipping on orders over ${PR['free_shipping_over']}<span class="tb-x"> · Damaged or wrong? Free replacement</span> · <a href="{up}help/shipping.html">Shipping help</a></div>
@@ -343,7 +348,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <div><h4>Deals</h4><a href="{up}clearance/">Clearance</a>{''.join(f'<a href="{up}under-{n}/">Under ${n}</a>' for n in BANDS)}<a href="{up}women/#party-dresses">Party dresses</a></div>
 <div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a>{f'<a href="{up}blog/">Style blog</a>' if HAS_BLOG else ''}<a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
 </div><div class="wrap ftr-bottom"><p class="copy">© {dt.date.today().year} ShopDress · shopdress.us</p><p class="pay" aria-label="Ways to pay"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>PayPal</span><span>Apple Pay</span></p>{f'<p class="powered">Powered by <a href="{e(SITE["powered_by"]["url"])}" target="_blank" rel="noopener">{e(SITE["powered_by"]["name"])}</a></p>' if SITE.get("powered_by") else ''}</div></footer>
-<script src="{up}assets/app.js"></script>
+<script src="{up}assets/app.js?v={ASSET_V}"></script>
 </body></html>"""
 
 
