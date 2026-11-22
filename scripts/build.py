@@ -29,6 +29,15 @@ for _d in CFG["departments"]:
         for _p in PRODUCTS:
             if _p["dept"] == _d["id"] and not _p.get("for"):
                 _p["for"] = [t for t, rx in _d["tab_match"].items() if re.search(r"\b(" + rx + r")\b", _p["name"], re.I)] or list(_d["tab_match"])
+# Real CJ colors and sizes per product, pulled nightly by scripts/cj_variants.py (needs the CJ_API_KEY secret).
+# Products listed here get color swatches, size options that really exist and an exact price per pick.
+# Products not listed yet keep the old Size list + "As pictured" color. Help: README.md > "Colors and sizes (CJ variants)"
+_vpath = os.path.join(ROOT, "data", "variants.json")
+VARIANTS = {k: v["variants"] for k, v in (json.load(open(_vpath)) if os.path.exists(_vpath) else {}).items() if v.get("variants")}
+for _p in PRODUCTS:
+    _vs = VARIANTS.get(_p["id"])
+    if _vs:  # the real cheapest/dearest variant decides the "From" price
+        _p["cost"], _p["cost_max"] = min(v["cost"] for v in _vs), max(v["cost"] for v in _vs)
 AMZ = json.load(open(os.path.join(ROOT, "data", "amazon.json")))  # Amazon picks carousel (edit data/amazon.json)
 SITE = CFG["site"]
 PR = CFG["pricing"]
@@ -38,8 +47,10 @@ SHIP = {"@type": "OfferShippingDetails", "shippingDestination": {"@type": "Defin
         "deliveryTime": {"@type": "ShippingDeliveryTime",
                          "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"},
                          "transitTime": {"@type": "QuantitativeValue", "minValue": 4, "maxValue": 7, "unitCode": "DAY"}}}
-RETURNS = {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "merchantReturnDays": 30,
-           "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "returnMethod": "https://schema.org/ReturnByMail"}
+# Returns: damaged or wrong items are replaced or refunded free (photo, nothing sent back); no change-of-mind returns,
+# because the supplier (CJ) doesn't take items back. Help: https://developers.google.com/search/docs/appearance/structured-data/return-policy
+RETURNS = {"@type": "MerchantReturnPolicy", "applicableCountry": "US",
+           "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}
 
 
 def dept_title(d, season):
@@ -66,18 +77,35 @@ def has_range(p):
     return bool(p.get("cost_max")) and p["cost_max"] > p["cost"] * 1.1
 
 
-def price_of(p, markup=None):
+def price_of(p, markup=None, cost=None):
+    """cost = one CJ variant's cost (color/size picker); default = the product's lowest cost."""
     delivery = 0.0 if p.get("cj_free_delivery") else PR["delivery_usd"][p["weight"]]
-    base = (p["cost"] + delivery) * (1 + PR["tax_rate"]) * (1 + (PR["markup"] if markup is None else markup))
+    base = ((p["cost"] if cost is None else cost) + delivery) * (1 + PR["tax_rate"]) * (1 + (PR["markup"] if markup is None else markup))
     return round(to_99(base), 2)
 
 
-def clearance_price(p):
+def clearance_price(p, cost=None):
     """Always-on clearance picks: cost + delivery + tax + clearance markup (15%).
     Last season's packet: the regular price minus clearance_discount (25%)."""
     if p["id"] in PICKS:
-        return price_of(p, CLR.get("markup", 0.15))
-    return round(to_99(price_of(p) * (1 - CFG["clearance_discount"])), 2)
+        return price_of(p, CLR.get("markup", 0.15), cost)
+    return round(to_99(price_of(p, cost=cost) * (1 - CFG["clearance_discount"])), 2)
+
+
+SIZE_ORDER = ["XXS", "XS", "S", "M", "L", "XL", "XXL", "2XL", "XXXL", "3XL", "4XL", "5XL", "6XL"]
+
+
+def variant_options(p, clearance=False):
+    """The product's real CJ variants as the product page and checkout use them:
+    [{vid, color, size, price, was, image}], sorted by color then size. Empty list = no variant data yet."""
+    out = []
+    for v in VARIANTS.get(p["id"], []):
+        now = clearance_price(p, v["cost"]) if clearance else price_of(p, cost=v["cost"])
+        out.append({"vid": v["vid"], "color": v.get("color", ""), "size": v.get("size", ""), "price": now,
+                    "was": price_of(p, cost=v["cost"]) if clearance else 0, "image": v.get("image") or ""})
+    colors = list(dict.fromkeys(o["color"] for o in out))
+    rank = lambda z: (SIZE_ORDER.index(z.upper()) if z.upper() in SIZE_ORDER else 99, z)
+    return sorted(out, key=lambda o: (colors.index(o["color"]), rank(o["size"])))
 
 
 def pick_clearance(live_items):
@@ -241,6 +269,38 @@ def clean_url(path):
     return path[:-5] if path.endswith(".html") and not path.endswith("index.html") else path
 
 
+SOCIAL_ICONS = {  # simple 24x24 outline icons for footer social links (data/config.json -> site -> social)
+    "instagram": '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>',
+    "facebook": '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5z"/>',
+    "linkedin": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-7m0 3a3 3 0 0 1 6 0v4"/>',
+    "youtube": '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>',
+    "x": '<path d="M4 4l16 16M20 4L4 20"/>',
+    "tiktok": '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.5 2.5 4.5 5 4.5"/>',
+    "pinterest": '<circle cx="12" cy="12" r="9"/><path d="M11 8.5c3-1 5 .8 4.5 3.3-.4 2-2.2 3-3.7 2.2M12 11l-2.5 9"/>',
+}
+
+
+def footer_contact():
+    """Email always; phone and address only when set in data/config.json -> site."""
+    rows = [f'<a href="mailto:{e(SITE["support_email"])}"><span aria-hidden="true">✉</span> {e(SITE["support_email"])}</a>']
+    if SITE.get("phone"):
+        tel = re.sub(r"[^0-9+]", "", SITE["phone"])
+        rows.append(f'<a href="tel:{tel}"><span aria-hidden="true">☎</span> {e(SITE["phone"])}</a>')
+    if SITE.get("address"):
+        rows.append(f'<span class="addr"><span aria-hidden="true">⌂</span> {e(SITE["address"])}</span>')
+    return '<div class="ftr-contact">' + "".join(rows) + "</div>"
+
+
+def footer_social():
+    links = []
+    for sname in SITE.get("social", []):
+        icon = SOCIAL_ICONS.get(sname["name"].lower())
+        if icon and sname.get("url"):
+            links.append(f'<a href="{e(sname["url"])}" target="_blank" rel="noopener" aria-label="{e(sname["name"])}" title="{e(sname["name"])}">'
+                         f'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg></a>')
+    return f'<div class="social">{"".join(links)}</div>' if links else ""
+
+
 def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_type="website"):
     up = "../" * depth
     desc = fit(desc or SITE["tagline"])
@@ -264,7 +324,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <link rel="stylesheet" href="{up}assets/style.css">
 </head><body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="topbar">Free US shipping on orders over ${PR['free_shipping_over']}<span class="tb-x"> · 30-day returns</span> · <a href="{up}help/shipping.html">Shipping help</a></div>
+<div class="topbar">Free US shipping on orders over ${PR['free_shipping_over']}<span class="tb-x"> · Damaged or wrong? Free replacement</span> · <a href="{up}help/shipping.html">Shipping help</a></div>
 <header class="hdr"><div class="wrap hdr-in">
 <a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark" aria-hidden="true"><svg viewBox="8 4 48 56" width="20" height="22"><path fill="#fff" d="M25 7h3.6l2.2 8.4h2.4L35.4 7H39l-2 12.6c2.6 1.7 3.6 4.2 2.8 6.9L51 53.5c-12.2 4.6-25.8 4.6-38 0l11.2-27c-.8-2.7.2-5.2 2.8-6.9z"/><path fill="#e63946" d="M24.6 25.2h14.8l1.1 3.6H23.5z"/></svg></span><span>Shop<b>Dress</b></span></a>
 <nav class="nav" aria-label="Departments">{nav}<a class="clr" href="{up}clearance/">Clearance</a></nav>
@@ -276,12 +336,13 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 {"" if path.startswith(("cart", "checkout")) else amazon_strip(path)}
 {chambelli_strip(path)}
 <button class="totop" type="button" data-totop hidden aria-label="Back to top">↑ Top</button>
-<footer class="ftr">{"" if 'data-nl="home"' in body else '<div class="wrap">' + signup("footer", nl_offer(), f'New arrivals, clearance drops and members-only deals. Unsubscribe anytime. <a href="{up}help/privacy.html">Privacy</a>') + '</div>'}<div class="wrap ftr-trust"><span>Free US shipping over ${PR['free_shipping_over']}</span><span>30-day easy returns</span><span>Secure checkout</span><span>Brand-new styles only</span></div><div class="wrap ftr-in">
-<div><a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark" aria-hidden="true"><svg viewBox="8 4 48 56" width="20" height="22"><path fill="#fff" d="M25 7h3.6l2.2 8.4h2.4L35.4 7H39l-2 12.6c2.6 1.7 3.6 4.2 2.8 6.9L51 53.5c-12.2 4.6-25.8 4.6-38 0l11.2-27c-.8-2.7.2-5.2 2.8-6.9z"/><path fill="#e63946" d="M24.6 25.2h14.8l1.1 3.6H23.5z"/></svg></span><span>Shop<b>Dress</b></span></a><p>{e(SITE['tagline'])}.</p></div>
-<div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a><a class="mail" href="mailto:{SITE['support_email']}">{e(SITE['support_email'])}</a></div>
-<div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}<a href="{up}clearance/">Clearance</a>{''.join(f'<a href="{up}under-{n}/">Under ${n}</a>' for n in BANDS)}</div>
+<footer class="ftr">{"" if 'data-nl="home"' in body else '<div class="wrap">' + signup("footer", nl_offer(), f'New arrivals, clearance drops and members-only deals. Unsubscribe anytime. <a href="{up}help/privacy.html">Privacy</a>') + '</div>'}<div class="wrap ftr-trust"><span>Free US shipping over ${PR['free_shipping_over']}</span><span>Damaged or wrong? Free fix</span><span>Secure checkout</span><span>Brand-new styles only</span></div><div class="wrap ftr-in">
+<div class="ftr-brand"><a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark" aria-hidden="true"><svg viewBox="8 4 48 56" width="20" height="22"><path fill="#fff" d="M25 7h3.6l2.2 8.4h2.4L35.4 7H39l-2 12.6c2.6 1.7 3.6 4.2 2.8 6.9L51 53.5c-12.2 4.6-25.8 4.6-38 0l11.2-27c-.8-2.7.2-5.2 2.8-6.9z"/><path fill="#e63946" d="M24.6 25.2h14.8l1.1 3.6H23.5z"/></svg></span><span>Shop<b>Dress</b></span></a><p>{e(SITE['tagline'])}.</p>{footer_contact()}{footer_social()}</div>
+<div><h4>Help</h4><a href="{up}help/shipping.html">Shipping &amp; delivery</a><a href="{up}help/returns.html">Returns &amp; refunds</a><a href="{up}help/size-guide.html">Size guide</a><a href="{up}help/faq.html">FAQ</a><a href="{up}help/contact.html">Contact us</a></div>
+<div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}</div>
+<div><h4>Deals</h4><a href="{up}clearance/">Clearance</a>{''.join(f'<a href="{up}under-{n}/">Under ${n}</a>' for n in BANDS)}<a href="{up}women/#party-dresses">Party dresses</a></div>
 <div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a>{f'<a href="{up}blog/">Style blog</a>' if HAS_BLOG else ''}<a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
-</div><p class="wrap copy">© {dt.date.today().year} ShopDress · shopdress.us</p></footer>
+</div><div class="wrap ftr-bottom"><p class="copy">© {dt.date.today().year} ShopDress · shopdress.us</p><p class="pay" aria-label="Ways to pay"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>PayPal</span><span>Apple Pay</span></p>{f'<p class="powered">Powered by <a href="{e(SITE["powered_by"]["url"])}" target="_blank" rel="noopener">{e(SITE["powered_by"]["name"])}</a></p>' if SITE.get("powered_by") else ''}</div></footer>
 <script src="{up}assets/app.js"></script>
 </body></html>"""
 
@@ -391,6 +452,16 @@ def grid(items, up, clearance=False, tags_of=None):
             f'<span class="hint" data-shown>Showing {PAGE_SIZE} of {len(items)}</span></p>')
 
 
+HOME_CAROUSEL = 20  # products in each home page carousel (Trending now, Deals under $N, Clearance)
+
+
+def carousel(items, up, label, clearance=False):
+    """Swipeable product row with left/right arrows (assets/app.js -> [data-car]). Phones swipe; arrows hide at the ends."""
+    cards = "".join(card(p, up, clearance) for p in items)
+    return (f'<div class="car pcar" data-car><button class="ar l" type="button" aria-label="Previous {e(label)}" hidden>‹</button>'
+            f'<div class="tiles">{cards}</div><button class="ar r" type="button" aria-label="Next {e(label)}">›</button></div>')
+
+
 SIZES = {
     "shoes": ["US 6", "US 7", "US 8", "US 9", "US 10", "US 11"],
     "kids": ["2T", "3T", "4T", "5", "6", "7", "8"],
@@ -405,11 +476,46 @@ def sizes_for(p):
     return SIZES.get(p["dept"], ["S", "M", "L", "XL", "2XL", "3XL"])
 
 
+def cdn_url(url, w):
+    if not url or not CFG.get("image_cdn", True):
+        return url
+    from urllib.parse import quote
+    return f"https://wsrv.nl/?url={quote(url, safe='')}&w={w}&output=webp&q=75"
+
+
+def variant_picker(p, vopts):
+    """Color swatches (CJ's own photo of each color) + the sizes that really exist for the picked color.
+    assets/app.js swaps the photo, sizes and exact price when the shopper picks. Returns (html, first variant)."""
+    first = vopts[0]
+    colors = list(dict.fromkeys(o["color"] for o in vopts if o["color"]))
+    sizes = [o["size"] for o in vopts if o["color"] == first["color"] and o["size"]] or ["One size"]
+    html_ = ""
+    if colors:
+        img_of = {}
+        for o in vopts:
+            img_of.setdefault(o["color"], o["image"])
+        sw = "".join(
+            f'<button type="button" class="sw{" on" if c == first["color"] else ""}" data-c="{e(c)}" aria-pressed="{"true" if c == first["color"] else "false"}" title="{e(c)}">'
+            + (img(img_of[c], 120, f'alt="{e(c)}" loading="lazy" width="52" height="52"') if img_of[c] else f'<span>{e(c)}</span>')
+            + "</button>" for c in colors)
+        html_ += (f'<fieldset class="swatches" data-colors><legend>Color: <b data-color-name>{e(first["color"])}</b> '
+                  f'<span class="hint">({len(colors)} {"colors" if len(colors) > 1 else "color"})</span></legend>{sw}</fieldset>')
+    data = [{"v": o["vid"], "c": o["color"], "s": o["size"], "p": o["price"], "w": o["was"], "i": o["image"],
+             "d": cdn_url(o["image"], 1000)} for o in vopts]
+    blob = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
+    html_ += f'<script type="application/json" id="sd-variants">{blob}</script>'
+    return html_, "".join(f"<option>{e(z)}</option>" for z in sizes), first
+
+
 def product_page(p, clearance=False, related=()):
     clearance = clearance or p["id"] in PICKS
     price = price_of(p)
     now = clearance_price(p) if clearance else price
     opts = "".join(f"<option>{e(s)}</option>" for s in sizes_for(p))
+    vopts = variant_options(p, clearance)
+    picker, first = "", None
+    if vopts:
+        picker, opts, first = variant_picker(p, vopts)
     dept = next(d for d in DEPTS if d["id"] == p["dept"])
     dname = dept["name"]
     # if this department has tabs (Accessories, Shoes), breadcrumbs point at the product's own tab, e.g. Accessories › Women
@@ -435,34 +541,36 @@ def product_page(p, clearance=False, related=()):
 <div class="pd-img">{img(p['image'], 1000, f'alt="{e(p["name"])}" fetchpriority="high" width="500" height="667"')}</div>
 <div class="pd-info">
 <h1>{e(p['name'])}</h1>
-<div class="pd-price">{f'<s>${price:.2f}</s> ' if clearance else ''}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div>
-{'<p class="hint">Price depends on the size and color you pick. You&#39;ll see the exact price at checkout before you pay.</p>' if has_range(p) else ''}
+{(f'<div class="pd-price" data-pd-price>' + (f'<s>${first["was"]:.2f}</s> ' if clearance else '') + f'<b>${first["price"]:.2f}</b></div>') if first else
+ (f'<div class="pd-price">' + (f'<s>${price:.2f}</s> ' if clearance else '') + ('From ' if has_range(p) else '') + f'<b>${now:.2f}</b></div>'
+  + ('<p class="hint">Price depends on the size and color you pick. You&#39;ll see the exact price at checkout before you pay.</p>' if has_range(p) else ''))}
 <p>{e(p['desc'])}</p>
+{picker}
 <label>Size <a class="help" href="../help/size-guide.html">Size guide</a>
 <select id="size">{opts}</select></label>
 <p class="hint">These styles often run 1–2 sizes small. If you're between sizes, pick the larger one. See the <a href="../help/size-guide.html">size guide</a> for measurements.</p>
-<label>Color
+{'' if first else """<label>Color
 <input id="color" placeholder="As pictured (or type the color you want)"></label>
-<p class="hint">Want a color you see in the photo? Type it here and we'll confirm it before shipping.</p>
-<button class="btn" id="buy" data-add='{e(json.dumps({"id": p["id"], "name": p["name"], "price": now, "image": p["image"]}))}'>Add to cart</button>
+<p class="hint">Want a color you see in the photo? Type it here and we'll confirm it before shipping.</p>"""}
+<button class="btn" id="buy" data-add='{e(json.dumps({"id": p["id"], "name": p["name"], "price": now, "image": p["image"]}))}'{(f' data-vid="{e(first["vid"])}" data-color="{e(first["color"] or "As pictured")}" data-size="{e(first["size"] or "One size")}" data-price="{first["price"]:.2f}" data-img="{e(first["image"])}"') if first else ''}>Add to cart</button>
 <ul class="perks"><li>🚚 Ships from a US warehouse. Usually arrives in 5–10 business days. <a href="../help/shipping.html">Shipping help</a></li>
-<li>↩️ Easy 30-day returns. <a href="../help/returns.html">How returns work</a></li>
+<li>🛡️ Damaged or wrong item? Free replacement or refund. <a href="../help/returns.html">How it works</a></li>
 <li>💬 Questions? <a href="../help/contact.html">Contact us</a></li></ul>
 </div></div>
-<div class="buybar" data-buybar><div><b>${now:.2f}</b><span class="hint" data-buybar-size>{'One size' if len(sizes_for(p)) == 1 else 'Pick a size'}</span></div>
+<div class="buybar" data-buybar><div><b>${(first["price"] if first else now):.2f}</b><span class="hint" data-buybar-size>{'One size' if opts.count('<option>') == 1 else 'Pick a size'}</span></div>
 <button class="btn" data-buy>Add to cart</button></div>
 {f'<section><h2>More {e(dname.lower())} styles you may like</h2><div class="grid">{more}</div></section>' if more else ''}</div>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 <script type="application/ld+json">{json.dumps(bc)}</script>"""
     desc = (f"{p['desc'].rstrip('.')}. {'On clearance now' if clearance else 'Now'} {'from ' if has_range(p) else ''}${now:.2f} at ShopDress. "
-            f"Free US shipping over ${PR['free_shipping_over']}, 30-day returns.")
+            f"Free US shipping over ${PR['free_shipping_over']}.")
     title = f"{p['name']}{' – $%.2f' % now if len(p['name']) <= 32 else ''} | ShopDress"
     return page(title, body, desc, f"p/{p['id']}.html", depth=1, image=p["image"], og_type="product")
 
 
 HELP_DESC = {  # meta descriptions for help pages (what Google shows under the link)
     "shipping": "How ShopDress shipping works: orders ship from a US warehouse in 1–3 business days and arrive in 5–10. Free US shipping on orders over $49.",
-    "returns": "Return unworn ShopDress items with tags within 30 days of delivery. Damaged or wrong item? Send a photo and we replace or refund it, no return needed.",
+    "returns": "ShopDress returns policy: damaged or wrong item? Send a photo within 7 days and we replace or refund it free, nothing to send back. All other sales are final.",
     "size-guide": "ShopDress size guide for women, men, kids and shoes, with measurements in inches. Our styles often run small, so check before you order.",
     "faq": "Answers to common ShopDress questions: why prices are low, delivery times, returns, sales tax, new season collections and discount codes.",
     "contact": "Contact ShopDress customer service by email. We answer every message within 1 business day, including order, size and return questions.",
@@ -476,11 +584,12 @@ HELP = {
 <li>We currently ship to the 50 US states only.</li></ul>
 <p>Has it been more than 10 business days? <a href="contact.html">Contact us</a> and we'll check on your order."""),
     "returns": ("Returns & refunds", """
-<p>Not the right fit? You can return unworn items with the tags on <b>within 30 days of delivery</b>.</p>
-<ol><li>Email us at the address on the <a href="contact.html">Contact page</a> with your order number and the items you're returning.</li>
-<li>We'll reply with the return address and instructions within 1 business day.</li>
-<li>Your refund goes back to your original payment method within 5–7 business days after we receive the item.</li></ol>
-<p>Item arrived damaged or wrong? Send us a photo within 7 days and we'll replace or refund it. You won't need to send anything back.</p>"""),
+<p><b>Item arrived damaged, faulty or not what you ordered?</b> We'll replace it or refund it for free, and you won't need to send anything back.</p>
+<ol><li>Within <b>7 days of delivery</b>, email us at the address on the <a href="contact.html">Contact page</a> with your order number and a photo of the item (and the label, if it's the wrong item).</li>
+<li>We reply within 1 business day and send a replacement, or refund you if you prefer.</li>
+<li>Refunds go back to your original payment method (card or PayPal) within 5–7 business days.</li></ol>
+<p><b>All other sales are final.</b> Our styles ship straight from the supplier's US warehouse at off-price prices, so we can't take back items that fit poorly or that you've changed your mind about. Please check the <a href="size-guide.html">size guide</a> before you order. Many styles run 1–2 sizes small.</p>
+<p>Didn't get your order? If tracking hasn't moved for 10 business days, <a href="contact.html">contact us</a> and we'll sort it out.</p>"""),
     "size-guide": ("Size guide", """
 <p><b>Important:</b> many of our styles use international sizing that runs <b>1–2 sizes smaller</b> than typical US sizes. If you're between sizes, choose the larger one.</p>
 <table class="tbl"><tr><th>Size</th><th>US women</th><th>US men</th><th>Bust/chest (in)</th><th>Waist (in)</th></tr>
@@ -497,7 +606,7 @@ HELP = {
 <h3>Why are prices so low?</h3><p>We sell brand-new, unbranded fashion straight from the supplier's US warehouse, the same off-price idea as big discount stores, with no store rent to pay for.</p>
 <h3>How long does delivery take?</h3><p>Usually 5–10 business days. See <a href="shipping.html">Shipping &amp; delivery</a>.</p>
 <h3>Do you change your styles?</h3><p>Yes. We bring in a new season collection four times a year (Winter, Spring, Summer and Fall). Last season's styles move to <a href="../clearance/">Clearance</a> for a few weeks.</p>
-<h3>Can I return something?</h3><p>Yes, within 30 days. See <a href="returns.html">Returns &amp; refunds</a>.</p>
+<h3>Can I return something?</h3><p>If your item arrives damaged or wrong, we replace or refund it free (send a photo within 7 days). Other sales are final, so please check the size guide first. See <a href="returns.html">Returns &amp; refunds</a>.</p>
 <h3>Is sales tax included?</h3><p>Any sales tax that applies is shown at checkout before you pay.</p>
 <h3 id="codes">How do I get a discount code?</h3><p>Sign up for our newsletter at the bottom of any page. We email you a one-use code for {CFG.get("newsletter", {}).get("welcome_percent", 10)}% off your first order. Type it in the <b>Discount code</b> box in your <a href="../cart.html">cart</a>. It works on regular-price items, not on Clearance items, which are already at our lowest prices.</p>"""),
     "contact": ("Contact us", f"""
@@ -582,9 +691,9 @@ def build(today):
     seen_ids.update(p["id"] for p in party)
     seen_imgs.update(p["image"] for p in party)
     party += mixed([p for p in party_all if p not in party_picks], max(0, 8 - len(party)))
-    trend = mixed([p for p in live_items if p["id"] not in PICKS], 12)
-    deals = mixed(band_items[BANDS[0]], 8) if BANDS else []
-    clr_home = mixed(clr_items, 8)
+    trend = mixed([p for p in live_items if p["id"] not in PICKS], HOME_CAROUSEL)
+    deals = mixed(band_items[BANDS[0]], HOME_CAROUSEL) if BANDS else []
+    clr_home = mixed(clr_items, HOME_CAROUSEL)
 
     def tile_img(dept):
         p = next((p for p in live_items if p["dept"] == dept and p["image"] not in seen_imgs and p["id"] not in HOME_HIDE), None) \
@@ -619,12 +728,12 @@ def build(today):
 {f'<section class="wrap"><h2>{e(live["name"])} Party Dresses</h2><p class="hint">Sequin, satin and velvet dresses for holiday parties and nights out. <a href="help/size-guide.html">Size guide</a></p>{grid(party, "")}<p><a href="women/#party-dresses">See all {len(party_all)} party dresses →</a></p></section>' if party else ''}
 <section class="wrap"><h2>Shop by department</h2><div class="car" data-car><button class="ar l" type="button" aria-label="Previous departments" hidden>‹</button><div class="tiles">{tiles}</div><button class="ar r" type="button" aria-label="Next departments">›</button></div></section>
 {('<section class="wrap"><h2>Shop by price</h2><div class="bands">' + "".join(f'<a class="band" href="under-{n}/"><small>Under</small><b>${n}</b><span>{len(band_items[n])} styles</span></a>' for n in BANDS) + '</div></section>') if BANDS else ''}
-<section class="wrap"><h2>Trending now</h2>{grid(trend, '')}</section>
-{f'<section class="wrap"><h2>Deals under ${BANDS[0]}</h2>{grid(deals, "")}<p><a href="under-{BANDS[0]}/">See all {len(band_items[BANDS[0]])} styles under ${BANDS[0]} →</a></p></section>' if BANDS else ''}
-{f'<section class="wrap"><h2>{"Clearance: last chance on " + e(clearance["name"]) if clearance else "Clearance: trending styles for less"}</h2>{grid(clr_home, "", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
+<section class="wrap"><h2>Trending now</h2>{carousel(trend, '', 'trending styles')}</section>
+{f'<section class="wrap"><h2>Deals under ${BANDS[0]}</h2>{carousel(deals, "", f"deals under ${BANDS[0]}")}<p><a href="under-{BANDS[0]}/">See all {len(band_items[BANDS[0]])} styles under ${BANDS[0]} →</a></p></section>' if BANDS else ''}
+{f'<section class="wrap"><h2>{"Clearance: last chance on " + e(clearance["name"]) if clearance else "Clearance: trending styles for less"}</h2>{carousel(clr_home, "", "clearance styles", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
 <section class="wrap nl-hero">{signup("home", nl_offer() + " ✉️", 'Join the ShopDress list for new season collections, clearance drops and members-only deals. One email a week at most. <a href="help/privacy.html">Privacy</a>')}</section>
 <section class="wrap why"><div><b>🚚 US warehouse</b><p>Ships fast from inside the US. <a href="help/shipping.html">Shipping help</a></p></div>
-<div><b>↩️ 30-day returns</b><p>Not right? Send it back. <a href="help/returns.html">How returns work</a></p></div>
+<div><b>🛡️ Damaged or wrong? Free fix</b><p>Send a photo and we replace or refund it. <a href="help/returns.html">How it works</a></p></div>
 <div><b>🔄 New every season</b><p>Fresh styles four times a year. <a href="help/faq.html">FAQ</a></p></div></section>
 <script type="application/ld+json">{json.dumps(faq)}</script>
 <script type="application/ld+json">{json.dumps(org)}</script>"""
@@ -639,7 +748,7 @@ def build(today):
         low = min((price_of(p) for p in items), default=0)
         dt_ = dept_title(d, live["name"])
         ddesc = (f"Shop {len(items)} brand-new {dt_.replace(' on Sale', '').lower()}"
-                 + (f" from ${low:.2f}" if items else "") + f" at ShopDress. Off-price deals, free US shipping over ${PR['free_shipping_over']} and 30-day returns.")
+                 + (f" from ${low:.2f}" if items else "") + f" at ShopDress. Off-price deals and free US shipping over ${PR['free_shipping_over']}.")
         b = b.replace("<h1>", '<script type="application/ld+json">' + json.dumps(crumbs_ld([("Home", ""), (d["name"], d["id"] + "/")])) + "</script><h1>", 1)
         write(f"{d['id']}/index.html", page(f"{dt_} | ShopDress", b, ddesc, f"{d['id']}/", 1, image=items[0]["image"] if items else ""))
     # Clearance tabs (data/config.json -> clearance -> tabs): each style goes in its department's tab
@@ -657,7 +766,7 @@ def build(today):
              f'<p class="hint">{len(items)} brand-new styles for women, men and kids, all under ${n}, Clearance included. Also shop: {others} · '
              f'<a href="../help/size-guide.html">Size guide</a> · <a href="../help/shipping.html">Shipping</a></p>{tools(len(items))}{grid(items, "../")}</div>')
         bdesc = (f"Shop {len(items)} brand-new clothing styles under ${n} for women, men and kids at ShopDress, from ${min(sell(p) for p in items):.2f}. "
-                 f"Free US shipping over ${PR['free_shipping_over']} and 30-day returns.")
+                 f"Free US shipping over ${PR['free_shipping_over']}.")
         write(f"under-{n}/index.html", page(f"Clothing Under ${n}: Off-Price Deals | ShopDress", b, bdesc, f"under-{n}/", 1, image=items[0]["image"]))
 
     # products
@@ -674,13 +783,14 @@ def build(today):
 
     # cart + help
     cart = f"""<div class="wrap">{navbar("", [("Cart", None)], ("shopping", "index.html")).replace("Back to shopping", "Continue shopping")}<h1>Your cart</h1>
-<ol class="steps" aria-label="How checkout works"><li><b>1</b> Check your sizes and colors</li><li><b>2</b> Pay securely with Stripe</li><li><b>3</b> Get tracking by email</li></ol>
+<ol class="steps" aria-label="How checkout works"><li><b>1</b> Check your sizes and colors</li><li><b>2</b> Pay securely by card or PayPal</li><li><b>3</b> Get tracking by email</li></ol>
 <div id="cart"></div>
+<div class="paypal-box" id="paypal-box" hidden><p class="or"><span>or pay with</span></p><div id="paypal-buttons"></div><p class="hint" id="pp-msg" role="status"></p></div>
 <p class="hint">Shipping is free on orders over ${PR['free_shipping_over']}. Any sales tax is added at checkout. Need help? <a href="help/faq.html">FAQ</a> · <a href="help/contact.html">Contact us</a></p></div>
 <script>window.SD_CHECKOUT={json.dumps(CFG['checkout']['endpoint'])};window.SD_EMAIL={json.dumps(SITE['support_email'])};window.SD_FREE={PR['free_shipping_over']};</script>"""
     write("cart.html", page("Your cart | ShopDress", cart, "", "cart.html", noindex=True))
     for slug, (title, content) in HELP.items():
-        write(f"help/{slug}.html", page(f"{title} | ShopDress", f'<div class="wrap help">{navbar("../", [("Help", "help/faq.html"), (title, None)] if slug != "faq" else [(title, None)])}<h1>{e(title)}</h1>{content}<p class="hint"><a href="faq.html">More answers in the FAQ</a> · <a href="contact.html">Contact us</a></p></div>', HELP_DESC.get(slug) or f"{title} for ShopDress, the US off-price clothing store for women, men and kids. Free US shipping over ${PR['free_shipping_over']} and 30-day returns.", f"help/{slug}.html", 1))
+        write(f"help/{slug}.html", page(f"{title} | ShopDress", f'<div class="wrap help">{navbar("../", [("Help", "help/faq.html"), (title, None)] if slug != "faq" else [(title, None)])}<h1>{e(title)}</h1>{content}<p class="hint"><a href="faq.html">More answers in the FAQ</a> · <a href="contact.html">Contact us</a></p></div>', HELP_DESC.get(slug) or f"{title} for ShopDress, the US off-price clothing store for women, men and kids. Free US shipping over ${PR['free_shipping_over']}.", f"help/{slug}.html", 1))
 
     # search: /search/ page + data/search.json (every live style), searched in the browser by assets/app.js
     def cdn(url):
@@ -720,6 +830,9 @@ def build(today):
         for p in group:
             prices["items"][p["id"]] = {"name": p["name"], "price": sold_at(p, clr), "image": p["image"],
                                         "cj_id": p.get("cj_id", ""), "from": has_range(p), "clearance": clr or p["id"] in PICKS}
+            vopts = variant_options(p, clr or p["id"] in PICKS)
+            if vopts:  # exact CJ variant prices: lib/pricing.js charges these when the cart has a vid
+                prices["items"][p["id"]]["variants"] = {o["vid"]: {"price": o["price"], "color": o["color"], "size": o["size"], "image": o["image"]} for o in vopts}
     write("data/prices.json", json.dumps(prices, indent=1))
 
     # order confirmation (Stripe sends buyers here after they pay)
@@ -727,7 +840,7 @@ def build(today):
 <p>We've emailed your receipt. Your order ships from our US warehouse, usually in 1–3 business days, and you'll get a tracking number by email when it does.</p>
 <ul><li>Delivery usually takes 5–10 business days. <a href="../help/shipping.html">Shipping help</a></li>
 <li>Need to change your size or address? <a href="../help/contact.html">Contact us</a> right away and include the email you used at checkout.</li>
-<li>Not the right fit? <a href="../help/returns.html">How returns work</a></li></ul>
+<li>Item damaged or wrong? <a href="../help/returns.html">Free replacement or refund</a></li></ul>
 <p><a class="btn" href="../index.html">Keep shopping</a></p></div>"""
     write("order/success.html", page("Order confirmed | ShopDress", done, "", "order/success.html", 1, noindex=True))
 
@@ -761,7 +874,7 @@ def build(today):
     llms = [f"# {SITE['name']}", "", f"> {answer}", "",
             f"ShopDress ({SITE['domain']}) is a US online off-price clothing store for women, men and kids. "
             f"Current collection: {live['name']}. Orders ship from a US warehouse and usually arrive in 5–10 business days. "
-            f"Shipping is free on orders over ${PR['free_shipping_over']}, and unworn items with tags can be returned within 30 days. "
+            f"Shipping is free on orders over ${PR['free_shipping_over']}. Damaged or wrong items are replaced or refunded free; other sales are final. "
             f"Contact: {SITE['support_email']}.", "",
             "## Shop", f"- [Home]({SITE['domain']}/): new {live['name'].lower()} collection",
             *[f"- [{d['name']}]({SITE['domain']}/{d['id']}/)" for d in DEPTS],

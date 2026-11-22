@@ -6,7 +6,19 @@
     "domain": "https://shopdress.us",
     "tagline": "Brand-new styles at off-price prices for the whole family",
     "support_email": "info@shopdress.us",
-    "operator": "Chambelli (GetServices.ai)"
+    "operator": "Chambelli (GetServices.ai)",
+    "phone": "",
+    "address": "",
+    "_contact_help": "Shown in the footer and on the Contact page only when filled in. phone e.g. \"(508) 555-0100\", address e.g. \"123 Main St, Hopkinton, MA 01748\". Leave empty to hide.",
+    "social": [
+      { "name": "Instagram", "url": "https://www.instagram.com/getservices.ai/" },
+      { "name": "Facebook", "url": "https://www.facebook.com/profile.php?id=61593811161300" },
+      { "name": "LinkedIn", "url": "https://www.linkedin.com/company/www-getservices-ai/" },
+      { "name": "YouTube", "url": "https://www.youtube.com/@Agent4Business" },
+      { "name": "X", "url": "https://x.com/getservicesai" }
+    ],
+    "_social_help": "Footer social icons, in this order. Supported names: Instagram, Facebook, LinkedIn, YouTube, X, TikTok, Pinterest. Remove a line to hide that icon.",
+    "powered_by": { "name": "GetServices.ai", "url": "https://getservices.ai" }
   },
   "pricing": {
     "tax_rate": 0.0625,
@@ -21,7 +33,7 @@
       "title": "Affordable Winter Clothing for Women, Men & Kids",
       "h1": "Most Affordable Winter Dresses & Clothing Deals for Women, Men and Kids",
       "question": "Where can I buy affordable winter dresses and discounted clothing for women, men and kids?",
-      "answer": "ShopDress sells brand-new winter dresses, sweaters, coats and hoodies for women, men and kids at off-price prices, most under $40, with free US shipping over $49 and 30-day returns.",
+      "answer": "ShopDress sells brand-new winter dresses, sweaters, coats and hoodies for women, men and kids at off-price prices, most under $40, with free US shipping over $49.",
       "hero": { "image": "https://images.unsplash.com/photo-1706822592725-7e095b68b625", "alt": "Model in a red winter wrap coat standing in a snowy park",
                 "credit": "Virginia Berbece", "credit_url": "https://unsplash.com/photos/a-woman-in-a-red-coat-standing-in-the-snow-J4Frh80CjGA" } },
     { "id": "spring", "name": "Spring", "live_from": "02-15", "emoji": "🌸", "headline": "Spring Refresh", "sub": "Light layers, blouses, denim and sneakers." },

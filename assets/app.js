@@ -9,7 +9,11 @@
     var b=ev.target.closest('[data-add]');if(!b)return;
     var p=JSON.parse(b.getAttribute('data-add'));
     p.size=(document.getElementById('size')||{}).value||'';p.color=((document.getElementById('color')||{}).value||'').trim()||'As pictured';
-    var c=load(),hit=c.find(function(i){return i.id===p.id&&i.size===p.size&&i.color===p.color});
+    /* real CJ colors/sizes (product pages with a color picker): the exact variant, its price and photo */
+    var vb=document.getElementById('buy');
+    if(vb&&vb.getAttribute('data-vid')){p.vid=vb.getAttribute('data-vid');p.color=vb.getAttribute('data-color')||p.color;p.size=vb.getAttribute('data-size')||p.size;p.price=+vb.getAttribute('data-price')||p.price;if(vb.getAttribute('data-img'))p.image=vb.getAttribute('data-img')}
+    else if(document.getElementById('sd-variants')){toast('That color and size is sold out. Pick another.');return}
+    var c=load(),hit=c.find(function(i){return i.id===p.id&&(p.vid?i.vid===p.vid:(!i.vid&&i.size===p.size&&i.color===p.color))});
     if(hit)hit.qty++;else{p.qty=1;c.push(p)}save(c);toast('Added to cart ✓');
   });
   function money(n){return '$'+n.toFixed(2)}
@@ -18,15 +22,44 @@
     if(!c.length){box.innerHTML='<p>Your cart is empty. Find something you love:</p><p class="also"><a href="women/">Women</a> · <a href="men/">Men</a> · <a href="kids/">Kids</a> · <a href="shoes/">Shoes</a> · <a href="accessories/">Accessories</a> · <a href="clearance/">Clearance</a> · <a href="search/">Search</a></p>';return}
     var sub=c.reduce(function(a,i){return a+i.price*i.qty},0);
     box.innerHTML=c.map(function(i,k){return '<div class="cart-row"><img src="'+i.image+'" alt=""><div><b>'+i.name+'</b><div class="hint">Size: '+i.size+' · Color: '+i.color+'</div><button data-rm="'+k+'" aria-label="Remove '+i.name+'">Remove</button></div><input class="qty" type="number" min="1" value="'+i.qty+'" data-q="'+k+'" aria-label="Quantity of '+i.name+'" title="Change the number to update your cart"><b>'+money(i.price*i.qty)+'</b></div>'}).join('')+
-      '<div class="total">Subtotal: <b>'+money(sub)+'</b><div class="hint">'+(sub>=window.SD_FREE?'You get free shipping 🎉':'Add '+money(window.SD_FREE-sub)+' more for free shipping')+'</div></div><div class="code-box"><label for="sd-code">Discount code <a class="help" href="help/faq.html#codes">How to get one</a></label><input id="sd-code" placeholder="WELCOME-XXXXXX" autocomplete="off" autocapitalize="characters"><span class="hint">Applied at checkout. Not valid on Clearance items.</span></div><p class="hint" style="text-align:right">Wrong size or color? Remove it and add it again from the product page.</p><button class="btn" id="checkout" style="float:right">Checkout securely</button><div style="clear:both"></div><p class="hint" style="text-align:right">You pay on Stripe&#39;s secure page. We never see your card number. <a href="help/faq.html">Questions?</a></p><div id="co-msg" class="hint"></div>';
+      '<div class="total">Subtotal: <b>'+money(sub)+'</b><div class="hint">'+(sub>=window.SD_FREE?'You get free shipping 🎉':'Add '+money(window.SD_FREE-sub)+' more for free shipping')+'</div></div><div class="code-box"><label for="sd-code">Discount code <a class="help" href="help/faq.html#codes">How to get one</a></label><input id="sd-code" placeholder="WELCOME-XXXXXX" autocomplete="off" autocapitalize="characters"><span class="hint">Enter your code here. It comes off on the payment page (card or PayPal). Not valid on Clearance items.</span></div><p class="hint" style="text-align:right">Wrong size or color? Remove it and add it again from the product page.</p><button class="btn" id="checkout" style="float:right">Checkout securely</button><div style="clear:both"></div><p class="hint" style="text-align:right">You pay on Stripe&#39;s secure page. We never see your card number. <a href="help/faq.html">Questions?</a></p><div id="co-msg" class="hint"></div>';
+    paypal();
+  }
+  function cartItems(){return load().map(function(i){return {id:i.id,vid:i.vid||'',qty:i.qty,size:i.size,color:i.color}})}
+  function code(){return ((document.getElementById('sd-code')||{}).value||'').trim()}
+  /* PayPal button under "Checkout securely". Shown only when PayPal is set up (/api/paypal-config).
+     Prices are worked out on the server (functions/api/paypal-order.js), never here. Help: README.md > "PayPal" */
+  var pp={state:''};
+  function paypal(){
+    var box=document.getElementById('paypal-box');if(!box)return;
+    box.hidden=!load().length||!pp.ok;if(pp.state)return;pp.state='loading';
+    fetch('/api/paypal-config').then(function(r){return r.json()}).then(function(cfg){
+      if(!cfg.clientId){pp.state='off';return}
+      var s=document.createElement('script');
+      s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(cfg.clientId)+'&currency=USD&intent=capture&components=buttons&disable-funding=card,credit';
+      s.onload=function(){
+        pp.ok=true;box.hidden=!load().length;
+        var msg=function(t){var m=document.getElementById('pp-msg');if(m)m.textContent=t};
+        window.paypal.Buttons({
+          style:{color:'blue',shape:'pill',label:'paypal',height:44},
+          createOrder:function(){msg('');return fetch('/api/paypal-order',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:cartItems(),code:code()})})
+            .then(function(r){return r.json()}).then(function(d){if(!d.id){msg(d.error||'PayPal is busy. Please try again.');throw new Error(d.error)}return d.id})},
+          onApprove:function(data,actions){msg('Finishing your PayPal payment…');return fetch('/api/paypal-capture',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({orderID:data.orderID})})
+            .then(function(r){return r.json()}).then(function(d){if(d.ok){location.href=d.url;return}if(d.retry)return actions.restart();msg(d.error||'PayPal couldn\'t take the payment. You have not been charged.')})},
+          onError:function(){msg('PayPal had a problem. You have not been charged. Please try again or use Checkout securely.')}
+        }).render('#paypal-buttons');
+      };
+      s.onerror=function(){pp.state='off'};
+      document.head.appendChild(s);
+    }).catch(function(){pp.state=''});
   }
   document.addEventListener('click',function(ev){
     var r=ev.target.closest('[data-rm]');if(r){var c=load();c.splice(+r.getAttribute('data-rm'),1);save(c);renderCart();return}
     if(ev.target.id==='checkout'){
-      var items=load().map(function(i){return {id:i.id,qty:i.qty,size:i.size,color:i.color}});
+      var items=cartItems();
       if(window.SD_CHECKOUT){
         ev.target.disabled=true;ev.target.textContent='Opening secure checkout…';
-        fetch(window.SD_CHECKOUT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items,code:((document.getElementById('sd-code')||{}).value||'').trim()})})
+        fetch(window.SD_CHECKOUT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items,code:code()})})
           .then(function(r){return r.json()}).then(function(d){if(d.url)location.href=d.url;else throw d})
           .catch(function(d){ev.target.disabled=false;ev.target.textContent='Checkout';var m=document.getElementById('co-msg');if(d&&d.error){m.textContent=d.error}else{m.innerHTML='Checkout is busy. Please try again in a minute or <a href="help/contact.html">contact us</a>.'}});
       }else{
@@ -138,3 +171,38 @@
 
 /* Shop-by-department carousel: left/right arrows scroll one screen of tiles; each arrow hides at its end */
 (function(){document.querySelectorAll('[data-car]').forEach(function(c){var t=c.querySelector('.tiles'),l=c.querySelector('.ar.l'),r=c.querySelector('.ar.r');function upd(){l.hidden=t.scrollLeft<5;r.hidden=t.scrollLeft+t.clientWidth>=t.scrollWidth-5}l.onclick=function(){t.scrollBy({left:-t.clientWidth*0.8,behavior:'smooth'})};r.onclick=function(){t.scrollBy({left:t.clientWidth*0.8,behavior:'smooth'})};t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd()})})();
+/* Product page color + size picker (real CJ variants, data in #sd-variants, made by scripts/build.py from data/variants.json).
+   Picking a color shows that color's photo and only the sizes it comes in; the price shown is the exact price of the pick.
+   The pick is stored on the Add to cart button (data-vid etc.) and checkout charges that exact CJ variant. Help: README.md */
+(function(){
+  var el=document.getElementById('sd-variants');if(!el)return;
+  var V=JSON.parse(el.textContent),buy=document.getElementById('buy'),sz=document.getElementById('size');
+  var box=document.querySelector('[data-colors]'),name=document.querySelector('[data-color-name]'),price=document.querySelector('[data-pd-price]');
+  var photo=document.querySelector('.pd-img img'),bar=document.querySelector('[data-buybar] b');
+  var color=(V[0]||{}).c||'';
+  function money(n){return '$'+(+n).toFixed(2)}
+  function sizes(){return V.filter(function(v){return v.c===color})}
+  function current(){var s=sz?sz.value:'';return V.find(function(v){return v.c===color&&(v.s||'One size')===s})||null}
+  function show(){
+    var v=current();
+    if(!v){buy.removeAttribute('data-vid');buy.disabled=true;buy.textContent='Not available in this size';return}
+    buy.disabled=false;buy.textContent='Add to cart';
+    buy.setAttribute('data-vid',v.v);buy.setAttribute('data-color',v.c||'As pictured');buy.setAttribute('data-size',v.s||'One size');
+    buy.setAttribute('data-price',v.p);buy.setAttribute('data-img',v.i||'');
+    if(price)price.innerHTML=(v.w?'<s>'+money(v.w)+'</s> ':'')+'<b>'+money(v.p)+'</b>';
+    if(bar)bar.textContent=money(v.p);
+  }
+  function pickColor(c){
+    color=c;if(name)name.textContent=c;
+    [].forEach.call(box.querySelectorAll('.sw'),function(b){var on=b.getAttribute('data-c')===c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+    if(sz){var was=sz.value,list=sizes().map(function(v){return v.s||'One size'});
+      sz.innerHTML=list.map(function(s){return '<option>'+s.replace(/[&<>]/g,'')+'</option>'}).join('');
+      if(list.indexOf(was)>=0)sz.value=was;}
+    var v=sizes()[0];
+    if(v&&v.d&&photo){photo.removeAttribute('srcset');photo.src=v.d;photo.onerror=function(){this.onerror=null;this.src=v.i}}
+    show();
+  }
+  if(box)box.addEventListener('click',function(ev){var b=ev.target.closest('.sw');if(b)pickColor(b.getAttribute('data-c'))});
+  if(sz)sz.addEventListener('change',show);
+  show();
+})();
