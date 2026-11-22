@@ -106,8 +106,10 @@ def variant_options(p, clearance=False):
     out = []
     for v in VARIANTS.get(p["id"], []):
         now = clearance_price(p, v["cost"]) if clearance else price_of(p, cost=v["cost"])
+        was = price_of(p, cost=v["cost"]) if clearance else 0
+        # crossed-out "was" price only when the clearance price is really lower (after .99 rounding they can match)
         out.append({"vid": v["vid"], "color": v.get("color", ""), "size": v.get("size", ""), "price": now,
-                    "was": price_of(p, cost=v["cost"]) if clearance else 0, "image": v.get("image") or ""})
+                    "was": was if was > now else 0, "image": v.get("image") or ""})
     colors = list(dict.fromkeys(o["color"] for o in out))
     rank = lambda z: (SIZE_ORDER.index(z.upper()) if z.upper() in SIZE_ORDER else 99, z)
     return sorted(out, key=lambda o: (colors.index(o["color"]), rank(o["size"])))
@@ -361,11 +363,12 @@ def card(p, up, clearance=False, hidden=False, tags_of=None):
     clearance = clearance or p["id"] in PICKS
     price = price_of(p)
     now = clearance_price(p) if clearance else price
-    was = f'<s>${price:.2f}</s> ' if clearance else ""
+    sale = clearance and now < price  # Clearance tag + crossed-out price only when it's really cheaper
+    was = f'<s>${price:.2f}</s> ' if sale else ""
     t = tags_of(p) if tags_of else p.get("for")
     tags = f' data-for="{" ".join(t)}"' if t else ""
     return f"""<a class="card{' more' if hidden else ''}"{tags} data-price="{now:.2f}" href="{up}p/{p['id']}.html">
-<div class="img">{img(p['image'], 600, f'alt="{e(p["name"])}" loading="lazy" width="300" height="400"')}{'<span class="tag">Clearance</span>' if clearance else ''}</div>
+<div class="img">{img(p['image'], 600, f'alt="{e(p["name"])}" loading="lazy" width="300" height="400"')}{'<span class="tag">Clearance</span>' if sale else ''}</div>
 <div class="nm">{e(p['name'])}</div><div class="pr">{was}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div></a>"""
 
 
@@ -551,8 +554,8 @@ def product_page(p, clearance=False, related=()):
 <div class="pd-img">{img(p['image'], 1000, f'alt="{e(p["name"])}" fetchpriority="high" width="500" height="667"')}</div>
 <div class="pd-info">
 <h1>{e(p['name'])}</h1>
-{(f'<div class="pd-price" data-pd-price>' + (f'<s>${first["was"]:.2f}</s> ' if clearance else '') + f'<b>${first["price"]:.2f}</b></div>') if first else
- (f'<div class="pd-price">' + (f'<s>${price:.2f}</s> ' if clearance else '') + ('From ' if has_range(p) else '') + f'<b>${now:.2f}</b></div>'
+{(f'<div class="pd-price" data-pd-price>' + (f'<s>${first["was"]:.2f}</s> ' if first["was"] else '') + f'<b>${first["price"]:.2f}</b></div>') if first else
+ (f'<div class="pd-price">' + (f'<s>${price:.2f}</s> ' if clearance and now < price else '') + ('From ' if has_range(p) else '') + f'<b>${now:.2f}</b></div>'
   + ('<p class="hint">Price depends on the size and color you pick. You&#39;ll see the exact price at checkout before you pay.</p>' if has_range(p) else ''))}
 <p>{e(p['desc'])}</p>
 {picker}
@@ -815,7 +818,7 @@ def build(today):
             seen.add(p["id"])
             c = clr or p["id"] in PICKS
             idx.append({"i": p["id"], "n": p["name"], "d": dn[p["dept"]], "k": " ".join(p.get("for", ())),
-                        "p": clearance_price(p) if c else price_of(p), "w": price_of(p) if c else 0, "f": has_range(p), "m": cdn(p["image"])})
+                        "p": clearance_price(p) if c else price_of(p), "w": price_of(p) if c and clearance_price(p) < price_of(p) else 0, "f": has_range(p), "m": cdn(p["image"])})
     write("data/search.json", json.dumps(idx, separators=(",", ":")))
     sb = f"""<div class="wrap">{navbar("../", [("Search", None)], ("Home", "index.html"))}<h1>Search</h1>
 <form class="bigsearch" role="search" data-search><label for="sq">What are you looking for?</label>
