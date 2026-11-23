@@ -115,3 +115,27 @@ select option:disabled{color:#9aa3b5}
 .chm h2{background:#14213d;border-bottom-color:var(--red)}.chm h2 span{color:#ff8a93}
 .chm .amz-btn{background:var(--red);color:#fff}.chm .amz-card:hover .amz-btn{background:#c92f3b;color:#fff}
 .chm-pr{font-size:15px;color:var(--ink)}.chm-pr b{color:var(--red)}.chm-pr s{color:var(--mute);font-size:13px;margin-right:4px}
+/* Cart and checkout (scripts/build.py cart page + renderCart() in assets/app.js): items left, sticky order summary right,
+   on top on phones. Text colours pass WCAG AA: the Checkout button uses a deeper red (#c1121f, 6.2:1 with white). */
+.co-steps li{display:flex;align-items:center;padding-bottom:6px;border-bottom:3px solid var(--line)}.co-steps li.on{color:var(--ink);font-weight:700;border-color:var(--red)}.co-steps li.on b{background:var(--red)}
+.cart-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start;margin-top:6px}
+.cart-side{position:sticky;top:84px}
+.sum-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}.sum-card h2{font-size:20px;margin:0 0 8px}
+.sum-rows{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin:0 0 12px;font-size:15px}.sum-rows dd{margin:0;text-align:right}
+.sum-rows .grand{font-size:20px;font-weight:800;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}.sum-rows .free{color:#157a2c;font-weight:700}
+.ship-meter{background:var(--parrot-soft);border-radius:12px;padding:10px 12px;margin-bottom:12px}.ship-meter p{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--ink)}
+.ship-bar{height:8px;border-radius:999px;background:#fff;overflow:hidden}.ship-bar span{display:block;height:100%;background:var(--parrot);border-radius:999px;transition:width .3s}.ship-meter.done p{color:#157a2c}
+.sum-card .code-box{max-width:none;margin:0 0 12px}
+.co-bar #checkout{width:100%;padding:15px 18px;font-size:17px;background:#c1121f;border-radius:12px}.co-bar #checkout:hover{background:#a00f1a;filter:none}
+.co-bar #checkout:focus-visible,.stepper button:focus-visible,.cart-row .rm:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sum-card .paypal-box{max-width:none;margin:8px 0 6px}
+.trust{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px;font-size:13px;color:var(--mute)}.trust li:before{content:"\2713";color:#157a2c;font-weight:800;margin-right:6px}
+.eta-chip{display:inline-block;background:var(--parrot-soft);color:#157a2c;font-weight:700;border-radius:999px;padding:6px 14px;margin:0 0 6px;font-size:14px}
+.cart-row{grid-template-columns:80px minmax(0,1fr) auto;align-items:start}.cart-row img{width:80px;height:80px;object-fit:cover}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;margin-top:8px;overflow:hidden;vertical-align:middle}
+.stepper button{background:#fff;border:0;color:var(--ink);font-size:18px;line-height:1;padding:6px 13px;cursor:pointer}.stepper button:hover{background:var(--soft)}.stepper button[disabled]{opacity:.4;cursor:not-allowed}
+.stepper span{min-width:26px;text-align:center;font-weight:700}
+.cart-row .rm{text-decoration:underline;margin-left:10px;font-size:14px;padding:6px 4px}.cart-row .rm:hover{color:var(--red)}
+@media (max-width:900px){.cart-grid{grid-template-columns:minmax(0,1fr)}.cart-side{position:static;order:-1}
+  .co-bar{position:sticky;bottom:0;background:#fff;margin:0 -20px;padding:10px 20px;border-top:1px solid var(--line);z-index:5}}
+@media (max-width:760px){.cart-row{grid-template-columns:64px minmax(0,1fr) auto}.cart-row img{width:64px;height:64px}.cart-row>b{grid-column:auto}}
