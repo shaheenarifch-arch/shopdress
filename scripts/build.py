@@ -795,12 +795,21 @@ def build(today):
         write(f"p/{p['id']}.html", product_page(p, True, related(p)))
 
     # cart + help
+    # Cart: items on the left, a sticky order summary on the right (on top on phones), the main
+    # Checkout button with the total, PayPal under it. Drawn by renderCart() in assets/app.js.
     cart = f"""<div class="wrap">{navbar("", [("Cart", None)], ("shopping", "index.html")).replace("Back to shopping", "Continue shopping")}<h1>Your cart</h1>
-<ol class="steps" aria-label="How checkout works"><li><b>1</b> Check your sizes and colors</li><li><b>2</b> Pay securely by card or PayPal</li><li><b>3</b> Get tracking by email</li></ol>
-<div id="cart"></div>
+<ol class="steps co-steps" aria-label="Checkout steps"><li class="on" aria-current="step"><b>1</b> Cart</li><li><b>2</b> Pay securely by card or PayPal</li><li><b>3</b> Tracking by email</li></ol>
+<div class="cart-grid"><div class="cart-main"><div id="cart"></div></div>
+<aside class="cart-side" aria-label="Order summary"><div class="sum-card" id="cart-summary" hidden>
+<h2>Order summary</h2><dl class="sum-rows" id="sum-rows"></dl>
+<div class="ship-meter" id="ship-meter"><div class="ship-bar"><span id="ship-fill"></span></div><p id="ship-msg"></p></div>
+<div class="code-box"><label for="sd-code">Discount code <a class="help" href="help/faq.html#codes">How to get one</a></label><input id="sd-code" placeholder="WELCOME-XXXXXX" autocomplete="off" autocapitalize="characters"><span class="hint">It comes off on the payment page (card or PayPal). Not valid on Clearance items.</span></div>
+<div class="co-bar"><button class="btn" id="checkout" type="button">Checkout securely</button></div>
+<div id="co-msg" class="hint" role="status"></div>
 <div class="paypal-box" id="paypal-box" hidden><p class="or"><span>or pay with</span></p><div id="paypal-buttons"></div><p class="hint" id="pp-msg" role="status"></p></div>
-<p class="hint">Shipping is free on orders over ${PR['free_shipping_over']}. Any sales tax is added at checkout. Need help? <a href="help/faq.html">FAQ</a> · <a href="help/contact.html">Contact us</a></p></div>
-<script>window.SD_CHECKOUT={json.dumps(CFG['checkout']['endpoint'])};window.SD_EMAIL={json.dumps(SITE['support_email'])};window.SD_FREE={PR['free_shipping_over']};</script>"""
+<ul class="trust"><li>Secure payment on Stripe or PayPal. We never see your card number.</li><li>Free shipping on orders over ${PR['free_shipping_over']}.</li><li>Damaged or wrong item? Free replacement or refund. <a href="help/returns.html">How it works</a> · <a href="help/contact.html">Contact us</a></li></ul>
+</div></aside></div></div>
+<script>window.SD_CHECKOUT={json.dumps(CFG['checkout']['endpoint'])};window.SD_EMAIL={json.dumps(SITE['support_email'])};window.SD_FREE={PR['free_shipping_over']};window.SD_SHIP={json.dumps(CFG['checkout'].get('shipping_flat', 0))};window.SD_TAX={json.dumps(bool(CFG['checkout'].get('stripe_tax')))};</script>"""
     write("cart.html", page("Your cart | ShopDress", cart, "", "cart.html", noindex=True))
     for slug, (title, content) in HELP.items():
         write(f"help/{slug}.html", page(f"{title} | ShopDress", f'<div class="wrap help">{navbar("../", [("Help", "help/faq.html"), (title, None)] if slug != "faq" else [(title, None)])}<h1>{e(title)}</h1>{content}<p class="hint"><a href="faq.html">More answers in the FAQ</a> · <a href="contact.html">Contact us</a></p></div>', HELP_DESC.get(slug) or f"{title} for ShopDress, the US off-price clothing store for women, men and kids. Free US shipping over ${PR['free_shipping_over']}.", f"help/{slug}.html", 1))

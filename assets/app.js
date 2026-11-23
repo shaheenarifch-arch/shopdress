@@ -19,14 +19,36 @@
     if(hit)hit.qty++;else{p.qty=1;c.push(p)}save(c);toast('Added to cart ✓');
   });
   function money(n){return '$'+n.toFixed(2)}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  /* Expected arrival: ships in 1-3 business days, arrives in 5-10 (the promise on /help/shipping.html) */
+  function eta(){function add(n){var d=new Date();while(n>0){d.setDate(d.getDate()+1);if(d.getDay()%6)n--}return d}
+    try{var f=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric'});return f.format(add(5))+' to '+f.format(add(10))}catch(e){return 'in 5 to 10 business days'}}
+  /* Cart page: items with -/+ and Remove on the left; order summary (subtotal, shipping, total, free-shipping meter,
+     discount code, Checkout and PayPal) in a sticky card on the right, on top of the items on phones. */
   function renderCart(){
-    var box=document.getElementById('cart');if(!box)return;var c=load();
-    if(!c.length){box.innerHTML='<p>Your cart is empty. Find something you love:</p><p class="also"><a href="women/">Women</a> · <a href="men/">Men</a> · <a href="kids/">Kids</a> · <a href="shoes/">Shoes</a> · <a href="accessories/">Accessories</a> · <a href="clearance/">Clearance</a> · <a href="search/">Search</a></p>';return}
-    var sub=c.reduce(function(a,i){return a+i.price*i.qty},0);
-    box.innerHTML=c.map(function(i,k){return '<div class="cart-row"><img src="'+i.image+'" alt=""><div><b>'+i.name+'</b><div class="hint">Size: '+i.size+' · Color: '+i.color+'</div><button data-rm="'+k+'" aria-label="Remove '+i.name+'">Remove</button></div><input class="qty" type="number" min="1" value="'+i.qty+'" data-q="'+k+'" aria-label="Quantity of '+i.name+'" title="Change the number to update your cart"><b>'+money(i.price*i.qty)+'</b></div>'}).join('')+
-      '<div class="total">Subtotal: <b>'+money(sub)+'</b><div class="hint">'+(sub>=window.SD_FREE?'You get free shipping 🎉':'Add '+money(window.SD_FREE-sub)+' more for free shipping')+'</div></div><div class="code-box"><label for="sd-code">Discount code <a class="help" href="help/faq.html#codes">How to get one</a></label><input id="sd-code" placeholder="WELCOME-XXXXXX" autocomplete="off" autocapitalize="characters"><span class="hint">Enter your code here. It comes off on the payment page (card or PayPal). Not valid on Clearance items.</span></div><p class="hint" style="text-align:right">Wrong size or color? Remove it and add it again from the product page.</p><button class="btn" id="checkout" style="float:right">Checkout securely</button><div style="clear:both"></div><p class="hint" style="text-align:right">You pay on Stripe&#39;s secure page. We never see your card number. <a href="help/faq.html">Questions?</a></p><div id="co-msg" class="hint"></div>';
+    var box=document.getElementById('cart');if(!box)return;var c=load(),side=document.getElementById('cart-summary');
+    if(!c.length){if(side)side.hidden=true;box.innerHTML='<p>Your cart is empty. Find something you love:</p><p class="also"><a href="women/">Women</a> · <a href="men/">Men</a> · <a href="kids/">Kids</a> · <a href="shoes/">Shoes</a> · <a href="accessories/">Accessories</a> · <a href="clearance/">Clearance</a> · <a href="search/">Search</a></p>';paypal();return}
+    var sub=c.reduce(function(a,i){return a+i.price*i.qty},0),n=c.reduce(function(a,i){return a+i.qty},0);
+    var free=sub>=window.SD_FREE,ship=free?0:(+window.SD_SHIP||0),total=sub+ship;
+    box.innerHTML='<p class="eta-chip">Usually arrives '+eta()+'</p>'+c.map(function(i,k){return '<div class="cart-row"><img src="'+esc(i.image)+'" alt="" loading="lazy"><div><b>'+esc(i.name)+'</b><div class="hint">Size: '+esc(i.size)+' · Color: '+esc(i.color)+'</div>'+
+      '<span class="stepper"><button type="button" data-step="-1" data-k="'+k+'" aria-label="One fewer '+esc(i.name)+'">&minus;</button><span aria-live="polite">'+i.qty+'</span><button type="button" data-step="1" data-k="'+k+'" aria-label="One more '+esc(i.name)+'"'+(i.qty>=20?' disabled':'')+'>+</button></span>'+
+      '<button class="rm" data-rm="'+k+'" aria-label="Remove '+esc(i.name)+'">Remove</button></div><b>'+money(i.price*i.qty)+'</b></div>'}).join('')+
+      '<p class="hint">Wrong size or color? Remove it and add it again from the product page. <a href="help/size-guide.html">Size guide</a></p>';
+    if(side){
+      side.hidden=false;
+      document.getElementById('sum-rows').innerHTML='<dt>Subtotal ('+n+' item'+(n>1?'s':'')+')</dt><dd>'+money(sub)+'</dd><dt>Shipping</dt><dd>'+(ship?money(ship):'<span class="free">Free</span>')+'</dd>'+
+        '<dt>Sales tax</dt><dd>'+(window.SD_TAX?'Worked out at payment':'None added')+'</dd><dt class="grand">Total</dt><dd class="grand">'+money(total)+'</dd>';
+      var pct=Math.min(100,Math.round(sub/window.SD_FREE*100));
+      document.getElementById('ship-fill').style.width=pct+'%';
+      document.getElementById('ship-meter').className='ship-meter'+(free?' done':'');
+      document.getElementById('ship-msg').textContent=free?'You get free shipping.':'Add '+money(window.SD_FREE-sub)+' more for free shipping.';
+      var btn=document.getElementById('checkout');if(btn&&!btn.disabled)btn.textContent='Checkout securely · '+money(total);
+    }
     paypal();
   }
+  /* -/+ buttons in the cart (1 to 20 each; - at 1 removes the item) */
+  document.addEventListener('click',function(ev){var b=ev.target.closest('[data-step]');if(!b)return;var c=load(),i=c[+b.getAttribute('data-k')];if(!i)return;
+    i.qty+= +b.getAttribute('data-step');if(i.qty<1)c.splice(+b.getAttribute('data-k'),1);else i.qty=Math.min(20,i.qty);save(c);renderCart()});
   function cartItems(){return load().map(function(i){return {id:i.id,vid:i.vid||'',qty:i.qty,size:i.size,color:i.color}})}
   function code(){return ((document.getElementById('sd-code')||{}).value||'').trim()}
   /* PayPal button under "Checkout securely". Shown only when PayPal is set up (/api/paypal-config).
@@ -63,7 +85,7 @@
         ev.target.disabled=true;ev.target.textContent='Opening secure checkout…';
         fetch(window.SD_CHECKOUT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:items,code:code()})})
           .then(function(r){return r.json()}).then(function(d){if(d.url)location.href=d.url;else throw d})
-          .catch(function(d){ev.target.disabled=false;ev.target.textContent='Checkout';var m=document.getElementById('co-msg');if(d&&d.error){m.textContent=d.error}else{m.innerHTML='Checkout is busy. Please try again in a minute or <a href="help/contact.html">contact us</a>.'}});
+          .catch(function(d){ev.target.disabled=false;ev.target.textContent='Checkout securely';var m=document.getElementById('co-msg');if(d&&d.error){m.textContent=d.error}else{m.innerHTML='Checkout is busy. Please try again in a minute or <a href="help/contact.html">contact us</a>.'}});
       }else{
         var lines=load().map(function(i){return i.qty+' x '+i.name+' ('+i.size+', '+i.color+') '+money(i.price*i.qty)}).join('%0A');
         document.getElementById('co-msg').innerHTML='Online card checkout opens soon. In the meantime, <a href="mailto:'+window.SD_EMAIL+'?subject=ShopDress%20order&body='+lines+'%0A%0AName:%0AShipping address:">email us your order</a> and we\'ll reply with a secure payment link.';
