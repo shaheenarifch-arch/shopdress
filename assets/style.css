@@ -144,3 +144,4 @@ select option:disabled{color:#9aa3b5}
 .sec-xmas{--sec:var(--red);--sec-soft:var(--red-soft)}.tag.tag-sale{background:var(--parrot)}
 .sale-note{background:var(--red-soft);border-left:4px solid var(--red);padding:8px 12px;border-radius:6px;font-size:14px}.sale-note a{font-weight:700;color:var(--red)}
 @media(max-width:760px){.salebar{font-size:12.5px;padding:6px 10px}}
+.chm-more{font-weight:700;color:var(--red);white-space:nowrap}
