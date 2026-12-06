@@ -139,3 +139,8 @@ select option:disabled{color:#9aa3b5}
 @media (max-width:900px){.cart-grid{grid-template-columns:minmax(0,1fr)}.cart-side{position:static;order:-1}
   .co-bar{position:sticky;bottom:0;background:#fff;margin:0 -20px;padding:10px 20px;border-top:1px solid var(--line);z-index:5}}
 @media (max-width:760px){.cart-row{grid-template-columns:64px minmax(0,1fr) auto}.cart-row img{width:64px;height:64px}.cart-row>b{grid-column:auto}}
+/* Holiday sale (data/config.json -> promo): sale bar on every page, home row, Sale tag, product page note */
+.salebar{background:var(--red);color:#fff;text-align:center;font-size:14px;padding:7px 10px}.salebar a{color:#fff;font-weight:700}.salebar[hidden],.sec-xmas[hidden]{display:none}
+.sec-xmas{--sec:var(--red);--sec-soft:var(--red-soft)}.tag.tag-sale{background:var(--parrot)}
+.sale-note{background:var(--red-soft);border-left:4px solid var(--red);padding:8px 12px;border-radius:6px;font-size:14px}.sale-note a{font-weight:700;color:var(--red)}
+@media(max-width:760px){.salebar{font-size:12.5px;padding:6px 10px}}

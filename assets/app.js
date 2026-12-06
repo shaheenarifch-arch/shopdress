@@ -267,3 +267,11 @@
   if(sz)sz.addEventListener('change',show);
   show();
 })();
+/* Holiday sale (data/config.json -> promo): hide the sale bar and home row on the end date, and the "order by" Christmas
+   delivery note after its day, even if the site hasn't been rebuilt yet. Dates are midnight US Eastern. */
+(function(){
+  function past(iso){return iso&&Date.now()>=Date.parse(iso+'T00:00:00-05:00')}
+  [].forEach.call(document.querySelectorAll('[data-late-from]'),function(el){if(past(el.getAttribute('data-late-from')))el.hidden=true});
+  var bar=document.querySelector('[data-promo-end]');
+  if(bar&&past(bar.getAttribute('data-promo-end'))){bar.hidden=true;var s=document.querySelector('.sec-xmas');if(s)s.hidden=true}
+})();

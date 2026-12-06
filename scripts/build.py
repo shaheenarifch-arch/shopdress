@@ -46,6 +46,7 @@ SITE = CFG["site"]
 import hashlib
 ASSET_V = hashlib.md5(b"".join(open(os.path.join(ROOT, "assets", n), "rb").read() for n in ("style.css", "app.js"))).hexdigest()[:8]
 PR = CFG["pricing"]
+PAYPAL = bool(CFG["checkout"].get("paypal"))  # PayPal set up in Cloudflare? Until then nothing promises a PayPal button
 CLR = CFG.get("clearance", {})
 SEASON_HERO = ""  # live season's hero photo, used as the default social sharing image (set in build())
 SHIP = {"@type": "OfferShippingDetails", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"},
@@ -104,15 +105,62 @@ def variant_options(p, clearance=False):
     """The product's real CJ variants as the product page and checkout use them:
     [{vid, color, size, price, was, image}], sorted by color then size. Empty list = no variant data yet."""
     out = []
+    reduced = clearance or on_promo(p)
     for v in VARIANTS.get(p["id"], []):
-        now = clearance_price(p, v["cost"]) if clearance else price_of(p, cost=v["cost"])
-        was = price_of(p, cost=v["cost"]) if clearance else 0
-        # crossed-out "was" price only when the clearance price is really lower (after .99 rounding they can match)
+        now = now_price(p, clearance, v["cost"])
+        was = price_of(p, cost=v["cost"]) if reduced else 0
+        # crossed-out "was" price only when the clearance/sale price is really lower (after .99 rounding they can match)
         out.append({"vid": v["vid"], "color": v.get("color", ""), "size": v.get("size", ""), "price": now,
                     "was": was if was > now else 0, "image": v.get("image") or ""})
     colors = list(dict.fromkeys(o["color"] for o in out))
     rank = lambda z: (SIZE_ORDER.index(z.upper()) if z.upper() in SIZE_ORDER else 99, z)
     return sorted(out, key=lambda o: (colors.index(o["color"]), rank(o["size"])))
+
+
+# ---------- holiday sale (data/config.json -> promo) ----------
+PROMO_CFG = CFG.get("promo") or {}
+PROMO = set()  # ids on sale today; filled in build() only while the sale runs (starts <= today < ends)
+
+
+def promo_live(today):
+    if not PROMO_CFG.get("ids"):
+        return False
+    return dt.date.fromisoformat(PROMO_CFG.get("starts", "2000-01-01")) <= today < dt.date.fromisoformat(PROMO_CFG["ends"])
+
+
+def on_promo(p, clearance=False):
+    """On the holiday sale: listed in promo ids, sale running, and not a Clearance item (Clearance keeps its own price)."""
+    return not clearance and p["id"] not in PICKS and p["id"] in PROMO
+
+
+def nice_date(iso, weekday=False):
+    d = dt.date.fromisoformat(iso)
+    return (d.strftime("%a, ") if weekday else "") + d.strftime("%b ") + str(d.day)
+
+
+def sale_end_label():
+    """Last day of the sale, e.g. "Dec 31" (config "ends" is the first day it's off)."""
+    return nice_date((dt.date.fromisoformat(PROMO_CFG["ends"]) - dt.timedelta(days=1)).isoformat())
+
+
+def sale_bar(up):
+    """Sale strip above the top bar on every page while the sale runs. assets/app.js hides it (and the Christmas
+    delivery note) on the end date even if the site hasn't been rebuilt yet."""
+    if not PROMO:
+        return ""
+    late = (dt.date.fromisoformat(PROMO_CFG["ship_by"]) + dt.timedelta(days=1)).isoformat() if PROMO_CFG.get("ship_by") else ""
+    ship = (f'<span class="tb-x" data-late-from="{late}"> · Order by {nice_date(PROMO_CFG["ship_by"], True)} for Christmas delivery</span>' if late else "")
+    return (f'<div class="salebar" data-promo-end="{e(PROMO_CFG["ends"])}">{e(PROMO_CFG.get("emoji", ""))} <b>{e(PROMO_CFG["name"])}</b>: '
+            f'{len(PROMO)} gift picks marked down until {sale_end_label()}{ship} · <a href="{up}{e(PROMO_CFG["slug"])}/">Shop the sale</a></div>')
+
+
+def now_price(p, clearance=False, cost=None):
+    """What the shopper pays today: Clearance price, holiday sale price, or the regular price."""
+    if clearance or p["id"] in PICKS:
+        return clearance_price(p, cost)
+    if p["id"] in PROMO:
+        return price_of(p, PROMO_CFG.get("markup", PR["markup"]), cost)
+    return price_of(p, cost=cost)
 
 
 def pick_clearance(live_items):
@@ -336,7 +384,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <link rel="stylesheet" href="{up}assets/style.css?v={ASSET_V}">
 </head><body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="topbar">Free US shipping on orders over ${PR['free_shipping_over']}<span class="tb-x"> · Damaged or wrong? Free replacement</span> · <a href="{up}help/shipping.html">Shipping help</a></div>
+{sale_bar(up)}<div class="topbar">Free US shipping on orders over ${PR['free_shipping_over']}<span class="tb-x"> · Damaged or wrong? Free replacement</span> · <a href="{up}help/shipping.html">Shipping help</a></div>
 <header class="hdr"><div class="wrap hdr-in">
 <a class="logo" href="{up}index.html" aria-label="ShopDress home"><span class="mark" aria-hidden="true"><svg viewBox="8 4 48 56" width="20" height="22"><path fill="#fff" d="M25 7h3.6l2.2 8.4h2.4L35.4 7H39l-2 12.6c2.6 1.7 3.6 4.2 2.8 6.9L51 53.5c-12.2 4.6-25.8 4.6-38 0l11.2-27c-.8-2.7.2-5.2 2.8-6.9z"/><path fill="#e63946" d="M24.6 25.2h14.8l1.1 3.6H23.5z"/></svg></span><span>Shop<b>Dress</b></span></a>
 <nav class="nav" aria-label="Departments">{nav}<a class="clr" href="{up}clearance/">Clearance</a></nav>
@@ -354,7 +402,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}</div>
 <div><h4>Deals</h4><a href="{up}clearance/">Clearance</a>{''.join(f'<a href="{up}under-{n}/">Under ${n}</a>' for n in BANDS)}<a href="{up}women/#party-dresses">Party dresses</a></div>
 <div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a>{f'<a href="{up}blog/">Style blog</a>' if HAS_BLOG else ''}<a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
-</div><div class="wrap ftr-bottom"><p class="copy">© {dt.date.today().year} ShopDress · shopdress.us</p><p class="pay" aria-label="Ways to pay"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>PayPal</span><span>Apple Pay</span></p>{f'<p class="powered">Powered by <a href="{e(SITE["powered_by"]["url"])}" target="_blank" rel="noopener">{e(SITE["powered_by"]["name"])}</a></p>' if SITE.get("powered_by") else ''}</div></footer>
+</div><div class="wrap ftr-bottom"><p class="copy">© {dt.date.today().year} ShopDress · shopdress.us</p><p class="pay" aria-label="Ways to pay"><span>Visa</span><span>Mastercard</span><span>Amex</span>{"<span>PayPal</span>" if PAYPAL else ""}<span>Apple Pay</span></p>{f'<p class="powered">Powered by <a href="{e(SITE["powered_by"]["url"])}" target="_blank" rel="noopener">{e(SITE["powered_by"]["name"])}</a></p>' if SITE.get("powered_by") else ''}</div></footer>
 <script src="{up}assets/app.js?v={ASSET_V}"></script>
 </body></html>"""
 
@@ -362,13 +410,14 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 def card(p, up, clearance=False, hidden=False, tags_of=None):
     clearance = clearance or p["id"] in PICKS
     price = price_of(p)
-    now = clearance_price(p) if clearance else price
-    sale = clearance and now < price  # Clearance tag + crossed-out price only when it's really cheaper
+    now = now_price(p, clearance)
+    sale = now < price  # Clearance / sale tag + crossed-out price only when it's really cheaper
     was = f'<s>${price:.2f}</s> ' if sale else ""
+    label = "Clearance" if clearance else ('<span aria-hidden="true">🎄</span> Sale' if on_promo(p) else "")
     t = tags_of(p) if tags_of else p.get("for")
     tags = f' data-for="{" ".join(t)}"' if t else ""
     return f"""<a class="card{' more' if hidden else ''}"{tags} data-price="{now:.2f}" href="{up}p/{p['id']}.html">
-<div class="img">{img(p['image'], 600, f'alt="{e(p["name"])}" loading="lazy" width="300" height="400"')}{'<span class="tag">Clearance</span>' if sale else ''}</div>
+<div class="img">{img(p['image'], 600, f'alt="{e(p["name"])}" loading="lazy" width="300" height="400"')}{f'<span class="tag{" tag-sale" if not clearance else ""}">{label}</span>' if sale and label else ''}</div>
 <div class="nm">{e(p['name'])}</div><div class="pr">{was}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div></a>"""
 
 
@@ -523,7 +572,8 @@ def variant_picker(p, vopts):
 def product_page(p, clearance=False, related=()):
     clearance = clearance or p["id"] in PICKS
     price = price_of(p)
-    now = clearance_price(p) if clearance else price
+    now = now_price(p, clearance)
+    promo = on_promo(p, clearance) and now < price
     opts = "".join(f"<option>{e(s)}</option>" for s in sizes_for(p))
     vopts = variant_options(p, clearance)
     picker, first = "", None
@@ -544,6 +594,8 @@ def product_page(p, clearance=False, related=()):
                                            "value": 0 if now >= PR["free_shipping_over"] else CFG["checkout"].get("shipping_flat", 0)}),
                    "hasMerchantReturnPolicy": RETURNS},
     }
+    if promo:  # sale price is valid until the day before the sale ends (Google shows the date)
+        ld["offers"]["priceValidUntil"] = (dt.date.fromisoformat(PROMO_CFG["ends"]) - dt.timedelta(days=1)).isoformat()
     if p.get("cat"):
         ld["category"] = p["cat"]
     bc = crumbs_ld([("Home", ""), (dname, p["dept"] + "/"), (p["name"], f"p/{p['id']}.html")])
@@ -555,8 +607,9 @@ def product_page(p, clearance=False, related=()):
 <div class="pd-info">
 <h1>{e(p['name'])}</h1>
 {(f'<div class="pd-price" data-pd-price>' + (f'<s>${first["was"]:.2f}</s> ' if first["was"] else '') + f'<b>${first["price"]:.2f}</b></div>') if first else
- (f'<div class="pd-price">' + (f'<s>${price:.2f}</s> ' if clearance and now < price else '') + ('From ' if has_range(p) else '') + f'<b>${now:.2f}</b></div>'
+ (f'<div class="pd-price">' + (f'<s>${price:.2f}</s> ' if now < price else '') + ('From ' if has_range(p) else '') + f'<b>${now:.2f}</b></div>'
   + ('<p class="hint">Price depends on the size and color you pick. You&#39;ll see the exact price at checkout before you pay.</p>' if has_range(p) else ''))}
+{f'<p class="sale-note"><a href="../{e(PROMO_CFG.get("slug", "christmas-sale"))}/">{e(PROMO_CFG.get("emoji", ""))} {e(PROMO_CFG.get("name", "Sale"))}</a> price until {sale_end_label()}. Welcome codes don&#39;t apply to sale items.</p>' if promo else ''}
 <p>{e(p['desc'])}</p>
 {picker}
 <label>Size <a class="help" href="../help/size-guide.html">Size guide</a>
@@ -575,7 +628,7 @@ def product_page(p, clearance=False, related=()):
 {f'<section><h2>More {e(dname.lower())} styles you may like</h2><div class="grid">{more}</div></section>' if more else ''}</div>
 <script type="application/ld+json">{json.dumps(ld)}</script>
 <script type="application/ld+json">{json.dumps(bc)}</script>"""
-    desc = (f"{p['desc'].rstrip('.')}. {'On clearance now' if clearance else 'Now'} {'from ' if has_range(p) else ''}${now:.2f} at ShopDress. "
+    desc = (f"{p['desc'].rstrip('.')}. {'On clearance now' if clearance else 'On sale now' if promo else 'Now'}{'from ' if has_range(p) else ''}${now:.2f} at ShopDress. "
             f"Free US shipping over ${PR['free_shipping_over']}.")
     title = f"{p['name']}{' – $%.2f' % now if len(p['name']) <= 32 else ''} | ShopDress"
     return page(title, body, desc, f"p/{p['id']}.html", depth=1, image=p["image"], og_type="product")
@@ -621,7 +674,7 @@ HELP = {
 <h3>Do you change your styles?</h3><p>Yes. We bring in a new season collection four times a year (Winter, Spring, Summer and Fall). Last season's styles move to <a href="../clearance/">Clearance</a> for a few weeks.</p>
 <h3>Can I return something?</h3><p>If your item arrives damaged or wrong, we replace or refund it free (send a photo within 7 days). Other sales are final, so please check the size guide first. See <a href="returns.html">Returns &amp; refunds</a>.</p>
 <h3>Is sales tax included?</h3><p>Any sales tax that applies is shown at checkout before you pay.</p>
-<h3 id="codes">How do I get a discount code?</h3><p>Sign up for our newsletter at the bottom of any page. We email you a one-use code for {CFG.get("newsletter", {}).get("welcome_percent", 10)}% off your first order. Type it in the <b>Discount code</b> box in your <a href="../cart.html">cart</a>. It works on regular-price items, not on Clearance items, which are already at our lowest prices.</p>"""),
+<h3 id="codes">How do I get a discount code?</h3><p>Sign up for our newsletter at the bottom of any page. We email you a one-use code for {CFG.get("newsletter", {}).get("welcome_percent", 10)}% off your first order. Type it in the <b>Discount code</b> box in your <a href="../cart.html">cart</a>. It works on regular-price items, not on Clearance or sale items, which are already at our lowest prices.</p>"""),
     "contact": ("Contact us", f"""
 <p>We answer every message within 1 business day.</p>
 <p>Email: <a href="mailto:{SITE['support_email']}">{SITE['support_email']}</a></p>
@@ -659,9 +712,14 @@ def build(today):
     picks = pick_clearance(live_items)
     PICKS.clear()
     PICKS.update(p["id"] for p in picks)
+    PROMO.clear()
+    if promo_live(today):  # holiday sale: listed live styles that aren't Clearance picks
+        live_ids = {p["id"] for p in live_items}
+        PROMO.update(i for i in PROMO_CFG["ids"] if i in live_ids and i not in PICKS)
+    promo_items = [p for p in live_items if p["id"] in PROMO]
     clr_items = picks + [p for p in PRODUCTS if clearance and p["packet"] == clearance["id"] and p["id"] not in PICKS]
     # shop by price: every live style selling below each band (Clearance price counts). Empty bands stay hidden.
-    sell = lambda p: clearance_price(p) if p["id"] in PICKS else price_of(p)
+    sell = lambda p: now_price(p)
     band_items = {n: [p for p in live_items if sell(p) < n] for n in CFG.get("price_bands", [])}
     BANDS[:] = [n for n, items in band_items.items() if items]
 
@@ -704,6 +762,7 @@ def build(today):
     seen_ids.update(p["id"] for p in party)
     seen_imgs.update(p["image"] for p in party)
     party += mixed([p for p in party_all if p not in party_picks], max(0, 8 - len(party)))
+    xmas = mixed(promo_items, HOME_CAROUSEL)
     trend = mixed([p for p in live_items if p["id"] not in PICKS], HOME_CAROUSEL)
     deals = mixed(band_items[BANDS[0]], HOME_CAROUSEL) if BANDS else []
     clr_home = mixed(clr_items, HOME_CAROUSEL)
@@ -738,6 +797,7 @@ def build(today):
 <p class="kicker">{live['emoji']} New {e(live['name'])} collection</p>
 <h1>{e(h1)}</h1><p><b>{e(live['headline'])}:</b> {e(answer if live.get("answer") else live['sub'] + " " + answer)}</p>
 <a class="btn" href="{'women/#party-dresses' if party_all else 'women/'}">{'Shop Party Dresses' if party_all else 'Shop Women'}</a> <a class="btn ghost" href="men/">Shop Men</a> <a class="btn ghost btn-dino" href="kids/"><svg viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><path fill="#e63946" d="M9.6 11.4l1.4-2.6 1.2 2.2zM13 10.2l1.6-2.5 1 2.4zM16.4 10.1l1.6-2.2.7 2.6z"/><path fill="currentColor" d="M1 17.5C5 16.5 6 11 13 10c4-.5 6 .5 7 1.5L22.5 5c.5-2 2-3 4-3h2c1.5 0 2.3 1 2.3 2s-.8 2-2.3 2h-2L24 14c-.4 2-1.5 3.3-3 3.8V22h-2.4v-3.8h-7V22H9.2v-4.4c-2.7-.2-5.2.2-8 1-.8.2-1-.8-.2-1.1z"/><circle cx="28.4" cy="3.6" r=".7" fill="#14213d"/></svg>Shop Kids</a></div></section>
+{f'<section class="wrap band-sec sec-xmas" id="{e(PROMO_CFG["slug"])}"><h2>{e(PROMO_CFG.get("emoji", ""))} {e(PROMO_CFG["name"])}: {len(promo_items)} gift picks</h2><p class="hint">Cozy gifts at lower prices until {sale_end_label()}. Sale prices are already shown, no code needed. {f'<span data-late-from="{(dt.date.fromisoformat(PROMO_CFG["ship_by"]) + dt.timedelta(days=1)).isoformat()}">Order by <b>{nice_date(PROMO_CFG["ship_by"], True)}</b> for the best chance of delivery before Christmas. </span>' if PROMO_CFG.get("ship_by") else ''}<a href="help/shipping.html">Shipping help</a></p>{carousel(xmas, "", "Christmas sale picks")}<p><a href="{e(PROMO_CFG["slug"])}/">See all {len(promo_items)} sale picks →</a></p></section>' if xmas else ''}
 {f'<section class="wrap"><h2>{e(live["name"])} Party Dresses</h2><p class="hint">Sequin, satin and velvet dresses for holiday parties and nights out. <a href="help/size-guide.html">Size guide</a></p>{grid(party, "")}<p><a href="women/#party-dresses">See all {len(party_all)} party dresses →</a></p></section>' if party else ''}
 <section class="wrap"><h2>Shop by department</h2><div class="car" data-car><button class="ar l" type="button" aria-label="Previous departments" hidden>‹</button><div class="tiles">{tiles}</div><button class="ar r" type="button" aria-label="Next departments">›</button></div></section>
 {('<section class="wrap"><h2>Shop by price</h2><div class="bands">' + "".join(f'<a class="band" href="under-{n}/"><small>Under</small><b>${n}</b><span>{len(band_items[n])} styles</span></a>' for n in BANDS) + '</div></section>') if BANDS else ''}
@@ -770,6 +830,20 @@ def build(today):
     cb = f'<div class="wrap">{navbar("../", [("Clearance", None)], ("Home", "index.html"))}<h1>Clearance</h1><p class="hint">Trending, designer-look styles at our lowest prices{", plus last season&#39;s " + e(clearance["name"]) + " styles at 25% off" if clearance else ""}. {len(clr_items)} styles · <a href="../help/size-guide.html">Size guide</a> · <a href="../help/faq.html">How Clearance works</a></p>' + clr_bar + tools(len(clr_items)) + (grid(clr_items, "../", True, clr_tab) if clr_items else '<p class="hint">No clearance right now. When a new season starts, last season\'s styles land here at 25% off for 4 weeks. <a href="../help/faq.html">How seasons work</a></p>') + "</div>"
     write("clearance/index.html", page("Clearance Sale: Family Clothing Deals | ShopDress", cb, f"Shop {len(clr_items)} trending, designer-look clothing styles at ShopDress's lowest prices. Clearance deals for women, men and kids with free US shipping over ${PR['free_shipping_over']}.", "clearance/", 1, image=clr_items[0]["image"] if clr_items else ""))
 
+    # holiday sale page: /christmas-sale/ (only while the sale runs; data/config.json -> promo)
+    if PROMO:
+        slug, sname = PROMO_CFG["slug"], PROMO_CFG["name"]
+        ship = (f' Order by <b>{nice_date(PROMO_CFG["ship_by"], True)}</b> for the best chance of delivery before Christmas.' if PROMO_CFG.get("ship_by") else "")
+        sb_ = (f'<script type="application/ld+json">{json.dumps(crumbs_ld([("Home", ""), (sname, slug + "/")]))}</script>'
+               f'<div class="wrap">{navbar("../", [(sname, None)], ("Home", "index.html"))}<h1>{e(PROMO_CFG.get("emoji", ""))} {e(sname)}: Gift Picks for the Whole Family</h1>'
+               f'<p class="hint">{len(promo_items)} cozy gift styles marked down until {sale_end_label()}. Sale prices are already shown, no code needed.'
+               f'<span data-late-from="{(dt.date.fromisoformat(PROMO_CFG["ship_by"]) + dt.timedelta(days=1)).isoformat() if PROMO_CFG.get("ship_by") else ""}">{ship}</span> '
+               f'<a href="../help/shipping.html">Shipping help</a> · <a href="../help/size-guide.html">Size guide</a></p>{tools(len(promo_items))}{grid(promo_items, "../")}</div>')
+        low = min(now_price(p) for p in promo_items)
+        write(f"{slug}/index.html", page(f"{sname}: Gift Picks from ${low:.2f} | ShopDress", sb_,
+              f"Shop the ShopDress {sname}: {len(promo_items)} cozy gift styles for women, men and kids from ${low:.2f}, until {sale_end_label()}. Free US shipping over ${PR['free_shipping_over']}.",
+              f"{slug}/", 1, image=promo_items[0]["image"]))
+
     # shop-by-price pages: /under-10/ etc. Bands come from data/config.json -> price_bands
     for n in BANDS:
         items = band_items[n]
@@ -798,16 +872,16 @@ def build(today):
     # Cart: items on the left, a sticky order summary on the right (on top on phones), the main
     # Checkout button with the total, PayPal under it. Drawn by renderCart() in assets/app.js.
     cart = f"""<div class="wrap">{navbar("", [("Cart", None)], ("shopping", "index.html")).replace("Back to shopping", "Continue shopping")}<h1>Your cart</h1>
-<ol class="steps co-steps" aria-label="Checkout steps"><li class="on" aria-current="step"><b>1</b> Cart</li><li><b>2</b> Pay securely by card or PayPal</li><li><b>3</b> Tracking by email</li></ol>
+<ol class="steps co-steps" aria-label="Checkout steps"><li class="on" aria-current="step"><b>1</b> Cart</li><li><b>2</b> Pay securely by card{" or PayPal" if PAYPAL else ""}</li><li><b>3</b> Tracking by email</li></ol>
 <div class="cart-grid"><div class="cart-main"><div id="cart"></div></div>
 <aside class="cart-side" aria-label="Order summary"><div class="sum-card" id="cart-summary" hidden>
 <h2>Order summary</h2><dl class="sum-rows" id="sum-rows"></dl>
 <div class="ship-meter" id="ship-meter"><div class="ship-bar"><span id="ship-fill"></span></div><p id="ship-msg"></p></div>
-<div class="code-box"><label for="sd-code">Discount code <a class="help" href="help/faq.html#codes">How to get one</a></label><input id="sd-code" placeholder="WELCOME-XXXXXX" autocomplete="off" autocapitalize="characters"><span class="hint">It comes off on the payment page (card or PayPal). Not valid on Clearance items.</span></div>
+<div class="code-box"><label for="sd-code">Discount code <a class="help" href="help/faq.html#codes">How to get one</a></label><input id="sd-code" placeholder="WELCOME-XXXXXX" autocomplete="off" autocapitalize="characters"><span class="hint">It comes off on the payment page. Not valid on Clearance{" or sale" if PROMO else ""} items.</span></div>
 <div class="co-bar"><button class="btn" id="checkout" type="button">Checkout securely</button></div>
 <div id="co-msg" class="hint" role="status"></div>
 <div class="paypal-box" id="paypal-box" hidden><p class="or"><span>or pay with</span></p><div id="paypal-buttons"></div><p class="hint" id="pp-msg" role="status"></p></div>
-<ul class="trust"><li>Secure payment on Stripe or PayPal. We never see your card number.</li><li>Free shipping on orders over ${PR['free_shipping_over']}.</li><li>Damaged or wrong item? Free replacement or refund. <a href="help/returns.html">How it works</a> · <a href="help/contact.html">Contact us</a></li></ul>
+<ul class="trust"><li>Secure payment on Stripe{" or PayPal" if PAYPAL else ""}. We never see your card number.</li><li>Free shipping on orders over ${PR['free_shipping_over']}.</li><li>Damaged or wrong item? Free replacement or refund. <a href="help/returns.html">How it works</a> · <a href="help/contact.html">Contact us</a></li></ul>
 </div></aside></div></div>
 <script>window.SD_CHECKOUT={json.dumps(CFG['checkout']['endpoint'])};window.SD_EMAIL={json.dumps(SITE['support_email'])};window.SD_FREE={PR['free_shipping_over']};window.SD_SHIP={json.dumps(CFG['checkout'].get('shipping_flat', 0))};window.SD_TAX={json.dumps(bool(CFG['checkout'].get('stripe_tax')))};</script>"""
     write("cart.html", page("Your cart | ShopDress", cart, "", "cart.html", noindex=True))
@@ -826,8 +900,9 @@ def build(today):
                 continue
             seen.add(p["id"])
             c = clr or p["id"] in PICKS
-            idx.append({"i": p["id"], "n": p["name"], "d": dn[p["dept"]], "k": " ".join(p.get("for", ())),
-                        "p": clearance_price(p) if c else price_of(p), "w": price_of(p) if c and clearance_price(p) < price_of(p) else 0, "f": has_range(p), "m": cdn(p["image"])})
+            now = now_price(p, c)
+            idx.append({"i": p["id"], "n": p["name"], "d": dn[p["dept"]], "k": " ".join(p.get("for", ())) + (" sale christmas gift" if on_promo(p, c) else ""),
+                        "p": now, "w": price_of(p) if now < price_of(p) else 0, "f": has_range(p), "m": cdn(p["image"])})
     write("data/search.json", json.dumps(idx, separators=(",", ":")))
     sb = f"""<div class="wrap">{navbar("../", [("Search", None)], ("Home", "index.html"))}<h1>Search</h1>
 <form class="bigsearch" role="search" data-search><label for="sq">What are you looking for?</label>
@@ -840,21 +915,25 @@ def build(today):
 
     # checkout price list: functions/api/checkout.js charges these, never the browser's numbers
     def sold_at(p, clr):
-        price = price_of(p)
-        return clearance_price(p) if clr or p["id"] in PICKS else price
+        return now_price(p, clr)
     co = CFG["checkout"]
     prices = {"updated": today.isoformat(),
               "checkout": {"free_shipping_over": PR["free_shipping_over"], "shipping_flat": co.get("shipping_flat", 0),
                            "stripe_tax": bool(co.get("stripe_tax")),
-                           "welcome_percent": CFG.get("newsletter", {}).get("welcome_percent", 0)},
+                           "welcome_percent": CFG.get("newsletter", {}).get("welcome_percent", 0),
+                           "sale_ends": PROMO_CFG["ends"] if PROMO else ""},
               "items": {}}
     for clr, group in ((False, live_items), (True, clr_items)):
         for p in group:
             prices["items"][p["id"]] = {"name": p["name"], "price": sold_at(p, clr), "image": p["image"],
                                         "cj_id": p.get("cj_id", ""), "from": has_range(p), "clearance": clr or p["id"] in PICKS}
+            sale = on_promo(p, clr)
+            if sale:  # holiday sale: lib/pricing.js charges "regular" again from checkout.sale_ends, rebuilt or not
+                prices["items"][p["id"]].update(sale=True, regular=price_of(p))
             vopts = variant_options(p, clr or p["id"] in PICKS)
             if vopts:  # exact CJ variant prices: lib/pricing.js charges these when the cart has a vid
-                prices["items"][p["id"]]["variants"] = {o["vid"]: {"price": o["price"], "color": o["color"], "size": o["size"], "image": o["image"]} for o in vopts}
+                prices["items"][p["id"]]["variants"] = {o["vid"]: dict({"price": o["price"], "color": o["color"], "size": o["size"], "image": o["image"]},
+                                                                      **({"regular": o["was"] or o["price"]} if sale else {})) for o in vopts}
     write("data/prices.json", json.dumps(prices, indent=1))
 
     # order confirmation (Stripe sends buyers here after they pay)
@@ -869,7 +948,7 @@ def build(today):
     # embed feed (used by embed/carousel.js on blogs and other sites)
     feed = {"season": live["name"], "headline": live["headline"], "updated": today.isoformat(),
             "shop_url": SITE["domain"] + "/",
-            "items": [{"id": p["id"], "name": p["name"], "dept": p["dept"], "price": price_of(p), "from": has_range(p), "image": p["image"],
+            "items": [{"id": p["id"], "name": p["name"], "dept": p["dept"], "price": now_price(p), "from": has_range(p), "image": p["image"],
                        "url": f"{SITE['domain']}/p/{p['id']}.html"} for p in live_items[:30]]}
     write("embed/feed.json", json.dumps(feed, indent=1))
 
@@ -880,7 +959,7 @@ def build(today):
         write("blog/index.html", page("Style Blog: Fashion Tips & Deals | ShopDress",
               f'<div class="wrap help"><h1>ShopDress Style Blog</h1><p class="hint">Outfit ideas, size help and deal guides from the ShopDress team.</p><ul class="posts">{lis}</ul></div>',
               "Outfit ideas, sizing help and off-price fashion guides for women, men and kids from the ShopDress team.", "blog/", 1))
-    urls = ["", "clearance/"] + [d["id"] + "/" for d in DEPTS] + [f"under-{n}/" for n in BANDS] + list(dict.fromkeys(f"p/{p['id']}.html" for p in live_items + clr_items)) + [f"help/{s}.html" for s in HELP]
+    urls = ["", "clearance/"] + ([PROMO_CFG["slug"] + "/"] if PROMO else []) + [d["id"] + "/" for d in DEPTS] + [f"under-{n}/" for n in BANDS] + list(dict.fromkeys(f"p/{p['id']}.html" for p in live_items + clr_items)) + [f"help/{s}.html" for s in HELP]
     urls = list(dict.fromkeys(urls + (["blog/"] if posts else []) + [u for u, _ in posts] + atlas_sitemap_urls()))
     # sitemap: lastmod = build date, so Google and Bing re-crawl after each season change
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE['domain']}/{clean_url(u)}</loc><lastmod>{today.isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
@@ -891,7 +970,7 @@ def build(today):
                         f"Sitemap: {SITE['domain']}/sitemap.xml\n")
     # llms.txt: plain-language store summary for AI assistants (AEO). Format: https://llmstxt.org
     def line(p, clr=False):
-        price = clearance_price(p) if clr or p["id"] in PICKS else price_of(p)
+        price = now_price(p, clr)
         return f"- [{p['name']}]({SITE['domain']}/p/{p['id']}.html): {'from ' if has_range(p) else ''}${price:.2f}" + (" (clearance)" if clr else "")
     llms = [f"# {SITE['name']}", "", f"> {answer}", "",
             f"ShopDress ({SITE['domain']}) is a US online off-price clothing store for women, men and kids. "
