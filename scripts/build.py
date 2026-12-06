@@ -319,7 +319,8 @@ def chambelli_strip(path):
             f'data-placement="article-footer" hidden><h2>Shop <span>Chambelli</span> picks</h2>'
             f'<div class="car" data-car><button class="ar l" type="button" aria-label="Previous Chambelli picks" hidden>‹</button>'
             f'<div class="tiles"></div><button class="ar r" type="button" aria-label="Next Chambelli picks">›</button></div>'
-            f'<p class="amz-note">Sold and shipped by the Chambelli store, our partner shop. Prices in US dollars. Each item opens on the Chambelli store page.</p></section>')
+            f'<p class="amz-note">Sold and shipped by <a href="https://chambelli.com/us/?utm_source=shopdress&amp;utm_medium=picks" target="_blank" rel="noopener"><b>chambelli.com</b></a>, our partner shop. Prices in US dollars. Each item opens on the Chambelli store page. '
+            f'<a class="chm-more" href="https://chambelli.com/us/?utm_source=shopdress&amp;utm_medium=picks" target="_blank" rel="noopener">Shop more at chambelli.com →</a></p></section>')
 
 
 def clean_url(path):
