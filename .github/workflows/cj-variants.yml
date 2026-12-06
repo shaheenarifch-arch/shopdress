@@ -32,4 +32,6 @@ jobs:
           git config user.name "shopdress-bot"
           git config user.email "info@shopdress.us"
           git commit -m "CJ colors and sizes update"
+          # main may have moved while CJ was being read (16 min): take the new commits first, then push
+          git pull --rebase origin "${GITHUB_REF_NAME}"
           git push
