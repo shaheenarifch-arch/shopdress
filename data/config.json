@@ -118,6 +118,19 @@
     "shipping_flat": 5.99,
     "_shipping_help": "Shipping charged at checkout when the order is under pricing.free_shipping_over. Set to 0 for free shipping on every order.",
     "stripe_tax": false,
-    "_tax_help": "true = Stripe Tax works out US sales tax at checkout. Turn on Stripe Tax first (https://dashboard.stripe.com/tax) or checkout will fail."
+    "_tax_help": "true = Stripe Tax works out US sales tax at checkout. Turn on Stripe Tax first (https://dashboard.stripe.com/tax) or checkout will fail.",
+    "paypal": false,
+    "_paypal_help": "true once PayPal is set up in Cloudflare (PAYPAL_CLIENT_ID + PAYPAL_SECRET, see README > PayPal). Until then the cart, footer and trust lines don't mention PayPal, so shoppers aren't promised a button that isn't there."
+  },
+  "promo": {
+    "_help": "Holiday sale on hand-picked gift styles. From starts until ends (ends = the first day it is OFF) the ids below sell at (CJ cost + delivery + tax) x (1 + markup) instead of the normal markup, with the regular price crossed out. While it runs: a sale bar on every page, a home page row and the /christmas-sale/ page. Welcome codes don't apply to sale items. Checkout stops charging sale prices on ends even if the site hasn't been rebuilt yet. ship_by = last order day for the best chance of delivery before Christmas (the 10-business-day estimate). To end early, move ends or empty ids.",
+    "name": "Christmas Sale",
+    "slug": "christmas-sale",
+    "emoji": "🎄",
+    "starts": "2026-12-06",
+    "ends": "2027-01-01",
+    "markup": 0.15,
+    "ship_by": "2026-12-10",
+    "ids": ["sd-72a1950c", "sd-9e14a8f0", "sd-58708992", "sd-cb53dd17", "sd-6385aa7f", "sd-71807744", "sd-e4ba0dd5", "sd-5e57faf7", "sd-88de2284", "sd-22196992", "sd-e783987b", "sd-92137472", "sd-41621900", "sd-f44f740f", "sd-abed9b49", "sd-55575554", "sd-92010240", "sd-56544000", "sd-41629700", "sd-98463488", "sd-c6d1a436", "sd-57073408", "sd-a7adb849", "sd-8bc70f71", "sd-63436802", "sd-daa93349", "sd-e13690f8", "sd-14996480", "sd-65663234", "sd-94ecfc93", "sd-96253696", "sd-36526848", "sd-2e5af6a5", "sd-fea15137", "sd-51621500", "sd-8dc2672b", "sd-0fde16c1", "sd-2d510aca", "sd-71626300", "sd-136cb152", "sd-b9876fe8", "sd-c82ba679", "sd-4007a39a", "sd-5bfd06fc", "sd-8d475284", "sd-45718b83", "sd-67185664", "sd-6723c87f", "sd-a77ac12d", "sd-e0d7f6ae"]
   }
 }

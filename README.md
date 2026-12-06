@@ -150,6 +150,7 @@ Stripe can't take PayPal for US businesses, so the cart has its own **PayPal** b
 1. [PayPal Developer → Apps & Credentials](https://developer.paypal.com/dashboard/applications/sandbox) → **Create App** (Merchant). Copy the **Client ID** and **Secret**.
 2. Cloudflare → Workers & Pages → **shopdress** → Settings → **Variables and Secrets**: add `PAYPAL_CLIENT_ID`, `PAYPAL_SECRET` (type: Secret) and `PAYPAL_ENV` = `sandbox`. Redeploy.
 3. Test with a [sandbox buyer account](https://developer.paypal.com/dashboard/accounts). When it works, switch to the **Live** tab in PayPal Developer, copy the live Client ID and Secret into Cloudflare and set `PAYPAL_ENV` = `live`.
+4. In `data/config.json` → `checkout`, set `"paypal": true`. Until then the cart, trust lines and footer don't mention PayPal, so shoppers aren't promised a button that isn't there.
 
 If a PayPal order can't reach Chambelli, the Cloudflare log says "PAYPAL ORDER NOT SENT TO CHAMBELLI" and the order is still in [PayPal → Activity](https://www.paypal.com/myaccount/activities/). Help: [PayPal Checkout](https://developer.paypal.com/docs/checkout/standard/integrate/) · [Orders API](https://developer.paypal.com/docs/api/orders/v2/)
 
@@ -166,6 +167,15 @@ Product pages show **real color swatches** (CJ's photo of each color), only the 
 | Swatches, sizes, prices | `scripts/build.py` (`variant_options`, `variant_picker`) + `assets/app.js` (picker) |
 
 Setup: copy your API key from CJ → My CJ → Authorization → API, add it to this repo as the secret **`CJ_API_KEY`** (Settings → Secrets and variables → Actions), then Actions → **CJ colors and sizes** → Run workflow with **all** ticked (about 16 minutes). Products without variant data yet keep the plain Size list and "As pictured" color, and their orders are flagged `needs_variant_check`. Help: [CJ product API](https://developers.cjdropshipping.com/en/api/api2/api/product.html)
+
+## Holiday sale (Christmas Sale)
+`data/config.json` → `promo` puts hand-picked styles on sale between `starts` and `ends` (`ends` is the first day it's off):
+- Sale price = (CJ cost + delivery + tax) × (1 + `markup`), with the regular price crossed out and a green **🎄 Sale** tag. Clearance picks keep their own price.
+- While it runs: a red sale bar on every page, a home page row under the hero, and [/christmas-sale/](https://shopdress.us/christmas-sale/) (in the sitemap). Product pages show the sale note and `priceValidUntil` for Google.
+- `ship_by`: the last order day for the best chance of delivery before Christmas (the 10-business-day estimate). The note hides itself the day after.
+- Welcome codes don't apply to sale items (same as Clearance).
+- **Ends on time without a rebuild:** on `ends` the sale bar and home row hide in the browser, and checkout (`lib/pricing.js`) charges regular prices. A rebuild then removes the sale from every page; set up the `CF_PAGES_DEPLOY_HOOK` secret (see Deploy) so the daily rebuild does it.
+- Change picks: edit `promo.ids`. End early: move `ends` or empty `ids`.
 
 ## Footer, contact and returns
 - **Footer** (`page()` in `scripts/build.py`): brand + contact + social icons, Help, Shop, Deals, Company, then ways to pay and "Powered by GetServices.ai". Settings in `data/config.json` → `site`: `phone`, `address` (hidden while empty), `social` (icons in order), `powered_by`.
