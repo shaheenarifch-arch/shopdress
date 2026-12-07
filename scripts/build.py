@@ -110,11 +110,108 @@ def variant_options(p, clearance=False):
         now = now_price(p, clearance, v["cost"])
         was = price_of(p, cost=v["cost"]) if reduced else 0
         # crossed-out "was" price only when the clearance/sale price is really lower (after .99 rounding they can match)
-        out.append({"vid": v["vid"], "color": v.get("color", ""), "size": v.get("size", ""), "price": now,
-                    "was": was if was > now else 0, "image": v.get("image") or ""})
+        out.append({"vid": v["vid"], "color": v.get("color", ""), "size": us_size(p, v.get("size", "")), "price": now,
+                    "was": was if was > now else 0, "image": v.get("image") or "", "_raw": v.get("size", "")})
+    # two CJ sizes that turn into the same US size within one color: keep them apart by adding CJ's own label
+    seen = {}
+    for o in out:
+        seen.setdefault((o["color"], o["size"]), set()).add(o["_raw"])
+    for o in out:
+        if len(seen[(o["color"], o["size"])]) > 1:
+            o["size"] = f'{o["size"]} ({o["_raw"]})'
     colors = list(dict.fromkeys(o["color"] for o in out))
-    rank = lambda z: (SIZE_ORDER.index(z.upper()) if z.upper() in SIZE_ORDER else 99, z)
-    return sorted(out, key=lambda o: (colors.index(o["color"]), rank(o["size"])))
+    def rank(raw, z):
+        n = re.search(r"\d+(\.\d+)?", raw or "")
+        return (SIZE_ORDER.index(z.upper()) if z.upper() in SIZE_ORDER else 99, float(n.group()) if n else 0, z)
+    out.sort(key=lambda o: (colors.index(o["color"]), rank(o["_raw"], o["size"])))
+    for o in out:
+        del o["_raw"]
+    return out
+
+
+# ---------- US sizes ----------
+# CJ suppliers use Chinese/EU sizes (kids by height in cm, bras as "36to80BC", shoes in EU numbers).
+# us_size() turns them into the US size shown on the product page, cart, checkout and order emails.
+# The CJ order itself uses the variant id (vid), so the exact CJ size is still what gets ordered.
+# Help: README.md > "US sizes"
+KIDS_CM = {59: "0-3M", 66: "3-6M", 70: "6-9M", 73: "6-9M", 80: "12-18M", 90: "2T", 100: "3T", 110: "4T",
+           120: "5-6", 130: "7-8", 140: "10", 150: "12", 160: "14", 165: "16", 170: "16"}
+KIDS_SHOE_EU = {19: "4", 20: "4.5", 21: "5.5", 22: "6", 23: "7", 24: "7.5", 25: "8.5", 26: "9", 27: "10",
+                28: "11", 29: "11.5", 30: "12.5", 31: "13", 32: "1", 33: "2", 34: "2.5", 35: "3.5"}
+WOMEN_SHOE_EU = {34: "4", 35: "5", 36: "6", 37: "6.5", 38: "7.5", 39: "8", 40: "9", 41: "9.5", 42: "10.5",
+                 43: "11", 44: "12", 45: "12.5", 46: "13"}
+MEN_SHOE_EU = {35: "3.5", 36: "4", 37: "4.5", 38: "5.5", 39: "6.5", 40: "7", 41: "8", 42: "8.5", 43: "9.5", 44: "10", 45: "11", 46: "12",
+               47: "12.5", 48: "13.5", 49: "14", 50: "15"}
+BRA_BAND_EU = {65: "30", 70: "32", 75: "34", 80: "36", 85: "38", 90: "40", 95: "42", 100: "44", 105: "46", 110: "48"}
+LETTER = {"XXXXL": "4XL", "XXXXXL": "5XL", "2LX": "2XL", "0XL": "XL", "1XL": "XL"}
+
+
+def _letter(s):
+    t = re.sub(r"^(SIZE|Y\d+)", "", s.upper().replace(" ", "")).rstrip(".")
+    t = LETTER.get(t, t)
+    return t if re.fullmatch(r"(\d{1,2})?X{0,3}[SML]|\d{0,2}XL|X{1,3}L|XXS|XS", t) else None
+
+
+def _shoe(p, nums):
+    name = p.get("name", "").lower()
+    men = re.search(r"\b(men|man|male)'?s?\b", name) and not re.search(r"women|ladies|girl", name)
+    women = re.search(r"women|ladies|girl", name)
+    # unisex shoes: EU 44 and up read on the men's scale, smaller on the women's; the label always says which
+    men = men or (not women and nums[0] >= 44)
+    table = MEN_SHOE_EU if men else WOMEN_SHOE_EU
+    us = [table.get(n) for n in nums]
+    if not all(us):
+        return None
+    label = us[0] if len(us) == 1 or us[0] == us[-1] else f"{us[0]}-{us[-1]}"
+    return f"US {'Men' if men else 'Women'} {label}"
+
+
+def us_size(p, raw):
+    s = (raw or "").strip()
+    if not s:
+        return s
+    dept = p.get("dept")
+    if dept == "accessories":
+        return s
+    m = re.search(r"\bUS\s?(\d+(\.\d+)?)", s, re.I)
+    if m:
+        return f"US {m.group(1)}"
+    t = _letter(s)
+    if t:
+        return t
+    low = s.lower().replace(" ", "")
+    if dept == "shoes":
+        nums = [int(n) for n in re.findall(r"\d{2}", re.sub(r"(\d{2})(\d{2})$", r"\1 \2", low.replace("2pcs", "")))]
+        if nums and all(33 <= n <= 50 for n in nums):
+            return _shoe(p, nums) or s
+        if re.fullmatch(r"\d{1,2}(\.\d)?", low):
+            return f"US {low}"
+        return s
+    if dept == "intimates":
+        m = re.fullmatch(r"(\d{2})(?:to|or)(\d{2,3})([a-z]*)", low)
+        if m:
+            cups = "/".join(m.group(3).upper())
+            return m.group(1) + cups
+        m = re.search(r"(?:size|code)(\d{2,3})$", low)
+        if m and int(m.group(1)) in BRA_BAND_EU:
+            return BRA_BAND_EU[int(m.group(1))]
+        return s
+    if dept == "kids":
+        m = re.fullmatch(r"(\d+)to(\d+)m", low)
+        if m:
+            return f"{m.group(1)}-{m.group(2)}M"
+        m = re.fullmatch(r"(\d)to(\d)", low)
+        if m:
+            return f"{m.group(1)}T-{m.group(2)}T"
+        m = re.fullmatch(r"(\d{2,3})(cm)?", low)
+        if m:
+            n = int(m.group(1))
+            if n in KIDS_CM:
+                return KIDS_CM[n]
+            if 19 <= n <= 35 and re.search(r"shoe|sneaker|boot|sandal", p.get("name", ""), re.I):
+                return f"US Toddler {KIDS_SHOE_EU.get(n, n)}" if n <= 31 else f"US Youth {KIDS_SHOE_EU.get(n, n)}"
+        return s
+    return s
 
 
 # ---------- holiday sale (data/config.json -> promo) ----------
