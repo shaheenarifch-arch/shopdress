@@ -597,6 +597,9 @@ def product_page(p, clearance=False, related=()):
     }
     if promo:  # sale price is valid until the day before the sale ends (Google shows the date)
         ld["offers"]["priceValidUntil"] = (dt.date.fromisoformat(PROMO_CFG["ends"]) - dt.timedelta(days=1)).isoformat()
+        # Google Merchant listings asks for validFrom alongside a dated sale price (Search Console: Missing field 'validFrom')
+        # Help: https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+        ld["offers"]["validFrom"] = PROMO_CFG["starts"]
     if p.get("cat"):
         ld["category"] = p["cat"]
     bc = crumbs_ld([("Home", ""), (dname, p["dept"] + "/"), (p["name"], f"p/{p['id']}.html")])
