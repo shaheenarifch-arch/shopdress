@@ -182,6 +182,22 @@ Setup: copy your API key from CJ → My CJ → Authorization → API, add it to 
 - **Returns policy:** damaged, faulty or wrong items are replaced or refunded free (photo within 7 days, nothing sent back); all other sales are final, because CJ doesn't take items back. Wording lives in `HELP["returns"]` and the `RETURNS` structured data in `scripts/build.py`.
 - **Home page carousels:** Trending now, Deals under $N and Clearance are swipeable rows of `HOME_CAROUSEL` (20) products with ← → arrows.
 
+## Shop Chambelli picks (cached feed)
+
+The Shop Chambelli picks section (home page and blog, above the footer) loads its products from a saved copy on shopdress.us, not from Chambelli on every visit. Chambelli's feed can take ~3 seconds on its first call after a quiet spell; the saved copy comes from Cloudflare's cache in a few milliseconds.
+
+| Part | File | What it does |
+|---|---|---|
+| Saver | [`scripts/chambelli_snapshot.py`](scripts/chambelli_snapshot.py) | Reads `chambelli.getservices.ai/v1/carousels/shopdress/article-footer` and writes `data/chambelli/article-footer.json` (only the fields the page draws) |
+| Schedule | [`.github/workflows/chambelli-snapshot.yml`](.github/workflows/chambelli-snapshot.yml) | Runs the saver every hour and commits only when the products changed, so Cloudflare Pages rebuilds only then |
+| Page | `assets/app.js` (Shop Chambelli picks) | Loads `/data/chambelli/<placement>.json` first; if it's missing, calls the live Chambelli feed as before |
+
+- **Products can be up to about an hour old.** To refresh now: Actions tab → "Chambelli picks snapshot" → Run workflow.
+- **If Chambelli is down,** the last good copy stays live. Clicks and analytics still go to Chambelli as before.
+- **Adding a new placement:** add its name to `PLACEMENTS` in `scripts/chambelli_snapshot.py`.
+
+Help: [GitHub Actions: run a workflow manually](https://docs.github.com/actions/managing-workflow-runs/manually-running-a-workflow) · [Cloudflare Pages headers](https://developers.cloudflare.com/pages/configuration/headers/)
+
 ## Still to connect
 - **CJ API key** (`CJ_API_KEY` repo secret): real colors, sizes and per-variant prices (see Colors and sizes). Real freight quotes and live stock are still to come; until then delivery uses the weight-class estimates.
 - **PayPal** (`PAYPAL_CLIENT_ID`, `PAYPAL_SECRET`, `PAYPAL_ENV` in Cloudflare): see PayPal.
