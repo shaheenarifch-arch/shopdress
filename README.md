@@ -168,6 +168,15 @@ Product pages show **real color swatches** (CJ's photo of each color), only the 
 
 Setup: copy your API key from CJ → My CJ → Authorization → API, add it to this repo as the secret **`CJ_API_KEY`** (Settings → Secrets and variables → Actions), then Actions → **CJ colors and sizes** → Run workflow with **all** ticked (about 16 minutes). Products without variant data yet keep the plain Size list and "As pictured" color, and their orders are flagged `needs_variant_check`. Help: [CJ product API](https://developers.cjdropshipping.com/en/api/api2/api/product.html)
 
+## US sizes
+CJ suppliers list Chinese/EU sizes. The build (`us_size()` in [`scripts/build.py`](scripts/build.py)) shows US sizes only, on the product page, cart, checkout and order emails:
+- **Kids:** height in cm → US (90 → 2T, 100 → 3T, 110 → 4T, 120 → 5-6, 130 → 7-8, 140 → 10 …); "6to12M" → 6-12M; EU kids' shoes → US Toddler.
+- **Bras:** "36to80BC" → 36B/C; "L Size 75" → 34.
+- **Shoes:** EU → US Women / US Men (picked from the product name; unisex EU 44+ uses the men's scale).
+- **Letters:** cleaned up (Xl → XL, XXXXL → 4XL).
+
+The CJ order still uses the exact CJ variant (vid), so the right item ships. Sizes the builder can't read stay as CJ wrote them. To change a conversion, edit the tables above `us_size()`. Help: [CJ size charts](https://cjdropshipping.com)
+
 ## Holiday sale (Christmas Sale)
 `data/config.json` → `promo` puts hand-picked styles on sale between `starts` and `ends` (`ends` is the first day it's off):
 - Sale price = (CJ cost + delivery + tax) × (1 + `markup`), with the regular price crossed out and a green **🎄 Sale** tag. Clearance picks keep their own price.
