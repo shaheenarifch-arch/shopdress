@@ -216,7 +216,11 @@
   function track(type,p){try{fetch(api+'/v1/analytics',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({websiteSlug:site,productId:p&&p.id,eventType:type,placement:place,position:p&&p.position,sessionId:sid})}).catch(function(){})}catch(e){}}
   function money(n,c){try{return new Intl.NumberFormat('en-US',{style:'currency',currency:c||'USD'}).format(n)}catch(e){return '$'+(+n).toFixed(2)}}
   function short(t){t=String(t||'');var w=t.split(/\s+/);return w.length>9?w.slice(0,9).join(' ')+'…':t}
-  fetch(api+'/v1/carousels/'+encodeURIComponent(site)+'/'+encodeURIComponent(place)).then(function(r){return r.ok?r.json():Promise.reject(r.status)}).then(function(d){
+  /* Saved copy first (/data/chambelli/<placement>.json, refreshed hourly by scripts/chambelli_snapshot.py, served from
+     Cloudflare's cache); the live Chambelli feed only if the saved copy is missing. Help: README.md > "Shop Chambelli picks" */
+  function get(u){return fetch(u).then(function(r){return r.ok?r.json():Promise.reject(r.status)})}
+  get('/data/chambelli/'+encodeURIComponent(place)+'.json').then(function(d){if(!d||!Array.isArray(d.products))throw 0;return d})
+    .catch(function(){return get(api+'/v1/carousels/'+encodeURIComponent(site)+'/'+encodeURIComponent(place))}).then(function(d){
     var list=(d&&d.products)||[];if(!list.length)return;
     var byId={};
     tiles.innerHTML=list.map(function(p){byId[p.id]=p;

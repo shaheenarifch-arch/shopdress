@@ -1,0 +1,29 @@
+# Saves the Shop Chambelli picks feed as data/chambelli/*.json every hour, so pages load it from shopdress.us
+# instead of calling chambelli.getservices.ai on each visit. Commits only when the products changed, which makes
+# Cloudflare Pages rebuild the site; no change = no commit = no rebuild. If Chambelli is down, the last good copy stays live.
+# Run it now: Actions tab > "Chambelli picks snapshot" > Run workflow.
+# Help: README.md > "Shop Chambelli picks (cached feed)"
+name: Chambelli picks snapshot
+on:
+  schedule: [{ cron: "23 * * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: chambelli-snapshot
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull the carousel feed from Chambelli
+        run: python3 scripts/chambelli_snapshot.py
+      - name: Commit data/chambelli
+        run: |
+          git add data/chambelli
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git config user.name "shopdress-bot"
+          git config user.email "info@shopdress.us"
+          git commit -m "Chambelli picks snapshot update"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

@@ -707,6 +707,9 @@ def build(today):
     shutil.copytree(os.path.join(ROOT, "embed"), os.path.join(OUT, "embed"))
     # static/ = files served as-is at the site root (e.g. Google Search Console verification)
     shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
+    # Shop Chambelli picks feed saved hourly by scripts/chambelli_snapshot.py, served as /data/chambelli/*.json
+    if os.path.isdir(os.path.join(ROOT, "data", "chambelli")):
+        shutil.copytree(os.path.join(ROOT, "data", "chambelli"), os.path.join(OUT, "data", "chambelli"), dirs_exist_ok=True)
     posts = atlas_files()
     scheduled, live, clearance = pick_packets(today)
     live_items = sorted([p for p in PRODUCTS if p["packet"] in (live["id"], "core")], key=lambda p: -p["cj_lists"])
