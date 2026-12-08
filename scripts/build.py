@@ -248,7 +248,7 @@ def sale_bar(up):
     late = (dt.date.fromisoformat(PROMO_CFG["ship_by"]) + dt.timedelta(days=1)).isoformat() if PROMO_CFG.get("ship_by") else ""
     ship = (f'<span class="tb-x" data-late-from="{late}"> · Order by {nice_date(PROMO_CFG["ship_by"], True)} for Christmas delivery</span>' if late else "")
     return (f'<div class="salebar" data-promo-end="{e(PROMO_CFG["ends"])}">{e(PROMO_CFG.get("emoji", ""))} <b>{e(PROMO_CFG["name"])}</b>: '
-            f'{len(PROMO)} gift picks marked down until {sale_end_label()}{ship} · <a href="{up}{e(PROMO_CFG["slug"])}/">Shop the sale</a></div>')
+            f'{len(PROMO)} gift picks marked down until {sale_end_label()}{ship}<span class="tb-x"> · Free US shipping over ${PR["free_shipping_over"]}</span> · <a href="{up}{e(PROMO_CFG["slug"])}/">Shop the sale</a></div>')
 
 
 def now_price(p, clearance=False, cost=None):
@@ -475,10 +475,12 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <meta property="og:title" content="{e(title)}"><meta property="og:site_name" content="ShopDress"><meta property="og:type" content="{og_type}">
 <meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canonical}">{f'<meta property="og:image" content="{e(image)}">' if image else ''}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14213d">
+<meta name="theme-color" content="#111111">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="{up}assets/icon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="{up}assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png"><link rel="manifest" href="{up}site.webmanifest">
 <link rel="preconnect" href="https://wsrv.nl" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="{up}assets/style.css?v={ASSET_V}">
 </head><body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -872,7 +874,10 @@ def build(today):
     clr_home = mixed(clr_items, HOME_CAROUSEL)
 
     def tile_img(dept):
-        p = next((p for p in live_items if p["dept"] == dept and p["image"] not in seen_imgs and p["id"] not in HOME_HIDE), None) \
+        words = CFG.get("home_tile_words", {}).get(dept, [])
+        p = next((p for w in words for p in live_items if p["dept"] == dept and w in p["name"].lower()
+                  and p["id"] not in HOME_HIDE), None) \
+            or next((p for p in live_items if p["dept"] == dept and p["image"] not in seen_imgs and p["id"] not in HOME_HIDE), None) \
             or next((p for p in live_items if p["dept"] == dept), None)
         if p:
             seen_imgs.add(p["image"])
@@ -890,7 +895,7 @@ def build(today):
     if hero.get("image"):
         hs = lambda w: f'{hero["image"]}?auto=format&amp;fit=crop&amp;w={w}&amp;q=82'
         hero_img = (f'<img class="hero-img" src="{hs(900)}" srcset="{hs(480)} 480w, {hs(900)} 900w, {hs(1400)} 1400w, {hs(2000)} 2000w" '
-                    f'sizes="(max-width:760px) 100vw, 50vw" alt="{e(hero.get("alt", ""))}" fetchpriority="high" decoding="async" width="900" height="1200">')
+                    f'sizes="100vw" alt="{e(hero.get("alt", ""))}" fetchpriority="high" decoding="async" width="900" height="1200">')
     # Organization + WebSite structured data: brand name, logo and contact for Google's knowledge panel
     org = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": SITE["domain"] + "/#org", "name": SITE["name"], "url": SITE["domain"] + "/",
@@ -898,11 +903,11 @@ def build(today):
          "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": SITE["support_email"], "areaServed": "US"}},
         {"@type": "WebSite", "name": SITE["name"], "url": SITE["domain"] + "/", "publisher": {"@id": SITE["domain"] + "/#org"}}]}
     body = f"""<section class="hero{' has-img' if hero_img else ''}">{hero_img}<div class="wrap hero-txt">
-<p class="kicker">{live['emoji']} New {e(live['name'])} collection</p>
-<h1>{e(h1)}</h1><p><b>{e(live['headline'])}:</b> {e(answer if live.get("answer") else live['sub'] + " " + answer)}</p>
-<a class="btn" href="{'women/#party-dresses' if party_all else 'women/'}">{'Shop Party Dresses' if party_all else 'Shop Women'}</a> <a class="btn ghost" href="men/">Shop Men</a> <a class="btn ghost btn-dino" href="kids/"><svg viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><path fill="#e63946" d="M9.6 11.4l1.4-2.6 1.2 2.2zM13 10.2l1.6-2.5 1 2.4zM16.4 10.1l1.6-2.2.7 2.6z"/><path fill="currentColor" d="M1 17.5C5 16.5 6 11 13 10c4-.5 6 .5 7 1.5L22.5 5c.5-2 2-3 4-3h2c1.5 0 2.3 1 2.3 2s-.8 2-2.3 2h-2L24 14c-.4 2-1.5 3.3-3 3.8V22h-2.4v-3.8h-7V22H9.2v-4.4c-2.7-.2-5.2.2-8 1-.8.2-1-.8-.2-1.1z"/><circle cx="28.4" cy="3.6" r=".7" fill="#14213d"/></svg>Shop Kids</a></div></section>
+<p class="kicker">New {e(live['name'])} collection</p>
+<h1>{e(live.get("display") or live['name'] + " style. Off-price.")}</h1><p class="hero-seo"><b>{e(h1)}.</b> {e(answer if live.get("answer") else live['sub'] + " " + answer)}</p>
+<a class="btn" href="women/">Shop Women</a> <a class="btn ghost" href="men/">Shop Men</a> <a class="btn ghost btn-dino" href="kids/"><svg viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><path fill="#e63946" d="M9.6 11.4l1.4-2.6 1.2 2.2zM13 10.2l1.6-2.5 1 2.4zM16.4 10.1l1.6-2.2.7 2.6z"/><path fill="currentColor" d="M1 17.5C5 16.5 6 11 13 10c4-.5 6 .5 7 1.5L22.5 5c.5-2 2-3 4-3h2c1.5 0 2.3 1 2.3 2s-.8 2-2.3 2h-2L24 14c-.4 2-1.5 3.3-3 3.8V22h-2.4v-3.8h-7V22H9.2v-4.4c-2.7-.2-5.2.2-8 1-.8.2-1-.8-.2-1.1z"/><circle cx="28.4" cy="3.6" r=".7" fill="#14213d"/></svg>Shop Kids</a></div></section>
 {f'<section class="wrap band-sec sec-xmas" id="{e(PROMO_CFG["slug"])}"><h2>{e(PROMO_CFG.get("emoji", ""))} {e(PROMO_CFG["name"])}: {len(promo_items)} gift picks</h2><p class="hint">Cozy gifts at lower prices until {sale_end_label()}. Sale prices are already shown, no code needed. {f'<span data-late-from="{(dt.date.fromisoformat(PROMO_CFG["ship_by"]) + dt.timedelta(days=1)).isoformat()}">Order by <b>{nice_date(PROMO_CFG["ship_by"], True)}</b> for the best chance of delivery before Christmas. </span>' if PROMO_CFG.get("ship_by") else ''}<a href="help/shipping.html">Shipping help</a></p>{carousel(xmas, "", "Christmas sale picks")}<p><a href="{e(PROMO_CFG["slug"])}/">See all {len(promo_items)} sale picks →</a></p></section>' if xmas else ''}
-{f'<section class="wrap"><h2>{e(live["name"])} Party Dresses</h2><p class="hint">Sequin, satin and velvet dresses for holiday parties and nights out. <a href="help/size-guide.html">Size guide</a></p>{grid(party, "")}<p><a href="women/#party-dresses">See all {len(party_all)} party dresses →</a></p></section>' if party else ''}
+{f'<section class="wrap band-sec sec-party"><h2>{e(live["name"])} Party Dresses</h2><p class="hint">Sequin, satin and velvet dresses for holiday parties and nights out. <a href="help/size-guide.html">Size guide</a></p>{grid(party, "")}<p><a href="women/#party-dresses">See all {len(party_all)} party dresses →</a></p></section>' if party else ''}
 <section class="wrap"><h2>Shop by department</h2><div class="car" data-car><button class="ar l" type="button" aria-label="Previous departments" hidden>‹</button><div class="tiles">{tiles}</div><button class="ar r" type="button" aria-label="Next departments">›</button></div></section>
 {('<section class="wrap"><h2>Shop by price</h2><div class="bands">' + "".join(f'<a class="band" href="under-{n}/"><small>Under</small><b>${n}</b><span>{len(band_items[n])} styles</span></a>' for n in BANDS) + '</div></section>') if BANDS else ''}
 <section class="wrap band-sec sec-trend"><h2>Trending now</h2>{carousel(trend, '', 'trending styles')}</section>
