@@ -210,3 +210,9 @@ Help: [GitHub Actions: run a workflow manually](https://docs.github.com/actions/
 ## Still to connect
 - **CJ API key** (`CJ_API_KEY` repo secret): real colors, sizes and per-variant prices (see Colors and sizes). Real freight quotes and live stock are still to come; until then delivery uses the weight-class estimates.
 - **PayPal** (`PAYPAL_CLIENT_ID`, `PAYPAL_SECRET`, `PAYPAL_ENV` in Cloudflare): see PayPal.
+
+## Classic style carousel
+The home page shows **Classic Dresses, Bags & Pearls**: 21 partner picks from Duffield Lane on real models (the same edit as Curated4Her and WomenStyle), placed above the newsletter box.
+- Edit products, copy or the "prices checked" date in [`data/duffield.json`](data/duffield.json); `scripts/build.py` → `duffield_strip()` renders it.
+- Links go through Rakuten (link ID `Lg3HrbhoGSk`, mid `53411`) with `u1=shopdress-duffield-N`, so ShopDress clicks show separately in reports.
+- Duffield Lane moved its programme to impact.com on Dec 9, 2026. The Rakuten links redirect for now; swap them for impact links once the terms are approved.
