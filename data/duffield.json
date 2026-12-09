@@ -1,0 +1,182 @@
+{
+ "_help": "Classic Dresses, Bags & Pearls (Duffield Lane, Rakuten mid 53411) shown on the home page. Edit items here; build.py -> duffield_strip(). Links get u1=shopdress-duffield-N so clicks report separately. Duffield Lane moved to impact.com on Dec 9, 2026; Rakuten links redirect until impact links are set.",
+ "link_id": "Lg3HrbhoGSk",
+ "mid": "53411",
+ "shop_all": "https%3A%2F%2Fduffieldlane.com%2F",
+ "eyebrow": "Edit 02 · Classic style",
+ "title": "Classic Dresses, Bags & Pearls",
+ "sub": "Easy dresses, matching sets, statement bags and pearl & gold jewelry — shown on real models.",
+ "fit": "Shop this if you want polished, comfortable pieces for holiday lunches, travel and work.",
+ "checked": "9 December 2026",
+ "items": [
+  {
+   "n": 21,
+   "name": "Della Top in Black Tile Eyelet",
+   "kind": "Top · matching set",
+   "price": "$198.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/DellaTopinBlackTileEyelet_fc4703fc-ac1d-4acd-8c46-aef6ff3722e0.jpg?v=1796074723&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fdella-top-in-black-tile-eyelet",
+   "badge": "New"
+  },
+  {
+   "n": 1,
+   "name": "Southern Marc Large Pearl Freshwater Baroque Pearl Necklace",
+   "kind": "Pearls & gold",
+   "price": "$168.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/pearlnecklace.png",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fsouthern-marc-large-pearl-freshwater-baroque-pearl-necklace"
+  },
+  {
+   "n": 2,
+   "name": "Soli & Sun Yellow & Cream Striped Bag with Gold Handle",
+   "kind": "Handbag",
+   "price": "$265.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/12_1aaeb8b6-4540-4c7e-8938-4c8c46cfa45d.png?v=1796086346&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fsoli-sun-yellow-cream-striped-bag-with-gold-handle"
+  },
+  {
+   "n": 3,
+   "name": "Soli & Sun Soft Pink Statement Clutch",
+   "kind": "Handbag",
+   "price": "$265.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/10_755e46f5-500b-48d0-86b3-51b1d5a6b2ca.png?v=1796086343&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fsoli-sun-soft-pink-statement-clutch"
+  },
+  {
+   "n": 4,
+   "name": "Soli & Sun Cream & Leather Rattan Pouch Crossbody",
+   "kind": "Handbag",
+   "price": "$225.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/15_4cd9a067-da62-4030-bc62-baee95f4d0ad.png?v=1796086341&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fsoli-sun-cream-leather-rattan-pouch-crossbody"
+  },
+  {
+   "n": 5,
+   "name": "Soli & Sun Black Leather & Rattan Pouch Crossbody",
+   "kind": "Handbag",
+   "price": "$225.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/17_d8079c77-f1f4-41dc-8b88-8408d5de4c48.png?v=1796086333&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fsoli-sun-black-leather-rattan-pouch-crossbody"
+  },
+  {
+   "n": 6,
+   "name": "Soli & Sun Large Yellow & Cream Striped Shopping Tote Scalloped Edge",
+   "kind": "Handbag",
+   "price": "$295.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/8_3629b249-b51f-4a5f-8203-75d0aa96ffbe.png?v=1796086331&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fsoli-sun-large-yellow-cream-striped-shopping-tote-scalloped-edge"
+  },
+  {
+   "n": 7,
+   "name": "The Sawyer Dress in Oxford Blue & Black Stripe",
+   "kind": "Dress",
+   "price": "$128.80",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/products/Sawyerdress_navyblackstripe_1.jpg?v=1697936526&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fthe-sawyer-dress-in-oxford-blue-black-stripe"
+  },
+  {
+   "n": 8,
+   "name": "The Georgia Button Down Dress in Black Oxford",
+   "kind": "Dress",
+   "price": "$119.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/3P1A0454.jpg?v=1727706128&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fthe-georgia-button-down-dress-in-black"
+  },
+  {
+   "n": 9,
+   "name": "Hyacinth Dress in Moss Green",
+   "kind": "Dress",
+   "price": "$132.30",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/HyacinthDressMossGreen1.jpg?v=1723040413&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fhyacinth-dress-in-moss-green"
+  },
+  {
+   "n": 10,
+   "name": "Carly Dress in Royal Navy",
+   "kind": "Dress",
+   "price": "$110.60",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/2C7A4796.jpg?v=1725633117&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fcarly-dress-in-royal-navy"
+  },
+  {
+   "n": 11,
+   "name": "SuperSoft Tabby Dress in Black & White Stripe",
+   "kind": "Dress",
+   "price": "$131.60",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/TabbyDressBlackandWhiteStripeSuperSoft2.jpg?v=1725555120&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fsupersoft-tabby-dress-in-black-white-stripe"
+  },
+  {
+   "n": 12,
+   "name": "Iris Dress in Chambray Oxford",
+   "kind": "Dress",
+   "price": "$121.80",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/IMG_2607_1.jpg?v=1722263637&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Firis-dress-in-chambray-oxford"
+  },
+  {
+   "n": 13,
+   "name": "Percy Popover in Navy & White Stripe",
+   "kind": "Top",
+   "price": "$188.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/PercyPopoverTopinNavy_WhiteStripe273.jpg?v=1796412322&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fpercy-popover-in-navy-stripe"
+  },
+  {
+   "n": 14,
+   "name": "Southern Marc Gigi Bracelet",
+   "kind": "Pearls & gold",
+   "price": "$68.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/GigiBracelet.jpg?v=1794002171&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fsouthern-marc-gigi-bracelet"
+  },
+  {
+   "n": 15,
+   "name": "Southern Marc Gigi Drop Earrings",
+   "kind": "Pearls & gold",
+   "price": "$88.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/GigiEarring2.png",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fsouthern-marc-gigi-drop-earrings"
+  },
+  {
+   "n": 16,
+   "name": "Arden Top in Maroon Jacquard",
+   "kind": "Top",
+   "price": "$178.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/ArdenTopPalomaSkirtMaroonJacquard1_b05e7340-3f3b-4f9c-a3c2-13c039b6d615.jpg?v=1794338167&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Farden-top-in-maroon-jacquard"
+  },
+  {
+   "n": 17,
+   "name": "Miller Top in Maroon Sky Plaid",
+   "kind": "Top",
+   "price": "$198.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/MillerTopMaroonSkyPlaid4.jpg?v=1792612122&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fmiller-top-in-maroon-sky-plaid"
+  },
+  {
+   "n": 18,
+   "name": "Traveling Pant in Black Stretch Ponte",
+   "kind": "Pants",
+   "price": "$198.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/IMG_2213-Edit-Exposure_f7a7f03c-a53a-4a04-a58f-c0200de31e31.jpg?v=1725382987&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Ftraveling-pant-in-black-stretch-ponte"
+  },
+  {
+   "n": 19,
+   "name": "Soli & Sun Holiday Party Clutch with Gold Half-Moon Handle",
+   "kind": "Handbag",
+   "price": "$275.00",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/11_9a1cb7a4-3951-48fb-9f95-70cf147c1a00.png?v=1796086351&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fsoli-sun-holiday-party-clutch-with-gold-half-moon-handle"
+  },
+  {
+   "n": 20,
+   "name": "Carson Dress in Black Stretch Poplin",
+   "kind": "Dress",
+   "price": "$131.60",
+   "img": "https://cdn.shopify.com/s/files/1/0941/4136/files/IMG_1894-Edit-Exposure.jpg?v=1723039276&width=600",
+   "murl": "https%3A%2F%2Fduffieldlane.com%2Fproducts%2Fcarson-dress-in-black-stretch-poplin"
+  }
+ ]
+}

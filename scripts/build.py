@@ -38,7 +38,8 @@ for _p in PRODUCTS:
     _vs = VARIANTS.get(_p["id"])
     if _vs:  # the real cheapest/dearest variant decides the "From" price
         _p["cost"], _p["cost_max"] = min(v["cost"] for v in _vs), max(v["cost"] for v in _vs)
-AMZ = json.load(open(os.path.join(ROOT, "data", "amazon.json")))  # Amazon picks carousel (edit data/amazon.json)
+AMZ = json.load(open(os.path.join(ROOT, "data", "amazon.json")))
+DLN = json.load(open(os.path.join(ROOT, "data", "duffield.json")))  # Classic style carousel on the home page (edit data/duffield.json)  # Amazon picks carousel (edit data/amazon.json)
 SITE = CFG["site"]
 # Cache-busting: style.css and app.js links carry a fingerprint of their contents (?v=...), so browsers that saved an
 # older copy (the host lets them keep it for 4 hours) load the new one right after each deploy.
@@ -401,6 +402,30 @@ def amazon_strip(path):
             f'<div class="tiles">{cards}</div><button class="ar r" type="button" aria-label="Next Amazon picks">›</button></div>'
             f'<p class="amz-note">Sold and shipped by Amazon sellers, not ShopDress. As an Amazon Associate we earn from qualifying purchases. '
             f'<a href="https://affiliate-program.amazon.com/help/operating/agreement" target="_blank" rel="noopener">What this means</a></p></section>')
+
+
+def duffield_strip():
+    """Classic Dresses, Bags & Pearls: 21 Duffield Lane picks on real models (home page only), same edit as Curated4Her.
+    Partner links via Rakuten (u1=shopdress-duffield-N). Edit data/duffield.json. Help: README.md > "Classic style carousel"."""
+    d = DLN
+    def lk(murl, tag):
+        return f'https://click.linksynergy.com/deeplink?id={d["link_id"]}&amp;mid={d["mid"]}&amp;murl={murl}&amp;u1=shopdress-duffield-{tag}'
+    def badge(i):
+        return f'<span class="dl-badge">{e(i["badge"])}</span>' if i.get("badge") else ""
+    cards = "".join(
+        f'<a class="dl-card" href="{lk(i["murl"], i["n"])}" target="_blank" rel="sponsored nofollow noopener">'
+        f'<div class="img"><img src="{e(i["img"])}" alt="{e(i["name"])}" loading="lazy" width="300" height="400">'
+        f'{badge(i)}</div>'
+        f'<small>{e(i["kind"])}</small><div class="nm">{e(i["name"])}</div><b>{e(i["price"])}</b><span class="dl-btn">Shop now ↗</span></a>'
+        for i in d["items"])
+    return (f'<section class="wrap dl" id="classic-style" aria-labelledby="dl-h"><div class="dl-head"><div>'
+            f'<p class="dl-eyebrow">{e(d["eyebrow"])}</p><h2 id="dl-h">{e(d["title"])}</h2><p class="hint">{e(d["sub"])}</p><p class="dl-fit">{e(d["fit"])}</p></div>'
+            f'<div class="dl-act"><a class="dl-shop" href="{lk(d["shop_all"], "all")}" target="_blank" rel="sponsored nofollow noopener">Shop the collection ↗</a>'
+            f'<span class="dl-count">{len(d["items"])} picks · swipe →</span></div></div>'
+            f'<div class="car" data-car><button class="ar l" type="button" aria-label="Previous classic style picks" hidden>‹</button>'
+            f'<div class="tiles">{cards}</div><button class="ar r" type="button" aria-label="Next classic style picks">›</button></div>'
+            f'<p class="amz-note">Sold and shipped by our partner boutique, not ShopDress. Tap a pick to check the live price, sizes and shipping on their site. '
+            f'Prices checked {e(d["checked"])} and may change. We may earn a commission at no extra cost to you. <a href="help/faq.html">How partner picks work</a></p></section>')
 
 
 def chambelli_strip(path):
@@ -913,6 +938,7 @@ def build(today):
 <section class="wrap band-sec sec-trend"><h2>Trending now</h2>{carousel(trend, '', 'trending styles')}</section>
 {f'<section class="wrap band-sec sec-deals"><h2>Deals under ${BANDS[0]}</h2>{carousel(deals, "", f"deals under ${BANDS[0]}")}<p><a href="under-{BANDS[0]}/">See all {len(band_items[BANDS[0]])} styles under ${BANDS[0]} →</a></p></section>' if BANDS else ''}
 {f'<section class="wrap band-sec sec-clr"><h2>{"Clearance: last chance on " + e(clearance["name"]) if clearance else "Clearance: trending styles for less"}</h2>{carousel(clr_home, "", "clearance styles", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
+{duffield_strip()}
 <section class="wrap nl-hero">{signup("home", nl_offer() + " ✉️", 'Join the ShopDress list for new season collections, clearance drops and members-only deals. One email a week at most. <a href="help/privacy.html">Privacy</a>')}</section>
 <section class="wrap why"><div><b>🚚 US warehouse</b><p>Ships fast from inside the US. <a href="help/shipping.html">Shipping help</a></p></div>
 <div><b>🛡️ Damaged or wrong? Free fix</b><p>Send a photo and we replace or refund it. <a href="help/returns.html">How it works</a></p></div>
