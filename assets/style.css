@@ -145,3 +145,59 @@ select option:disabled{color:#9aa3b5}
 .sale-note{background:var(--red-soft);border-left:4px solid var(--red);padding:8px 12px;border-radius:6px;font-size:14px}.sale-note a{font-weight:700;color:var(--red)}
 @media(max-width:760px){.salebar{font-size:12.5px;padding:6px 10px}}
 .chm-more{font-weight:700;color:var(--red);white-space:nowrap}
+/* ===== Clean Off-Price theme (Dec 2026): white + near-black, Inter, red only for sale prices, sale tags and the main button.
+   Overrides the navy look above. The Shop Amazon section keeps Amazon's brand colours. To undo, delete this block. ===== */
+:root{--ink:#111;--red:#d62828;--soft:#f5f5f5;--mute:#5f5f5f;--line:#e5e5e5;--r:4px;--red-soft:#fff;--parrot:#111;--parrot-soft:#f5f5f5}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+select,input,button,textarea{font-family:inherit}
+h1,h2,h3,.logo,.nl-t{font-family:Inter,system-ui,sans-serif;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:800}
+/* one top strip: the sale strip carries the shipping line; the plain bar only shows when there is no sale */
+.salebar,.topbar{background:#111;color:#fff;font-size:13px;font-weight:500}.salebar a,.topbar a{color:#fff}
+.salebar:not([hidden])+.topbar{display:none}
+/* header */
+.hdr{border-bottom:1px solid var(--line)}.logo{font-weight:800;font-size:24px}.logo b{color:var(--ink)}
+.mark{border-radius:6px}.nav a{font-weight:500}.nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}.nav .clr{color:var(--red);font-weight:600}
+.cart-link,.search-link{background:#fff;border:1px solid var(--line);border-radius:var(--r)}.hsearch input{border-radius:var(--r)}
+/* buttons: flat, squarer */
+.btn{border-radius:var(--r);font-weight:700;letter-spacing:.01em}.btn.ghost{border:1.5px solid #fff}.btn.ghost-dark{border:1.5px solid var(--ink)}
+.back,.tab,.cart-link{border-radius:var(--r)}.tab{border-width:1px}
+/* hero: full-width photo, text on the left over a soft dark fade */
+.hero.has-img{display:block;position:relative;min-height:560px;background:#111}
+.hero.has-img .hero-img{position:absolute;top:0;bottom:0;right:0;left:auto;width:58%;height:100%;min-height:0;object-fit:cover;object-position:center 30%}
+.hero.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#111 42%,rgba(17,17,17,.55) 50%,rgba(17,17,17,0) 62%)}
+.hero.has-img .hero-txt{position:relative;z-index:1;margin:0;padding:110px 16px 90px max(16px,calc((100vw - 1180px)/2 + 16px));max-width:max(46vw,calc((100vw - 1180px)/2 + 560px))}
+.hero h1{font-size:clamp(38px,5.6vw,68px);font-weight:800;line-height:1;margin:8px 0 14px}
+.kicker{color:#fff!important;text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:600}
+.hero .hero-seo{font-size:15px;color:#e6e6e6;max-width:480px;margin:0 0 22px}.hero .hero-seo b{font-weight:600;color:#fff}
+.hero .btn{margin:0 6px 8px 0}.btn-dino svg path[fill="#e63946"]{fill:currentColor}
+/* home sections: plain white, heading left, "See all" link right, thin divider */
+.band-sec{background:none;border-radius:0;padding:0 16px;margin-top:44px;display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:16px}
+.band-sec>*{grid-column:1/-1}.band-sec>h2{grid-column:1;display:block;background:none;color:var(--ink);padding:0;border-radius:0;font-size:22px;margin:0 0 6px}
+.band-sec>p:last-child{grid-column:2;grid-row:1;margin:0}.band-sec>p a{color:var(--ink);font-weight:600;font-size:14px}
+.band-sec>.hint{margin:0 0 14px}
+.band-sec .card .pr b,.card .pr b{color:var(--red)}.sec-deals .tag,.tag.tag-sale,.tag{background:var(--red);border-radius:2px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.pcar .ar,.band-sec .pcar .ar{border:1px solid var(--line);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}.pcar .ar:hover,.band-sec .pcar .ar:hover{background:var(--ink);color:#fff}
+/* product cards: same 3:4 crop on light grey, black names and prices */
+.card .img{border-radius:var(--r);background:var(--soft)}.nm{color:var(--ink);font-weight:500}.pr{font-weight:700;color:var(--ink)}
+/* department tiles + their arrows (same as the product carousels) */
+.tile{border-radius:var(--r)}.tile span{border-radius:2px;font-weight:700;font-size:14px;padding:6px 12px}
+.car:not(.pcar) .ar{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.car:not(.pcar) .ar.l{left:-10px}.car:not(.pcar) .ar.r{right:-10px}.car:not(.pcar) .ar[hidden]{display:none}.car:not(.pcar) .ar:hover{background:var(--ink);color:#fff}
+.amz .ar{top:38%}
+/* shop by price */
+.band{background:#fff;border:1px solid var(--line);border-radius:var(--r)}.band b{color:var(--ink)}.band:hover{border-color:var(--ink)}
+.why>div{border-radius:var(--r)}
+/* newsletter + footer in black */
+.nl{background:#111;border-radius:var(--r)}.nl .nl-msg{color:#fff}
+.ftr{background:#111;border-top:0;color:#bdbdbd}.ftr a{color:#bdbdbd}.ftr .logo b{color:#fff}.ftr .mark{background:var(--red)}
+.ftr h4{border-bottom:0;padding-bottom:0;letter-spacing:.1em}.ftr-trust span:before{background:#fff;color:#111}
+.ftr .social a:hover{background:#fff;color:#111;border-color:#fff}.ftr .powered a:hover{color:#fff}
+.chm h2{background:#111}.chm h2 span{color:#fff}
+.totop{background:#111;border-radius:var(--r)}.toast{background:#111}
+.sale-note{background:var(--soft)}
+@media(max-width:760px){
+  .hero.has-img{min-height:0}.hero.has-img .hero-img{left:0;width:100%}.hero.has-img::after{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.8) 78%)}
+  .hero.has-img .hero-txt{padding:34vh 16px 26px;max-width:none}.hero.has-img h1{font-size:34px}.logo{font-size:21px}.cart-link,.search-link{padding:6px 10px}.hero .hero-seo{font-size:13px;margin-bottom:14px}
+  .band-sec{margin-top:32px}.band-sec>h2{font-size:19px}.car:not(.pcar) .ar{display:none}
+}
