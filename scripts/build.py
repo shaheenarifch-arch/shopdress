@@ -20,6 +20,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public")
+# "Powered by GetServices.ai" badge shown at the bottom of every page footer (same badge as all GetServices network sites).
+GS_BADGE = '<!-- gs-powered-by --><div class="gs-powered-by" style="display:flex;justify-content:center;align-items:center;width:100%;grid-column:1/-1;clear:both;box-sizing:border-box;padding:18px 12px 8px;margin:0"><a href="https://getservices.ai/" target="_blank" rel="noopener" aria-label="Powered by GetServices.ai" title="Powered by GetServices.ai" style="display:inline-flex;align-items:center;gap:10px;padding:8px 16px;background:#fff;border:1px solid #2563EB;border-radius:10px;color:#2563EB;font:500 15px/1.2 system-ui,-apple-system,\'Segoe UI\',Roboto,Arial,sans-serif;text-decoration:none;box-shadow:none;width:auto;max-width:100%"><img src="https://getservices.ai/airo-assets/images/logo/favicon" alt="" width="20" height="20" loading="lazy" decoding="async" style="width:20px;height:20px;min-width:20px;border-radius:4px;margin:0;padding:0;display:block;border:0"><span style="color:#2563EB;font:inherit;white-space:nowrap">Powered by <b style="font-weight:700;color:#2563EB">GetServices.ai</b></span></a></div>'
 CFG = json.load(open(os.path.join(ROOT, "data", "config.json")))
 PRODUCTS = json.load(open(os.path.join(ROOT, "data", "products.json")))
 # Departments with "tab_match" (e.g. Kids: boys / girls): a product with no "for" gets the tabs whose words are in
@@ -527,7 +529,7 @@ def page(title, body, desc="", path="", depth=0, image="", noindex=False, og_typ
 <div><h4>Shop</h4>{''.join(f'<a href="{up}{d["id"]}/">{e(d["name"])}</a>' for d in DEPTS)}</div>
 <div><h4>Deals</h4><a href="{up}clearance/">Clearance</a>{''.join(f'<a href="{up}under-{n}/">Under ${n}</a>' for n in BANDS)}<a href="{up}women/#party-dresses">Party dresses</a></div>
 <div><h4>Company</h4><a href="{up}help/about.html">About ShopDress</a>{f'<a href="{up}blog/">Style blog</a>' if HAS_BLOG else ''}<a href="{up}help/privacy.html">Privacy</a><a href="{up}help/terms.html">Terms</a></div>
-</div><div class="wrap ftr-bottom"><p class="copy">© {dt.date.today().year} ShopDress · shopdress.us</p><p class="pay" aria-label="Ways to pay"><span>Visa</span><span>Mastercard</span><span>Amex</span>{"<span>PayPal</span>" if PAYPAL else ""}<span>Apple Pay</span></p>{f'<p class="powered">Powered by <a href="{e(SITE["powered_by"]["url"])}" target="_blank" rel="noopener">{e(SITE["powered_by"]["name"])}</a></p>' if SITE.get("powered_by") else ''}</div></footer>
+</div><div class="wrap ftr-bottom"><p class="copy">© {dt.date.today().year} ShopDress · shopdress.us</p><p class="pay" aria-label="Ways to pay"><span>Visa</span><span>Mastercard</span><span>Amex</span>{"<span>PayPal</span>" if PAYPAL else ""}<span>Apple Pay</span></p>{GS_BADGE if SITE.get("powered_by") else ''}</div></footer>
 <script src="{up}assets/app.js?v={ASSET_V}"></script>
 </body></html>"""
 
