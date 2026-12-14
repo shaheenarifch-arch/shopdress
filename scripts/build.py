@@ -829,6 +829,39 @@ def write(rel, text):
         f.write(text)
 
 
+# Cloudflare Pages answers /page.html with a redirect to /page. Links to *.html made Search
+# Console list every product and help page as "Page with redirect", so after the build every
+# internal link, og:url and JSON-LD address in public/ is rewritten to the clean form.
+_LINK_ATTR = re.compile(r'((?:href|content)=")([^"]*)(")|("(?:url|@id|item|mainEntityOfPage)":\s*")([^"]*)(")')
+
+
+def _clean_link(url):
+    if url.startswith(("http://", "https://")) and not url.startswith(SITE["domain"]):
+        return url
+    m = re.match(r"^((?:https://[^/]+)?/?(?:[\w.-]+/)*)([\w-]+)\.html([#?].*)?$", url)
+    if not m:
+        return url
+    prefix, name, tail = m.group(1), m.group(2), m.group(3) or ""
+    if name == "index":
+        return (prefix or "./") + tail
+    return prefix + name + tail
+
+
+def clean_internal_links():
+    for folder, _, files in os.walk(OUT):
+        for fn in files:
+            if not fn.endswith(".html") or fn.startswith("google"):
+                continue
+            path = os.path.join(folder, fn)
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+            new = _LINK_ATTR.sub(lambda m: (m.group(1) + _clean_link(m.group(2)) + m.group(3)) if m.group(1)
+                                 else (m.group(4) + _clean_link(m.group(5)) + m.group(6)), text)
+            if new != text:
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(new)
+
+
 def build(today):
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -1102,13 +1135,13 @@ def build(today):
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE['domain']}/{clean_url(u)}</loc><lastmod>{today.isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     # robots: search engines and AI assistants may crawl the shop; cart and order pages stay out
     write("robots.txt", "# ShopDress robots.txt. Help: https://developers.google.com/search/docs/crawling-indexing/robots/intro\n"
-                        "User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /order/\n\n"
+                        "User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /cart\nDisallow: /order/\n\n"
                         f"# Store summary for AI assistants: {SITE['domain']}/llms.txt (format: https://llmstxt.org)\n"
                         f"Sitemap: {SITE['domain']}/sitemap.xml\n")
     # llms.txt: plain-language store summary for AI assistants (AEO). Format: https://llmstxt.org
     def line(p, clr=False):
         price = now_price(p, clr)
-        return f"- [{p['name']}]({SITE['domain']}/p/{p['id']}.html): {'from ' if has_range(p) else ''}${price:.2f}" + (" (clearance)" if clr else "")
+        return f"- [{p['name']}]({SITE['domain']}/p/{p['id']}): {'from ' if has_range(p) else ''}${price:.2f}" + (" (clearance)" if clr else "")
     llms = [f"# {SITE['name']}", "", f"> {answer}", "",
             f"ShopDress ({SITE['domain']}) is a US online off-price clothing store for women, men and kids. "
             f"Current collection: {live['name']}. Orders ship from a US warehouse and usually arrive in 5–10 business days. "
@@ -1121,7 +1154,7 @@ def build(today):
             "## Trending now", *[line(p) for p in trend], "",
             "## On clearance", *[line(p, True) for p in clr_items[:12]], "",
 *(["## Style blog", *[f"- [{t}]({SITE['domain']}/{u})" for u, t in posts[:20]], ""] if posts else []),
-            "## Help", *[f"- [{t}]({SITE['domain']}/help/{slug}.html)" for slug, (t, _) in HELP.items()], "",
+            "## Help", *[f"- [{t}]({SITE['domain']}/help/{slug})" for slug, (t, _) in HELP.items()], "",
             "## Optional", f"- [Sitemap]({SITE['domain']}/sitemap.xml): every page on the site"]
     write("llms.txt", "\n".join(llms) + "\n")
     write("_headers", "/embed/*\n  Access-Control-Allow-Origin: *\n  Cache-Control: public, max-age=3600\n"
@@ -1132,6 +1165,7 @@ def build(today):
                                            "background_color": "#ffffff", "theme_color": "#14213d",
                                            "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
                                                      {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1))
+    clean_internal_links()
     print(f"Built for {today}: scheduled={scheduled['id']} live={live['id']} clearance={clearance['id'] if clearance else None} "
           f"products={len(live_items)} clearance_items={len(clr_items)}")
 
