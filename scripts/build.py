@@ -764,12 +764,30 @@ def product_page(p, clearance=False, related=()):
     return page(title, body, desc, f"p/{p['id']}.html", depth=1, image=p["image"], og_type="product")
 
 
+# Contact form (Contact page). Topics must match TOPICS in functions/api/contact.js. A link such as
+# contact.html?topic=return opens the page with that topic already picked. Setup help: README.md > "Contact form".
+CONTACT_TOPICS = [("order", "Where is my order?"), ("return", "Return or refund request"), ("wrong", "Damaged or wrong item"),
+                  ("size", "Size or product question"), ("payment", "Payment question"), ("other", "Something else")]
+CONTACT_FORM = f"""<form class="cform" id="contact-form" data-contact data-email="{SITE['support_email']}" novalidate>
+<label for="cf-topic">What do you need help with?</label>
+<select id="cf-topic" name="topic">{"".join(f'<option value="{k}">{html.escape(v)}</option>' for k, v in CONTACT_TOPICS)}</select>
+<p class="cf-note" data-return-note hidden>We replace or refund damaged, faulty or wrong items for free if you tell us within 7 days of delivery. All other sales are final. <a href="returns.html">Returns policy</a></p>
+<label for="cf-name">Your name</label><input id="cf-name" name="name" autocomplete="name" maxlength="120" required>
+<label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+<label for="cf-order">Order number (optional)</label><input id="cf-order" name="order" maxlength="60" aria-describedby="cf-order-help">
+<p class="hint" id="cf-order-help">No order number? Use the same email you ordered with and we'll find it.</p>
+<label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="6" minlength="10" maxlength="5000" required aria-describedby="cf-message-help"></textarea>
+<p class="hint" id="cf-message-help">For a damaged or wrong item, tell us what's wrong. You can send photos by replying to our confirmation email.</p>
+<div class="hp" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" tabindex="-1" autocomplete="off"></div>
+<button class="btn" type="submit">Send message</button>
+<p class="cf-msg" role="status" aria-live="polite"></p>
+</form>"""
 HELP_DESC = {  # meta descriptions for help pages (what Google shows under the link)
     "shipping": "How ShopDress shipping works: orders ship from a US warehouse in 1–3 business days and arrive in 5–10. Free US shipping on orders over $49.",
     "returns": "ShopDress returns policy: damaged or wrong item? Send a photo within 7 days and we replace or refund it free, nothing to send back. All other sales are final.",
     "size-guide": "ShopDress size guide for women, men, kids and shoes, with measurements in inches. Our styles often run small, so check before you order.",
     "faq": "Answers to common ShopDress questions: why prices are low, delivery times, returns, sales tax, new season collections and discount codes.",
-    "contact": "Contact ShopDress customer service by email. We answer every message within 1 business day, including order, size and return questions.",
+    "contact": "Contact ShopDress customer service with our form or by email. We answer every message within 1 business day, including order, size and return questions.",
 }
 HELP = {
     "shipping": ("Shipping & delivery", f"""
@@ -781,9 +799,10 @@ HELP = {
 <p>Has it been more than 10 business days? <a href="contact.html">Contact us</a> and we'll check on your order."""),
     "returns": ("Returns & refunds", """
 <p><b>Item arrived damaged, faulty or not what you ordered?</b> We'll replace it or refund it for free, and you won't need to send anything back.</p>
-<ol><li>Within <b>7 days of delivery</b>, email us at the address on the <a href="contact.html">Contact page</a> with your order number and a photo of the item (and the label, if it's the wrong item).</li>
+<ol><li>Within <b>7 days of delivery</b>, send us a <a href="contact.html?topic=wrong">return request</a> with your order number. Then reply to our confirmation email with a photo of the item (and the label, if it's the wrong item).</li>
 <li>We reply within 1 business day and send a replacement, or refund you if you prefer.</li>
 <li>Refunds go back to your original payment method (card or PayPal) within 5–7 business days.</li></ol>
+<p><a class="btn" href="contact.html?topic=wrong">Start a return request</a></p>
 <p><b>All other sales are final.</b> Our styles ship straight from the supplier's US warehouse at off-price prices, so we can't take back items that fit poorly or that you've changed your mind about. Please check the <a href="size-guide.html">size guide</a> before you order. Many styles run 1–2 sizes small.</p>
 <p>Didn't get your order? If tracking hasn't moved for 10 business days, <a href="contact.html">contact us</a> and we'll sort it out.</p>"""),
     "size-guide": ("Size guide", """
@@ -806,9 +825,9 @@ HELP = {
 <h3>Is sales tax included?</h3><p>Any sales tax that applies is shown at checkout before you pay.</p>
 <h3 id="codes">How do I get a discount code?</h3><p>Sign up for our newsletter at the bottom of any page. We email you a one-use code for {CFG.get("newsletter", {}).get("welcome_percent", 10)}% off your first order. Type it in the <b>Discount code</b> box in your <a href="../cart.html">cart</a>. It works on regular-price items, not on Clearance or sale items, which are already at our lowest prices.</p>"""),
     "contact": ("Contact us", f"""
-<p>We answer every message within 1 business day.</p>
-<p>Email: <a href="mailto:{SITE['support_email']}">{SITE['support_email']}</a></p>
-<p>Please include your order number if you have one. For sizing questions, include the product name and your usual US size.</p>"""),
+<p>Send us a message and we'll reply within 1 business day. For sizing questions, include the product name and your usual US size.</p>
+{CONTACT_FORM}
+<p>Prefer email? Write to <a href="mailto:{SITE['support_email']}">{SITE['support_email']}</a>.</p>"""),
     "about": ("About ShopDress", f"""
 <p>ShopDress is an online off-price store for the whole family: Women, Men, Kids, Shoes and Active. We hand-pick trending styles each season, ship them from a US warehouse and keep prices low.</p>
 <p>ShopDress is run by {e(SITE['operator'])}.</p>"""),
@@ -816,6 +835,7 @@ HELP = {
 <p>We only collect what we need to fill your order: your name, shipping address, email and the items you buy. Payments are handled by our payment provider. We never see or store your card number.</p>
 <p>We don't sell your information. We share your shipping details only with the warehouse and carrier that deliver your order.</p>
 <p><b>Newsletter:</b> if you sign up, we keep your email with our email provider (Brevo) to send you deals and new arrivals. Every email has a one-click unsubscribe link.</p>
+<p><b>Contact form:</b> we use your name, email and message only to answer you. They are sent through our email provider (Brevo).</p>
 <p>To see or delete your data, <a href="contact.html">contact us</a>.</p>"""),
     "terms": ("Terms of sale", """
 <p>Prices are in US dollars. Product colors may look slightly different on different screens. We may cancel and fully refund an order if an item goes out of stock. Returns follow our <a href="returns.html">returns policy</a>.</p>"""),
