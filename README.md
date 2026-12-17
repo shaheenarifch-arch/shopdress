@@ -94,6 +94,20 @@ One-time setup:
 
 Sending newsletters: Brevo → **Campaigns** → create an email to the "ShopDress newsletter" list. Brevo adds the unsubscribe link automatically. Help: [Create an email campaign](https://help.brevo.com/hc/en-us/articles/360019787120)
 
+## Contact form
+
+The [Contact page](https://shopdress.us/help/contact.html) has a help and return request form. The Returns page has a **Start a return request** button that opens it with the topic already picked (`contact.html?topic=wrong`).
+
+| Piece | File |
+|---|---|
+| Form and topics | `CONTACT_FORM`, `CONTACT_TOPICS` in `scripts/build.py` (keep the topics the same as `TOPICS` in the API file) |
+| Sending | `functions/api/contact.js`: emails the store, then sends the shopper a short confirmation |
+| Checks and messages on the page | `assets/app.js` (search for `data-contact`) |
+
+It uses the newsletter's `BREVO_API_KEY`, so there is nothing new to set up. Messages go to `info@shopdress.us`. To send them somewhere else, add `SUPPORT_EMAIL` in Cloudflare → Workers & Pages → shopdress → Settings → **Variables and Secrets** and redeploy. If Brevo can't send, the shopper is offered a ready-filled email instead.
+
+Check that `info@shopdress.us` reaches your inbox: Cloudflare → shopdress.us → **Email → Email Routing**. Help: [Email Routing](https://developers.cloudflare.com/email-routing/) · [Brevo emails](https://developers.brevo.com/reference/sendtransacemail)
+
 ## ATLAS blog publishing (app.getservices.ai)
 
 ShopDress is connected to ATLAS like any customer site (**Website connection → GitHub Pages / Cloudflare Pages**, repo `shaheenarifch-arch/shopdress`, branch `main`, blog folder **`blog`**). ATLAS commits:

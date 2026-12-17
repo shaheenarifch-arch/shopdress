@@ -103,6 +103,37 @@
       .catch(function(d){msg.textContent=(d&&d.error)||'Signup is busy. Please try again in a minute.'})
       .then(function(){btn.disabled=false});
   });
+  /* contact form (help/contact.html) -> /api/contact (functions/api/contact.js). ?topic=return picks the topic.
+     If it can't be sent, the shopper's message stays in the form and a ready-filled email is offered. */
+  var cf=document.querySelector('[data-contact]');
+  if(cf){
+    var cfStart=Date.now(),cfNote=cf.querySelector('[data-return-note]'),cfMsg=cf.querySelector('.cf-msg');
+    var cfTopic=function(){cfNote.hidden=['return','wrong'].indexOf(cf.topic.value)<0};
+    var cfAsk=(/[?&]topic=([a-z]+)/.exec(location.search)||[])[1];
+    if(cfAsk&&cf.querySelector('option[value="'+cfAsk+'"]'))cf.topic.value=cfAsk;
+    cf.topic.addEventListener('change',cfTopic);cfTopic();
+    cf.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var b=cf.querySelector('button'),v=function(n){return cf.elements[n].value.trim()};
+      var fail=function(n,t){cfMsg.className='cf-msg bad';cfMsg.textContent=t;if(n&&cf.elements[n]){cf.elements[n].setAttribute('aria-invalid','true');cf.elements[n].focus()}};
+      ['name','email','message'].forEach(function(n){cf.elements[n].removeAttribute('aria-invalid')});
+      if(v('name').length<2)return fail('name','Please enter your name.');
+      if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('email')))return fail('email','Please enter a valid email address.');
+      if(v('message').length<10)return fail('message','Please tell us a little more (at least 10 characters).');
+      b.disabled=true;cfMsg.className='cf-msg';cfMsg.textContent='Sending…';
+      fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('name'),email:v('email'),order:v('order'),topic:cf.topic.value,message:v('message'),website:v('website'),ms:Date.now()-cfStart})})
+        .then(function(r){return r.json()}).then(function(d){
+          if(!d.ok)throw d;
+          cfMsg.className='cf-msg good';cfMsg.textContent=d.message||'Thanks! We got your message.';cf.elements.message.value='';cf.elements.order.value='';
+        }).catch(function(d){
+          if(d&&d.error&&!d.fallback)return fail(d.field,d.error);
+          var body=v('message')+'\n\nName: '+v('name')+'\nOrder: '+(v('order')||'not given'),a=document.createElement('a');
+          a.href='mailto:'+cf.getAttribute('data-email')+'?subject='+encodeURIComponent('ShopDress: '+cf.topic.options[cf.topic.selectedIndex].text)+'&body='+encodeURIComponent(body);
+          a.textContent='Email it to us instead';
+          fail('',"We couldn't send your message. ");cfMsg.appendChild(a);
+        }).then(function(){b.disabled=false});
+    });
+  }
   document.addEventListener('change',function(ev){var q=ev.target.getAttribute&&ev.target.getAttribute('data-q');if(q===null||q===undefined)return;var c=load();c[+q].qty=Math.max(1,parseInt(ev.target.value)||1);save(c);renderCart()});
   /* "Show more styles": reveal the next batch of cards on long department/Clearance pages */
   document.addEventListener('click',function(ev){
