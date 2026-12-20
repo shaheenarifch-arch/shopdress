@@ -256,7 +256,7 @@
     var byId={};
     tiles.innerHTML=list.map(function(p){byId[p.id]=p;
       var url=api+'/us/p/'+encodeURIComponent(p.slug)+'?site='+encodeURIComponent(site);
-      return '<a class="amz-card" data-id="'+esc(p.id)+'" href="'+esc(url)+'" target="_blank" rel="noopener"><div class="img"><img src="'+esc(p.imageUrl)+'" alt="'+esc(p.title)+'" loading="lazy" width="300" height="400"></div>'+
+      return '<a class="amz-card" data-id="'+esc(p.id)+'" href="'+esc(url)+'" target="_blank" rel="sponsored noopener"><div class="img"><img src="'+esc(p.imageUrl)+'" alt="'+esc(p.title)+'" loading="lazy" width="300" height="400"></div>'+
         '<div class="nm" title="'+esc(p.title)+'">'+esc(short(p.title))+'</div><div class="chm-pr">'+(p.compareAtPrice?'<s>'+money(p.compareAtPrice,p.currency)+'</s> ':'')+'<b>'+money(p.price,p.currency)+'</b></div><span class="amz-btn">Shop now</span></a>'}).join('');
     sec.hidden=false;tiles.dispatchEvent(new Event('scroll'));
     track('CAROUSEL_LOAD');
