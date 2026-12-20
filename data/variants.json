@@ -203,7 +203,7 @@
 },
 "sd-002a4dc3": {
 "cj_id": "1385530938028593152",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -881,7 +881,7 @@
 },
 "sd-00a114f4": {
 "cj_id": "1902981007887609857",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -971,7 +971,7 @@
 },
 "sd-0100412c": {
 "cj_id": "1619521317118685184",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -1061,7 +1061,7 @@
 },
 "sd-01107643": {
 "cj_id": "1768911662515490816",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Purple",
@@ -1982,7 +1982,7 @@
 },
 "sd-01603900": {
 "cj_id": "2411070827301603900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -2316,7 +2316,7 @@
 },
 "sd-01608200": {
 "cj_id": "2608071350501608200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -3565,7 +3565,7 @@
 },
 "sd-01612700": {
 "cj_id": "2512101035201612700",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
@@ -4137,7 +4137,7 @@
 },
 "sd-01627900": {
 "cj_id": "2507250523101627900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -4489,7 +4489,7 @@
 },
 "sd-025d2b4a": {
 "cj_id": "1912099245834260481",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Orange",
@@ -4579,7 +4579,7 @@
 },
 "sd-02899456": {
 "cj_id": "1451047630602899456",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -4641,7 +4641,7 @@
 },
 "sd-02f830f1": {
 "cj_id": "1772859822157860864",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -5429,7 +5429,7 @@
 },
 "sd-034b8652": {
 "cj_id": "1863484562035593216",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Coffee",
@@ -5645,7 +5645,7 @@
 },
 "sd-036f1cd3": {
 "cj_id": "1914622687019036673",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -6291,7 +6291,7 @@
 },
 "sd-04532224": {
 "cj_id": "1453972119204532224",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -6915,12 +6915,19 @@
 "image": "https://oss-cf.cjdropshipping.com/product/2026/10/01/11/bf381784-6d3f-43af-88f8-e264e42c1757.jpg",
 "size": "XL",
 "vid": "2610011143511630304"
+},
+{
+"color": "Khaki",
+"cost": 3.69,
+"image": "https://oss-cf.cjdropshipping.com/product/2023/11/28/02/2912ab33-8020-41bb-af74-1785a1324956.jpg",
+"size": "2XL",
+"vid": "2612070647211658900"
 }
 ]
 },
 "sd-045a413e": {
 "cj_id": "1903023828642168833",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Orange",
@@ -7366,7 +7373,7 @@
 },
 "sd-04963840": {
 "cj_id": "1461224974604963840",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -8091,7 +8098,7 @@
 },
 "sd-058fc3b3": {
 "cj_id": "1832973796593520640",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -8552,7 +8559,7 @@
 },
 "sd-05a342bd": {
 "cj_id": "2601311100011609500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Light Blue",
@@ -9073,7 +9080,7 @@
 },
 "sd-0693f5be": {
 "cj_id": "1914996096107073537",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -9163,7 +9170,7 @@
 },
 "sd-06bf4358": {
 "cj_id": "99C359AF-E494-475B-BC9A-CB669B075212",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -9516,7 +9523,7 @@
 },
 "sd-0871cd06": {
 "cj_id": "1892103711993491457",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Multicolor",
@@ -9606,7 +9613,7 @@
 },
 "sd-08f46f05": {
 "cj_id": "2503050839441607400",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -10766,7 +10773,7 @@
 },
 "sd-09600512": {
 "cj_id": "1582565989009600512",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Gray",
@@ -11423,7 +11430,7 @@
 },
 "sd-09738e52": {
 "cj_id": "1749338682886205440",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -11618,7 +11625,7 @@
 },
 "sd-0988c84c": {
 "cj_id": "1510161291024019456",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
@@ -12086,7 +12093,7 @@
 },
 "sd-09e70954": {
 "cj_id": "2506070837111614600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -12587,7 +12594,7 @@
 },
 "sd-0b3753be": {
 "cj_id": "1815324445780103168",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -13453,7 +13460,7 @@
 },
 "sd-0c2ab6b3": {
 "cj_id": "2087840428480909314",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -14015,7 +14022,7 @@
 },
 "sd-0d984217": {
 "cj_id": "638E17E5-C760-4D08-83A8-BE31A128A430",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
@@ -14532,7 +14539,7 @@
 },
 "sd-0e3e6bca": {
 "cj_id": "2013854297892696065",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Style",
@@ -14573,7 +14580,7 @@
 },
 "sd-0e4470e1": {
 "cj_id": "AAD7952B-03E3-4A7D-9E3F-89BFB1D063FB",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brick red",
@@ -15374,7 +15381,7 @@
 },
 "sd-0f105471": {
 "cj_id": "2507080232581612800",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -15520,7 +15527,7 @@
 },
 "sd-0f43fd45": {
 "cj_id": "1899693492096438274",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -15652,7 +15659,7 @@
 },
 "sd-0fde16c1": {
 "cj_id": "1687725501672071168",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -15770,7 +15777,7 @@
 },
 "sd-100da461": {
 "cj_id": "1525019907648401408",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -15859,7 +15866,7 @@
 },
 "sd-10694402": {
 "cj_id": "2100117497710694402",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Y226S",
@@ -16276,7 +16283,7 @@
 },
 "sd-11613400": {
 "cj_id": "2408070512511613400",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -17176,7 +17183,7 @@
 },
 "sd-11620100": {
 "cj_id": "2507240927411620100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Carmine red",
@@ -17210,7 +17217,7 @@
 },
 "sd-11625500": {
 "cj_id": "2608271312011625500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -17888,7 +17895,7 @@
 },
 "sd-11628100": {
 "cj_id": "2406210614011628100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -17978,7 +17985,7 @@
 },
 "sd-11ee466f": {
 "cj_id": "1757385045947453440",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Purple",
@@ -18270,7 +18277,7 @@
 },
 "sd-12274688": {
 "cj_id": "1458361734812274688",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -19023,7 +19030,7 @@
 },
 "sd-131f21ee": {
 "cj_id": "1873673029849604097",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Navy Blue",
@@ -19197,7 +19204,7 @@
 },
 "sd-133eb287": {
 "cj_id": "2503130336131629200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -20573,7 +20580,7 @@
 },
 "sd-17238115": {
 "cj_id": "2502280308321616200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -21068,7 +21075,7 @@
 },
 "sd-17a17ece": {
 "cj_id": "1668434970181902336",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -21338,7 +21345,7 @@
 },
 "sd-18204928": {
 "cj_id": "1723529605518204928",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -22106,7 +22113,7 @@
 },
 "sd-18531072": {
 "cj_id": "1735948262118531072",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -22459,7 +22466,7 @@
 },
 "sd-1952e732": {
 "cj_id": "2501130150381617400",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Beige",
@@ -23002,7 +23009,7 @@
 },
 "sd-19736a7c": {
 "cj_id": "1687411215779241984",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "GQTG007 Apricot",
@@ -23379,7 +23386,7 @@
 },
 "sd-1a7560e7": {
 "cj_id": "1863526536683868160",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Lake Blue",
@@ -23511,7 +23518,7 @@
 },
 "sd-1c722640": {
 "cj_id": "2410090844571613300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Dark Grey",
@@ -25497,7 +25504,7 @@
 },
 "sd-21611300": {
 "cj_id": "2506190632221611300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Yellow",
@@ -25911,6 +25918,20 @@
 "image": "https://oss-cf.cjdropshipping.com/product/2025/09/03/03/cba3b5a3-78da-4949-81b1-216370b71703.jpg",
 "size": "XS",
 "vid": "2612021047061607500"
+},
+{
+"color": "Red",
+"cost": 7.99,
+"image": "https://oss-cf.cjdropshipping.com/product/2025/09/03/03/8231b6e7-ccc0-4c95-ae70-defbeaed9ef7.jpg",
+"size": "XS",
+"vid": "2612070805311661000"
+},
+{
+"color": "Black",
+"cost": 7.99,
+"image": "https://oss-cf.cjdropshipping.com/product/2025/06/19/06/da9fb7d9-9f76-4482-aad1-cdebe11ac5f7.jpg",
+"size": "XS",
+"vid": "2612150903201669200"
 }
 ]
 },
@@ -26717,7 +26738,7 @@
 },
 "sd-21714432": {
 "cj_id": "1792817925821714432",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "5Color Set",
@@ -27091,7 +27112,7 @@
 },
 "sd-22825216": {
 "cj_id": "1804417968722825216",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "2Color Set",
@@ -27243,7 +27264,7 @@
 },
 "sd-236d9ca5": {
 "cj_id": "2406120728441625600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -27942,7 +27963,7 @@
 },
 "sd-23c7921b": {
 "cj_id": "2406150600281622500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -28162,7 +28183,7 @@
 },
 "sd-24811e22": {
 "cj_id": "1944696744911699970",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -28252,7 +28273,7 @@
 },
 "sd-2496f731": {
 "cj_id": "1585222603495714816",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
@@ -29676,7 +29697,7 @@
 },
 "sd-25c57c3a": {
 "cj_id": "1763819317918961664",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Apricot",
@@ -30220,7 +30241,7 @@
 },
 "sd-26083584": {
 "cj_id": "1770722455926083584",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -30641,6 +30662,48 @@
 "image": "https://cf.cjdropshipping.com/quick/product/540957bc-c8d4-4978-9c4b-f7cbdb56dc01.jpg",
 "size": "3XL",
 "vid": "2604270751431634400"
+},
+{
+"color": "Royal Blue",
+"cost": 4.56,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/07/7527f0b8-15dd-4c07-af2d-e0efa25907da.jpg",
+"size": "L",
+"vid": "2612110703501670500"
+},
+{
+"color": "Royal Blue",
+"cost": 4.56,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/07/7527f0b8-15dd-4c07-af2d-e0efa25907da.jpg",
+"size": "M",
+"vid": "2612110703501670501"
+},
+{
+"color": "Royal Blue",
+"cost": 4.56,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/07/7527f0b8-15dd-4c07-af2d-e0efa25907da.jpg",
+"size": "S",
+"vid": "2612110703501670502"
+},
+{
+"color": "Royal Blue",
+"cost": 4.56,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/07/7527f0b8-15dd-4c07-af2d-e0efa25907da.jpg",
+"size": "XL",
+"vid": "2612110703501670503"
+},
+{
+"color": "Royal Blue",
+"cost": 4.56,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/07/7527f0b8-15dd-4c07-af2d-e0efa25907da.jpg",
+"size": "3XL",
+"vid": "2612110703501670504"
+},
+{
+"color": "Royal Blue",
+"cost": 4.56,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/07/7527f0b8-15dd-4c07-af2d-e0efa25907da.jpg",
+"size": "2XL",
+"vid": "2612110703501670505"
 }
 ]
 },
@@ -30757,7 +30820,7 @@
 },
 "sd-267c664b": {
 "cj_id": "1782701052371292160",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -31254,7 +31317,7 @@
 },
 "sd-28195072": {
 "cj_id": "1866413797528195072",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -32587,7 +32650,7 @@
 },
 "sd-2953b45f": {
 "cj_id": "1750004966695120896",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Dark Gray",
@@ -32893,7 +32956,7 @@
 },
 "sd-2bc7b9ee": {
 "cj_id": "1766014849588408320",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -33109,7 +33172,7 @@
 },
 "sd-2bdeeff9": {
 "cj_id": "1912462726910201858",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -33199,7 +33262,7 @@
 },
 "sd-2c3315ff": {
 "cj_id": "2501080614011600200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Light Blue",
@@ -33790,7 +33853,7 @@
 },
 "sd-2de1a599": {
 "cj_id": "2502070235561619200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -34661,7 +34724,7 @@
 },
 "sd-2ecb932a": {
 "cj_id": "1810519344842428416",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -34793,7 +34856,7 @@
 },
 "sd-2efa4899": {
 "cj_id": "1915339884000235522",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -35293,7 +35356,7 @@
 },
 "sd-302bbb23": {
 "cj_id": "1420586019530608640",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -35474,7 +35537,7 @@
 },
 "sd-30735d07": {
 "cj_id": "1896840262083604481",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -35564,7 +35627,7 @@
 },
 "sd-309d49e1": {
 "cj_id": "2503241024151619200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Dark Blue",
@@ -36552,7 +36615,7 @@
 },
 "sd-31611900": {
 "cj_id": "2508200636131611900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -36837,7 +36900,7 @@
 },
 "sd-31618000": {
 "cj_id": "2603090325031618000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "M66 Camel",
@@ -37891,7 +37954,7 @@
 },
 "sd-318c98fd": {
 "cj_id": "1945015772549783554",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -38224,7 +38287,7 @@
 },
 "sd-320eb783": {
 "cj_id": "2506240921171604300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -38423,7 +38486,7 @@
 },
 "sd-32b233ba": {
 "cj_id": "2501030603571617000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Apricot",
@@ -39251,7 +39314,7 @@
 },
 "sd-34454cd6": {
 "cj_id": "1587058537929388032",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -39768,7 +39831,7 @@
 },
 "sd-34820c43": {
 "cj_id": "2412161119331617100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -39829,7 +39892,7 @@
 },
 "sd-3515c803": {
 "cj_id": "1900432443322847233",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -39919,7 +39982,7 @@
 },
 "sd-35200276": {
 "cj_id": "2507080814341600000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -40321,7 +40384,7 @@
 },
 "sd-35453696": {
 "cj_id": "1809488331735453696",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -40432,7 +40495,7 @@
 },
 "sd-36065536": {
 "cj_id": "1575007430336065536",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black skin with feet",
@@ -40991,7 +41054,7 @@
 },
 "sd-363c4130": {
 "cj_id": "2506120638081615600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Gray",
@@ -41150,7 +41213,7 @@
 },
 "sd-36526848": {
 "cj_id": "1694527371736526848",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Hemp Pattern Dark Gray",
@@ -41644,7 +41707,7 @@
 },
 "sd-36fbd6f0": {
 "cj_id": "1871793615107821570",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Orange",
@@ -42221,7 +42284,7 @@
 },
 "sd-37e64260": {
 "cj_id": "2408020554131612500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -42747,6 +42810,174 @@
 "image": "https://oss-cf.cjdropshipping.com/product/2026/12/02/05/af42f00b-0fb6-4196-85f7-305fc00f5aca.jpg",
 "size": "XXL",
 "vid": "2612020538081637804"
+},
+{
+"color": "Set2",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/03/80d4e9e7-36b1-4c36-8855-8010a91784f1.jpg",
+"size": "L",
+"vid": "2612070333531647300"
+},
+{
+"color": "Set2",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/03/80d4e9e7-36b1-4c36-8855-8010a91784f1.jpg",
+"size": "M",
+"vid": "2612070333531647301"
+},
+{
+"color": "Set2",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/03/80d4e9e7-36b1-4c36-8855-8010a91784f1.jpg",
+"size": "S",
+"vid": "2612070333531647302"
+},
+{
+"color": "Set2",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/03/80d4e9e7-36b1-4c36-8855-8010a91784f1.jpg",
+"size": "XL",
+"vid": "2612070333531647303"
+},
+{
+"color": "Set2",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/03/80d4e9e7-36b1-4c36-8855-8010a91784f1.jpg",
+"size": "XXL",
+"vid": "2612070333531647304"
+},
+{
+"color": "Set3",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/03/62858fed-e72c-4450-a30d-6c0caad58f9b.jpg",
+"size": "L",
+"vid": "2612070333531647305"
+},
+{
+"color": "Set3",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/03/62858fed-e72c-4450-a30d-6c0caad58f9b.jpg",
+"size": "M",
+"vid": "2612070333531647306"
+},
+{
+"color": "Set3",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/03/62858fed-e72c-4450-a30d-6c0caad58f9b.jpg",
+"size": "S",
+"vid": "2612070333531647307"
+},
+{
+"color": "Set3",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/03/62858fed-e72c-4450-a30d-6c0caad58f9b.jpg",
+"size": "XL",
+"vid": "2612070333531647308"
+},
+{
+"color": "Set3",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/03/62858fed-e72c-4450-a30d-6c0caad58f9b.jpg",
+"size": "XXL",
+"vid": "2612070333531647309"
+},
+{
+"color": "Light Blue and Pink",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/08/04/5c462d0e-f258-4701-9901-ace33da478fd.jpg",
+"size": "L",
+"vid": "2612080439301646200"
+},
+{
+"color": "Light Blue and Pink",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/08/04/5c462d0e-f258-4701-9901-ace33da478fd.jpg",
+"size": "M",
+"vid": "2612080439301646201"
+},
+{
+"color": "Light Blue and Pink",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/08/04/5c462d0e-f258-4701-9901-ace33da478fd.jpg",
+"size": "S",
+"vid": "2612080439301646202"
+},
+{
+"color": "Light Blue and Pink",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/08/04/5c462d0e-f258-4701-9901-ace33da478fd.jpg",
+"size": "XL",
+"vid": "2612080439301646203"
+},
+{
+"color": "Light Blue and Pink",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/08/04/5c462d0e-f258-4701-9901-ace33da478fd.jpg",
+"size": "XXL",
+"vid": "2612080439301646204"
+},
+{
+"color": "Set4",
+"cost": 17.75,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/10/03/1d87b4ad-b245-403b-9fa5-c3a6a88e1bfd.jpg",
+"size": "XXL",
+"vid": "2612100303521646600"
+},
+{
+"color": "Set4",
+"cost": 17.75,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/10/03/1d87b4ad-b245-403b-9fa5-c3a6a88e1bfd.jpg",
+"size": "L",
+"vid": "2612110346211675700"
+},
+{
+"color": "Set5",
+"cost": 17.14,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/03/051ec81d-558c-4ec1-9b40-b34b84b3b7ec.jpg",
+"size": "XXL",
+"vid": "2612110346211675701"
+},
+{
+"color": "Set6",
+"cost": 17.75,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/03/4d6570d5-d978-4734-b998-ba85e93095c9.jpg",
+"size": "L",
+"vid": "2612110346211675702"
+},
+{
+"color": "Set7",
+"cost": 16.92,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/08/0b94b0a0-a6d5-48a9-b36c-dcba5360f61b.jpg",
+"size": "L",
+"vid": "2612110830461653600"
+},
+{
+"color": "Set8",
+"cost": 17.75,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/08/71cacb1e-97a5-4abe-974b-8bf21dcdca3c.jpg",
+"size": "XXL",
+"vid": "2612110830461653601"
+},
+{
+"color": "Set9",
+"cost": 17.75,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/08/d68e05e8-3d25-41f1-8678-7a86e765e5c6.jpg",
+"size": "XL",
+"vid": "2612110830461653602"
+},
+{
+"color": "Set9",
+"cost": 17.75,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/11/08/d68e05e8-3d25-41f1-8678-7a86e765e5c6.jpg",
+"size": "XXL",
+"vid": "2612120213371656400"
+},
+{
+"color": "Set10",
+"cost": 16.92,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/12/02/0baae263-841e-4150-ad52-23f89318ef6c.jpg",
+"size": "XL",
+"vid": "2612120215391635700"
 }
 ]
 },
@@ -43749,7 +43980,7 @@
 },
 "sd-3883dbf7": {
 "cj_id": "1872170803044843521",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Mixed Color",
@@ -43839,7 +44070,7 @@
 },
 "sd-3908697d": {
 "cj_id": "1633769737337450496",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -44468,7 +44699,7 @@
 },
 "sd-39369728": {
 "cj_id": "1438758805239369728",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Grey",
@@ -45025,7 +45256,7 @@
 },
 "sd-394c2c7b": {
 "cj_id": "2504290958411616900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Color",
@@ -45457,7 +45688,7 @@
 },
 "sd-39910912": {
 "cj_id": "1676783297839910912",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Wine Red",
@@ -46758,7 +46989,7 @@
 },
 "sd-3cfbb727": {
 "cj_id": "1418029612092493824",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -47943,7 +48174,7 @@
 },
 "sd-3fef5302": {
 "cj_id": "1865692822956298240",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Burgundy",
@@ -48116,7 +48347,7 @@
 },
 "sd-4071335f": {
 "cj_id": "1891789469080666113",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -49079,7 +49310,7 @@
 },
 "sd-41601700": {
 "cj_id": "2410090607141601700",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown With Smooth Color",
@@ -49881,7 +50112,7 @@
 },
 "sd-41603200": {
 "cj_id": "2507020346141603200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "K013non Standard Nine Points",
@@ -50197,6 +50428,41 @@
 "image": "https://oss-cf.cjdropshipping.com/product/2025/07/02/03/e8146d9e-4d0b-4c05-bedb-5fc194ad4ea4_trans.jpeg",
 "size": "XXL",
 "vid": "2507020346161604700"
+},
+{
+"color": "KE110 Black No Label",
+"cost": 3.39,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/09/02/fa43f5d8-fc9f-4d1c-a9af-610747a3e367.jpg",
+"size": "L",
+"vid": "2612090229361604600"
+},
+{
+"color": "KE110 Black No Label",
+"cost": 3.39,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/09/02/fa43f5d8-fc9f-4d1c-a9af-610747a3e367.jpg",
+"size": "M",
+"vid": "2612090229361604601"
+},
+{
+"color": "KE110 Black No Label",
+"cost": 3.39,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/09/02/fa43f5d8-fc9f-4d1c-a9af-610747a3e367.jpg",
+"size": "S",
+"vid": "2612090229361604602"
+},
+{
+"color": "KE110 Black No Label",
+"cost": 3.39,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/09/02/fa43f5d8-fc9f-4d1c-a9af-610747a3e367.jpg",
+"size": "XL",
+"vid": "2612090229361604603"
+},
+{
+"color": "KE110 Black No Label",
+"cost": 3.39,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/09/02/fa43f5d8-fc9f-4d1c-a9af-610747a3e367.jpg",
+"size": "XXL",
+"vid": "2612090229361604604"
 }
 ]
 },
@@ -50611,7 +50877,7 @@
 },
 "sd-41616100": {
 "cj_id": "2410220107341616100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -50659,7 +50925,7 @@
 },
 "sd-41616300": {
 "cj_id": "2410160757141616300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "OFF White",
@@ -51539,7 +51805,7 @@
 },
 "sd-41620600": {
 "cj_id": "2408230930241620600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -51643,7 +51909,7 @@
 },
 "sd-41621900": {
 "cj_id": "2507130143341621900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -52173,7 +52439,7 @@
 },
 "sd-41627100": {
 "cj_id": "2501100144341627100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -52515,7 +52781,7 @@
 },
 "sd-41629500": {
 "cj_id": "2410241109341629500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -52768,12 +53034,54 @@
 "image": "https://oss-cf.cjdropshipping.com/product/2026/12/05/11/f42d1369-f816-4d4d-8a26-8a39cb8ae4e4.jpg",
 "size": "XXXL",
 "vid": "2612051123291638707"
+},
+{
+"color": "Black Gray",
+"cost": 16.06,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/01/06/740d91cc-6da2-43d1-b693-4c2f8f435a43.jpg",
+"size": "S",
+"vid": "2612070848491607400"
+},
+{
+"color": "Gray  Khaki",
+"cost": 16.06,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/08/ffb20ba3-7923-42c7-b6d6-ef9b0538048e.jpg",
+"size": "S",
+"vid": "2612070852041634500"
+},
+{
+"color": "Gray  Khaki",
+"cost": 16.06,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/08/ffb20ba3-7923-42c7-b6d6-ef9b0538048e.jpg",
+"size": "XL",
+"vid": "2612070852041634501"
+},
+{
+"color": "Gray  Khaki",
+"cost": 16.06,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/08/ffb20ba3-7923-42c7-b6d6-ef9b0538048e.jpg",
+"size": "XXXL",
+"vid": "2612070852041634600"
+},
+{
+"color": "Khaki Black",
+"cost": 16.06,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/08/52b6f9ed-07bf-48c6-9f95-3fba91abfc4d.jpg",
+"size": "XXXL",
+"vid": "2612070854341658200"
+},
+{
+"color": "Navy Blue and Black",
+"cost": 16.06,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/04/05/c0ac4621-a18c-4ced-9010-095d501e642c.jpg",
+"size": "XXL",
+"vid": "2612090152331642900"
 }
 ]
 },
 "sd-41629700": {
 "cj_id": "2508060310341629700",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -53492,7 +53800,7 @@
 },
 "sd-416d1bd6": {
 "cj_id": "2511060653421623900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Gold",
@@ -54469,7 +54777,7 @@
 },
 "sd-42265fd2": {
 "cj_id": "2506241319261602600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -54846,7 +55154,7 @@
 },
 "sd-42273280": {
 "cj_id": "1670981011842273280",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -55872,7 +56180,7 @@
 },
 "sd-427e891b": {
 "cj_id": "2503130223201603200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Ashleigh Blue",
@@ -55983,7 +56291,7 @@
 },
 "sd-42b71ae7": {
 "cj_id": "1928625326646226946",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -56073,7 +56381,7 @@
 },
 "sd-42dfed33": {
 "cj_id": "1785152882816733184",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -56114,7 +56422,7 @@
 },
 "sd-42e2f41d": {
 "cj_id": "2089969080249909250",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Camel",
@@ -56448,7 +56756,7 @@
 },
 "sd-43d98dc4": {
 "cj_id": "1866401426571153408",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -56580,7 +56888,7 @@
 },
 "sd-442041d7": {
 "cj_id": "1380457764479963136",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -57808,7 +58116,7 @@
 },
 "sd-45951be5": {
 "cj_id": "1452963701236830208",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -58409,7 +58717,7 @@
 },
 "sd-45bea1e6": {
 "cj_id": "1659817722387111936",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -59239,7 +59547,7 @@
 },
 "sd-464275a4": {
 "cj_id": "1582559495501393920",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Apricot",
@@ -60244,7 +60552,7 @@
 },
 "sd-480fdf65": {
 "cj_id": "1933348528343924737",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Grey",
@@ -61197,7 +61505,7 @@
 },
 "sd-48f4807d": {
 "cj_id": "1940640029740662785",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -61461,7 +61769,7 @@
 },
 "sd-492bc111": {
 "cj_id": "1755576286702997504",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -61914,7 +62222,7 @@
 },
 "sd-4a3b6ea7": {
 "cj_id": "2510200508561611600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -62305,7 +62613,7 @@
 },
 "sd-4a7e92a7": {
 "cj_id": "2502110524271607000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Yellow",
@@ -63953,7 +64261,7 @@
 },
 "sd-4cc15438": {
 "cj_id": "1866400307224662016",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -64168,7 +64476,7 @@
 },
 "sd-4d5fad54": {
 "cj_id": "2505240200151607000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -64195,7 +64503,7 @@
 },
 "sd-4ebaea36": {
 "cj_id": "B3E5BEC3-87A6-463B-984B-03144EBAEA36",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Red",
@@ -64264,7 +64572,7 @@
 },
 "sd-4f168fd6": {
 "cj_id": "1791038166959804416",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -64375,7 +64683,7 @@
 },
 "sd-4f6c5857": {
 "cj_id": "2412180741451629100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -66200,7 +66508,7 @@
 },
 "sd-51601500": {
 "cj_id": "2411061358251601500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -66311,7 +66619,7 @@
 },
 "sd-51607000": {
 "cj_id": "2412180809551607000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -66772,7 +67080,7 @@
 },
 "sd-51608900": {
 "cj_id": "2508190135351608900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Light Purple",
@@ -67436,7 +67744,7 @@
 },
 "sd-51617100": {
 "cj_id": "2506150916151617100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -68079,7 +68387,7 @@
 },
 "sd-51621500": {
 "cj_id": "2507100401351621500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Dark Gray",
@@ -68309,7 +68617,7 @@
 },
 "sd-51638300": {
 "cj_id": "2603191128251638300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Apricot",
@@ -69921,7 +70229,7 @@
 },
 "sd-5254a90b": {
 "cj_id": "1826913358952943616",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -70435,7 +70743,7 @@
 },
 "sd-5326e104": {
 "cj_id": "2509180159371618400",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Dark Brown",
@@ -70587,7 +70895,7 @@
 },
 "sd-5393684a": {
 "cj_id": "2406100833511606200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -71200,7 +71508,7 @@
 },
 "sd-54088960": {
 "cj_id": "1589893077954088960",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Grey",
@@ -71521,7 +71829,7 @@
 },
 "sd-5454e6b0": {
 "cj_id": "1895387458786467841",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Light Blue",
@@ -71611,7 +71919,7 @@
 },
 "sd-54550d47": {
 "cj_id": "1940231938171764738",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "M Hole",
@@ -71631,7 +71939,7 @@
 },
 "sd-5464be22": {
 "cj_id": "F0FB4A6A-3BAE-497C-BDF9-765BB0D77BBA",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -72371,7 +72679,7 @@
 },
 "sd-547bbbb0": {
 "cj_id": "2407220340341602400",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -72587,7 +72895,7 @@
 },
 "sd-54db5aa2": {
 "cj_id": "2109120647041323009",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "3Pairs",
@@ -73236,7 +73544,7 @@
 },
 "sd-55575554": {
 "cj_id": "1972226812455575554",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Orange",
@@ -73388,7 +73696,7 @@
 },
 "sd-556d566b": {
 "cj_id": "1915355914019532801",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -73478,7 +73786,7 @@
 },
 "sd-55718680": {
 "cj_id": "2009226546292170753",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Yellow",
@@ -73589,7 +73897,7 @@
 },
 "sd-557f3811": {
 "cj_id": "1509361066738987008",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -73735,7 +74043,7 @@
 },
 "sd-558ae0fb": {
 "cj_id": "1727880538872094720",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Wine Red",
@@ -74420,7 +74728,7 @@
 },
 "sd-55922176": {
 "cj_id": "1714942237055922176",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Dark Brown",
@@ -74594,7 +74902,7 @@
 },
 "sd-563d414b": {
 "cj_id": "1792800984621010944",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -74676,7 +74984,7 @@
 },
 "sd-56544000": {
 "cj_id": "1560436074156544000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Purple",
@@ -76310,7 +76618,7 @@
 },
 "sd-57d90c55": {
 "cj_id": "1787378178244227072",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -77009,7 +77317,7 @@
 },
 "sd-58663897": {
 "cj_id": "2506120822231619500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -77748,7 +78056,7 @@
 },
 "sd-5900197f": {
 "cj_id": "1807673493119979520",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
@@ -77894,7 +78202,7 @@
 },
 "sd-590d0d92": {
 "cj_id": "F339D53B-869D-4A57-845B-130C590D0D92",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Dark grey",
@@ -78089,7 +78397,7 @@
 },
 "sd-59161602": {
 "cj_id": "2034231659659161602",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
@@ -78219,7 +78527,7 @@
 },
 "sd-59815680": {
 "cj_id": "1584539356159815680",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Light Grey",
@@ -78918,7 +79226,7 @@
 },
 "sd-5988b565": {
 "cj_id": "2602070925491639400",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -79558,7 +79866,7 @@
 },
 "sd-5acfbc5e": {
 "cj_id": "17A221D8-9C0C-4862-BAC0-4E435E0F8B90",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Yellow brown",
@@ -80123,7 +80431,7 @@
 },
 "sd-5b607aaf": {
 "cj_id": "CECB1F2E-4869-4EA8-8FB5-30DC5B607AAF",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Milky white",
@@ -80835,7 +81143,7 @@
 },
 "sd-5c5c2893": {
 "cj_id": "1741387435843526656",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Set",
@@ -81001,7 +81309,7 @@
 },
 "sd-5d07822b": {
 "cj_id": "1693905389647040512",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Rose Red Flower",
@@ -81753,7 +82061,7 @@
 },
 "sd-5e16ad7e": {
 "cj_id": "1866396945930407936",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Army Green",
@@ -81843,7 +82151,7 @@
 },
 "sd-5e57faf7": {
 "cj_id": "1612967801956872192",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue suit",
@@ -82017,7 +82325,7 @@
 },
 "sd-5e5e5931": {
 "cj_id": "2503120802121607600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
@@ -82149,7 +82457,7 @@
 },
 "sd-5e7ed5e2": {
 "cj_id": "2409300302411621600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -82365,7 +82673,7 @@
 },
 "sd-5e8d063d": {
 "cj_id": "60A0A5FA-691B-495B-AC0D-A13697A672AB",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Grey",
@@ -82629,7 +82937,7 @@
 },
 "sd-6035eb7f": {
 "cj_id": "2407310058421618600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Rose Red",
@@ -83089,7 +83397,7 @@
 },
 "sd-6085a533": {
 "cj_id": "1865968477409267712",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Olive Green",
@@ -84053,7 +84361,7 @@
 },
 "sd-61609100": {
 "cj_id": "2507210534461609100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Apricot",
@@ -84409,7 +84717,7 @@
 },
 "sd-61609500": {
 "cj_id": "2410250556561609500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -84709,7 +85017,7 @@
 },
 "sd-61613500": {
 "cj_id": "2408131237461613500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Beige",
@@ -86026,7 +86334,7 @@
 },
 "sd-619da325": {
 "cj_id": "1895019230472605697",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Style1",
@@ -86143,7 +86451,7 @@
 },
 "sd-61c08357": {
 "cj_id": "2602010854241609600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -86917,7 +87225,7 @@
 },
 "sd-630f0aa7": {
 "cj_id": "1700019161369423872",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -87539,7 +87847,7 @@
 },
 "sd-63436802": {
 "cj_id": "2075408791263436802",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Grey",
@@ -88208,7 +88516,7 @@
 },
 "sd-63d17081": {
 "cj_id": "1744279847674847232",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Beige",
@@ -88634,7 +88942,7 @@
 },
 "sd-63ea252c": {
 "cj_id": "F44B20B0-8041-41F6-A09B-1E5E6E080A89",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -89143,7 +89451,7 @@
 },
 "sd-64489aa4": {
 "cj_id": "2507100616231626100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -89611,7 +89919,7 @@
 },
 "sd-64513280": {
 "cj_id": "1746489372364513280",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Red",
@@ -89833,7 +90141,7 @@
 },
 "sd-64850568": {
 "cj_id": "2407231003331617200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -90594,7 +90902,7 @@
 },
 "sd-655f243b": {
 "cj_id": "2510070804221637900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -91265,7 +91573,7 @@
 },
 "sd-65663234": {
 "cj_id": "1976122580765663234",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "",
@@ -91292,7 +91600,7 @@
 },
 "sd-659874ce": {
 "cj_id": "1613459840502870016",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Grey",
@@ -91466,7 +91774,7 @@
 },
 "sd-66700032": {
 "cj_id": "1403199690966700032",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "LIGHT GREY",
@@ -91731,7 +92039,7 @@
 },
 "sd-67185664": {
 "cj_id": "1603940339667185664",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -92477,7 +92785,7 @@
 },
 "sd-67dc8351": {
 "cj_id": "2406130751191613000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -93636,7 +93944,7 @@
 },
 "sd-6879f778": {
 "cj_id": "1948311701525520385",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Grey",
@@ -93991,7 +94299,7 @@
 },
 "sd-6908806f": {
 "cj_id": "2408160538251612600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Dark Blue",
@@ -94102,7 +94410,7 @@
 },
 "sd-690e68ae": {
 "cj_id": "2501070523281608200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Beige",
@@ -96118,7 +96426,7 @@
 },
 "sd-6b3301aa": {
 "cj_id": "2409031456321612800",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -97067,7 +97375,7 @@
 },
 "sd-6c175d2e": {
 "cj_id": "2502250847031600400",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -97283,7 +97591,7 @@
 },
 "sd-6c839932": {
 "cj_id": "1567455260921311232",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -97401,7 +97709,7 @@
 },
 "sd-6d1725fb": {
 "cj_id": "1731197062328365056",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
@@ -98145,7 +98453,7 @@
 },
 "sd-6ed06b45": {
 "cj_id": "1492365372576370688",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -98256,7 +98564,7 @@
 },
 "sd-6f471ee4": {
 "cj_id": "1736707243585835008",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Gray",
@@ -98878,7 +99186,7 @@
 },
 "sd-6f808d6c": {
 "cj_id": "2408310636101621300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Light Khaki",
@@ -99129,7 +99437,7 @@
 },
 "sd-70f5676b": {
 "cj_id": "1783802128457277440",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Apricot",
@@ -99614,7 +99922,7 @@
 },
 "sd-71629900": {
 "cj_id": "2601070947371629900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Dark Brown",
@@ -99832,12 +100140,47 @@
 "image": "https://cf.cjdropshipping.com/quick/product/f7b2e803-f36c-457f-8ddd-15f7d5ca418c.jpg",
 "size": "XS",
 "vid": "2611110457461609800"
+},
+{
+"color": "Khaki",
+"cost": 16.49,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/14/05/40fedc12-52f0-4c65-b603-5f2131d2434a.jpg",
+"size": "S",
+"vid": "2612140527381634900"
+},
+{
+"color": "Khaki",
+"cost": 16.49,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/14/05/40fedc12-52f0-4c65-b603-5f2131d2434a.jpg",
+"size": "M",
+"vid": "2612140527381634901"
+},
+{
+"color": "Khaki",
+"cost": 16.49,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/14/05/40fedc12-52f0-4c65-b603-5f2131d2434a.jpg",
+"size": "L",
+"vid": "2612140527381634902"
+},
+{
+"color": "Khaki",
+"cost": 16.49,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/14/05/40fedc12-52f0-4c65-b603-5f2131d2434a.jpg",
+"size": "XL",
+"vid": "2612140527381634903"
+},
+{
+"color": "Khaki",
+"cost": 16.49,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/14/05/40fedc12-52f0-4c65-b603-5f2131d2434a.jpg",
+"size": "XXL",
+"vid": "2612140527381634904"
 }
 ]
 },
 "sd-71807744": {
 "cj_id": "1701064754971807744",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -100304,7 +100647,7 @@
 },
 "sd-71c1b875": {
 "cj_id": "1723601949104283648",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -101008,7 +101351,7 @@
 },
 "sd-72426d6a": {
 "cj_id": "1737725404842041344",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Wine Red",
@@ -101399,7 +101742,7 @@
 },
 "sd-727d03f9": {
 "cj_id": "2410210927321625100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -101622,11 +101965,11 @@
 },
 "sd-72a1950c": {
 "cj_id": "11648ED0-19C0-4154-919A-A916BE6B0913",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
-"cost": 6.97,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2024/10/27/02/ce8799d5-ef15-46ff-9f01-effcb3fdfe5c.jpg",
 "size": "M",
 "vid": "06ADE239-8886-4352-A5DA-583EF3D2FC31"
@@ -101640,56 +101983,56 @@
 },
 {
 "color": "Black",
-"cost": 8.64,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2023/12/20/05/a82fb572-e2c4-4601-9f0a-216e50e107ad.jpg?bid=2406121204521943800",
 "size": "S",
 "vid": "1455461051813466112"
 },
 {
 "color": "Black",
-"cost": 8.64,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2023/12/20/05/a82fb572-e2c4-4601-9f0a-216e50e107ad.jpg?bid=2406121204521943800",
 "size": "M",
 "vid": "1455461051813466113"
 },
 {
 "color": "Black",
-"cost": 8.64,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2023/12/20/05/a82fb572-e2c4-4601-9f0a-216e50e107ad.jpg?bid=2406121204521943800",
 "size": "L",
 "vid": "1455461051817660416"
 },
 {
 "color": "Black",
-"cost": 8.64,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2023/12/20/05/a82fb572-e2c4-4601-9f0a-216e50e107ad.jpg?bid=2406121204521943800",
 "size": "XL",
 "vid": "1455461051817660417"
 },
 {
 "color": "Light blue",
-"cost": 8.64,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2023/12/06/01/c7bb6e67-20c6-48a6-af61-57241b28b13c.jpg?bid=2406121204541941100",
 "size": "S",
 "vid": "1455461051821854720"
 },
 {
 "color": "Light blue",
-"cost": 8.64,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2023/12/06/01/c7bb6e67-20c6-48a6-af61-57241b28b13c.jpg?bid=2406121204541941100",
 "size": "M",
 "vid": "1455461051821854721"
 },
 {
 "color": "Light blue",
-"cost": 8.64,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2023/12/06/01/c7bb6e67-20c6-48a6-af61-57241b28b13c.jpg?bid=2406121204541941100",
 "size": "L",
 "vid": "1455461051826049024"
 },
 {
 "color": "Light blue",
-"cost": 8.64,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2023/12/06/01/c7bb6e67-20c6-48a6-af61-57241b28b13c.jpg?bid=2406121204541941100",
 "size": "XL",
 "vid": "1455461051830243328"
@@ -101724,28 +102067,28 @@
 },
 {
 "color": "White",
-"cost": 8.64,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2023/12/27/10/f984af29-004b-4ad7-9cc1-863347f45a1c.jpg?bid=2406121204581948400",
 "size": "L",
 "vid": "18C984A0-652B-4B0E-B741-E34A9DDEF27F"
 },
 {
 "color": "White",
-"cost": 8.64,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2023/12/27/10/f984af29-004b-4ad7-9cc1-863347f45a1c.jpg?bid=2406121204581948400",
 "size": "M",
 "vid": "321B848C-557A-4D80-801D-9C9E32BB47AA"
 },
 {
 "color": "Pink",
-"cost": 6.97,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2024/10/27/02/ce8799d5-ef15-46ff-9f01-effcb3fdfe5c.jpg",
 "size": "XL",
 "vid": "41FBDE62-8ADF-4E6B-9A4F-30D6E4D29CC0"
 },
 {
 "color": "White",
-"cost": 8.64,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2023/12/27/10/f984af29-004b-4ad7-9cc1-863347f45a1c.jpg?bid=2406121204581948400",
 "size": "XL",
 "vid": "42EEBCF3-4821-4177-A812-AE3C6DCFC15D"
@@ -101766,7 +102109,7 @@
 },
 {
 "color": "Pink",
-"cost": 6.97,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2024/10/27/02/ce8799d5-ef15-46ff-9f01-effcb3fdfe5c.jpg",
 "size": "S",
 "vid": "5B0DE833-D681-42BA-99B5-BF3C3171191B"
@@ -101780,14 +102123,14 @@
 },
 {
 "color": "Pink",
-"cost": 6.97,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2024/10/27/02/ce8799d5-ef15-46ff-9f01-effcb3fdfe5c.jpg",
 "size": "L",
 "vid": "AEC2C9B3-79A6-4625-8926-0A96E70FD350"
 },
 {
 "color": "White",
-"cost": 8.64,
+"cost": 10.42,
 "image": "https://oss-cf.cjdropshipping.com/product/2023/12/27/10/f984af29-004b-4ad7-9cc1-863347f45a1c.jpg?bid=2406121204581948400",
 "size": "S",
 "vid": "C64395B0-D87A-4E62-B3DD-19B8A3313B03"
@@ -102549,7 +102892,7 @@
 },
 "sd-748db116": {
 "cj_id": "1693113499167236096",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -103248,7 +103591,7 @@
 },
 "sd-74947328": {
 "cj_id": "1622784904574947328",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
@@ -103534,7 +103877,7 @@
 },
 "sd-74b3fdf3": {
 "cj_id": "2507230806231602900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Apricot",
@@ -104214,12 +104557,19 @@
 "image": "https://oss-cf.cjdropshipping.com/product/2026/11/11/02/6da0b347-62a8-48c3-bb29-58d45238caff.jpg",
 "size": "XL",
 "vid": "2611170150061626900"
+},
+{
+"color": "Set 9",
+"cost": 11.31,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/07/08/2ce757a8-588e-4ae9-80b9-4eb67b991796.jpg",
+"size": "XL",
+"vid": "2612070803521642200"
 }
 ]
 },
 "sd-74b5ee06": {
 "cj_id": "2604020650071623700",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -104785,7 +105135,7 @@
 },
 "sd-7506cf77": {
 "cj_id": "1762772658866888704",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -105234,12 +105584,26 @@
 "image": "https://cf.cjdropshipping.com/quick/product/de79dfbc-2381-4c7f-94ea-46e554019538.jpg",
 "size": "3XL",
 "vid": "2611270130371611000"
+},
+{
+"color": "Gold",
+"cost": 7.81,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/17/11/d294c205-985d-4b04-93d7-e555cbb4ab65.jpg",
+"size": "3XL",
+"vid": "2612171135331630500"
+},
+{
+"color": "Gold",
+"cost": 7.81,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/17/11/d294c205-985d-4b04-93d7-e555cbb4ab65.jpg",
+"size": "XXL",
+"vid": "2612171135331630501"
 }
 ]
 },
 "sd-75132e8d": {
 "cj_id": "2410140201241602900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -105385,7 +105749,7 @@
 },
 "sd-752d951e": {
 "cj_id": "2603310909491617400",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -106409,7 +106773,7 @@
 },
 "sd-76935680": {
 "cj_id": "1417729327876935680",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -106604,7 +106968,7 @@
 },
 "sd-76f7ced0": {
 "cj_id": "1939144553077264386",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Grey",
@@ -106783,7 +107147,7 @@
 },
 "sd-77ad2dd5": {
 "cj_id": "1658379361361338368",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -107346,7 +107710,7 @@
 },
 "sd-78411d26": {
 "cj_id": "2504300512351610900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Camel",
@@ -107688,7 +108052,7 @@
 },
 "sd-78d4c668": {
 "cj_id": "2412190132411622600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Silver",
@@ -107715,7 +108079,7 @@
 },
 "sd-7952906c": {
 "cj_id": "2504171033081600100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Light Gray",
@@ -107861,7 +108225,7 @@
 },
 "sd-79a36317": {
 "cj_id": "1758382508464414720",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -108560,7 +108924,7 @@
 },
 "sd-7a9e15ab": {
 "cj_id": "2603090851041631800",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -109070,7 +109434,7 @@
 },
 "sd-7aa09ebb": {
 "cj_id": "1565692431583162368",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -109132,7 +109496,7 @@
 },
 "sd-7ad3fb98": {
 "cj_id": "2408080841531628900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Yellow",
@@ -109530,7 +109894,7 @@
 },
 "sd-7b25f982": {
 "cj_id": "1699316387686133760",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Gray",
@@ -109879,7 +110243,7 @@
 },
 "sd-7ba5b833": {
 "cj_id": "1906662523756892161",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -110345,7 +110709,7 @@
 },
 "sd-7d2450f8": {
 "cj_id": "1797507340283940864",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -111023,7 +111387,7 @@
 },
 "sd-7dc7fbc0": {
 "cj_id": "91CD22EB-C2A3-4A16-A250-2FB17DC7FBC0",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -111761,7 +112125,7 @@
 },
 "sd-7f91700f": {
 "cj_id": "2606121011331607200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black And White",
@@ -112508,7 +112872,7 @@
 },
 "sd-7faf1c26": {
 "cj_id": "BF1CB4F9-B017-4753-A7E0-56467FAF1C26",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Sky blue",
@@ -113148,7 +113512,7 @@
 },
 "sd-81601300": {
 "cj_id": "2509270142181601300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Flower Gray",
@@ -113893,7 +114257,7 @@
 },
 "sd-81619100": {
 "cj_id": "2601040530381619100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -114531,7 +114895,7 @@
 },
 "sd-81722880": {
 "cj_id": "1718823054681722880",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -114915,389 +115279,389 @@
 },
 "sd-8183333b": {
 "cj_id": "14601B99-7877-40FF-A65D-836E656E3123",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1869299956116.jpg",
 "size": "L",
 "vid": "00A6112C-8838-468B-A5E5-87E8B695D4AF"
 },
 {
 "color": "Black",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/5033050433548.png",
 "size": "3XL",
 "vid": "0AE11B43-02E8-49E2-80BB-CB4111CD235F"
 },
 {
 "color": "Champagne",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1476893696436.jpg",
 "size": "5XL",
 "vid": "0D1AFA97-562E-4747-99AC-EFD1A64B171A"
 },
 {
 "color": "Black",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/5033050433548.png",
 "size": "S",
 "vid": "1165C72B-2C20-481B-AB7D-D488D9783B90"
 },
 {
 "color": "Pink",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1523764331015.png",
 "size": "M",
 "vid": "138EA7CA-6438-415D-8110-B05B714482A8"
 },
 {
 "color": "Champagne",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1476893696436.jpg",
 "size": "XL",
 "vid": "177D8D71-C184-48AF-BFD1-F0DE7E48716E"
 },
 {
 "color": "Champagne",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1476893696436.jpg",
 "size": "4XL",
 "vid": "1DDEB300-2E39-4EF3-B89F-CEF421A7B3F2"
 },
 {
 "color": "Green",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1869299956116.jpg",
 "size": "S",
 "vid": "1E9DF07F-9EF8-4FAD-8207-F401A5BCD70D"
 },
 {
 "color": "Champagne",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1476893696436.jpg",
 "size": "L",
 "vid": "1F353E10-9302-44BE-98DA-7864AAD8BB7F"
 },
 {
 "color": "Grey",
-"cost": 6.15,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/2052/51504719866060.jpg",
 "size": "S",
 "vid": "2094E3FC-B597-40E5-81BB-EDA7D9C675D5"
 },
 {
 "color": "Champagne",
-"cost": 5.31,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1476893696436.jpg",
 "size": "XS",
 "vid": "2508250531001611400"
 },
 {
 "color": "Navy Blue",
-"cost": 5.56,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/16674195911770.jpg",
 "size": "XS",
 "vid": "2609200532001615700"
 },
 {
 "color": "Champagne",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1476893696436.jpg",
 "size": "M",
 "vid": "29A75E7B-E977-4C8A-8A1A-D1BE76491C84"
 },
 {
 "color": "Wine red",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1488812344618.png",
 "size": "L",
 "vid": "2CC6106D-3E33-43C4-A6A3-4D1A94825FAA"
 },
 {
 "color": "Champagne",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1476893696436.jpg",
 "size": "2XL",
 "vid": "33E0C228-F8CD-4047-AE40-389AA271EFE5"
 },
 {
 "color": "Pink",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1523764331015.png",
 "size": "5XL",
 "vid": "3EF5C976-7866-44AA-ABA5-EE4C66F7443C"
 },
 {
 "color": "Grey",
-"cost": 6.15,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/2052/51504719866060.jpg",
 "size": "2XL",
 "vid": "43AB4D97-D01D-4188-8E94-21591D540317"
 },
 {
 "color": "Grey",
-"cost": 6.15,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/2052/51504719866060.jpg",
 "size": "L",
 "vid": "446D358B-D8AA-4289-B467-77F777A205F7"
 },
 {
 "color": "Navy Blue",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/16674195911770.jpg",
 "size": "3XL",
 "vid": "4E2C9BFC-6E02-4CB0-891A-F9370E126347"
 },
 {
 "color": "Pink",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1523764331015.png",
 "size": "3XL",
 "vid": "5237A75F-56DE-4617-8266-4131C6BB8B6C"
 },
 {
 "color": "Green",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1869299956116.jpg",
 "size": "5XL",
 "vid": "573EE208-AA1B-429E-9F8F-7496B823C1BC"
 },
 {
 "color": "Pink",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1523764331015.png",
 "size": "L",
 "vid": "5A36DCD4-CE71-47AA-8586-A638B39E875D"
 },
 {
 "color": "Pink",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1523764331015.png",
 "size": "4XL",
 "vid": "5A554FE1-352C-4E3F-B4F3-589A57CBA3DA"
 },
 {
 "color": "Navy Blue",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/16674195911770.jpg",
 "size": "XL",
 "vid": "5FE139B9-B11B-4685-B7F8-1A1E59E5CE70"
 },
 {
 "color": "Wine red",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1488812344618.png",
 "size": "3XL",
 "vid": "6B8320B0-D5D7-4F36-AC5E-0258D5FB12AF"
 },
 {
 "color": "Wine red",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1488812344618.png",
 "size": "5XL",
 "vid": "6EDF9E8A-D904-4A5B-9462-F8F5210BC9E9"
 },
 {
 "color": "Black",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/5033050433548.png",
 "size": "2XL",
 "vid": "73D4B77C-2E2A-45B8-B485-BA2717973DE0"
 },
 {
 "color": "Green",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1869299956116.jpg",
 "size": "XL",
 "vid": "7CF89340-A552-4674-9FAE-40A2A5EA73EC"
 },
 {
 "color": "Wine red",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1488812344618.png",
 "size": "XL",
 "vid": "81252D16-7622-47E7-9B39-A6F745B4FC0E"
 },
 {
 "color": "Black",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/5033050433548.png",
 "size": "5XL",
 "vid": "83E12B96-A9FD-4222-9BD6-CE0802DA7880"
 },
 {
 "color": "Navy Blue",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/16674195911770.jpg",
 "size": "5XL",
 "vid": "9029CF03-2A65-439E-9269-00906C1D8EB3"
 },
 {
 "color": "Wine red",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1488812344618.png",
 "size": "2XL",
 "vid": "936F20E9-2657-485E-8AE6-E23E226910F8"
 },
 {
 "color": "Wine red",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1488812344618.png",
 "size": "S",
 "vid": "9386C653-F541-43D7-8318-BB093BAB947E"
 },
 {
 "color": "Navy Blue",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/16674195911770.jpg",
 "size": "S",
 "vid": "9CDD967D-0EBE-47ED-9626-179A77A6EEE5"
 },
 {
 "color": "Champagne",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1476893696436.jpg",
 "size": "3XL",
 "vid": "A9D57284-0599-476F-8B13-E224E511E905"
 },
 {
 "color": "Pink",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1523764331015.png",
 "size": "S",
 "vid": "AAA26DA6-549B-44D6-AF8F-0A52EC9A6E31"
 },
 {
 "color": "Grey",
-"cost": 6.15,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/2052/51504719866060.jpg",
 "size": "XL",
 "vid": "B318C7AB-280E-46F0-88AD-35044E9D4607"
 },
 {
 "color": "Green",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1869299956116.jpg",
 "size": "4XL",
 "vid": "B4D2AC2B-6C0B-4D54-AEDE-1723720AAC46"
 },
 {
 "color": "Champagne",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1476893696436.jpg",
 "size": "S",
 "vid": "B8122BB7-92CE-49FA-8FA8-64B1502AEAE3"
 },
 {
 "color": "Navy Blue",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/16674195911770.jpg",
 "size": "L",
 "vid": "BA411CBA-2145-40BD-B4C8-B60E23DD21B6"
 },
 {
 "color": "Navy Blue",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/16674195911770.jpg",
 "size": "2XL",
 "vid": "C07F9B8C-5BD7-4931-84DD-92EE60F9AD4B"
 },
 {
 "color": "Pink",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1523764331015.png",
 "size": "XL",
 "vid": "C19B52FE-5CCE-40AB-B134-3BC1275D1028"
 },
 {
 "color": "Navy Blue",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/16674195911770.jpg",
 "size": "4XL",
 "vid": "C8A5D23C-B503-477A-84F1-A02CBE836457"
 },
 {
 "color": "Green",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1869299956116.jpg",
 "size": "M",
 "vid": "CA1FFCC2-8FA0-443D-865F-835D60720FF7"
 },
 {
 "color": "Black",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/5033050433548.png",
 "size": "L",
 "vid": "D53BD259-35B9-4F32-A572-AB655A0698F7"
 },
 {
 "color": "Navy Blue",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/16674195911770.jpg",
 "size": "M",
 "vid": "D54E2D4B-B381-4EAE-93EA-8ABCE3E8DCF8"
 },
 {
 "color": "Wine red",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1488812344618.png",
 "size": "M",
 "vid": "DA99164A-BED5-4F9D-A4AE-7215F2F86E8E"
 },
 {
 "color": "Wine red",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1488812344618.png",
 "size": "4XL",
 "vid": "E3C4A4B8-B031-40D5-B3D7-F918AA2A124C"
 },
 {
 "color": "Green",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1869299956116.jpg",
 "size": "3XL",
 "vid": "E51D0034-9644-4EE0-A3B4-49F5452A1612"
 },
 {
 "color": "Pink",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/1523764331015.png",
 "size": "2XL",
 "vid": "E679C284-DE60-448E-8B84-0F241F3C0561"
 },
 {
 "color": "Green",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/15360768/1869299956116.jpg",
 "size": "2XL",
 "vid": "EB532B0B-1A84-4ECF-AD8D-CAA75E9BC070"
 },
 {
 "color": "Black",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/5033050433548.png",
 "size": "M",
 "vid": "EC37606E-75CC-444B-B06D-E82EAB09599C"
 },
 {
 "color": "Black",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/5033050433548.png",
 "size": "4XL",
 "vid": "EED77CD1-F6E2-4C02-9186-10B75EB1871B"
 },
 {
 "color": "Grey",
-"cost": 6.15,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/2052/51504719866060.jpg",
 "size": "M",
 "vid": "F61C7D3C-D094-448C-AADD-1BDBDA30FE6D"
 },
 {
 "color": "Black",
-"cost": 5.73,
+"cost": 8.33,
 "image": "https://cf.cjdropshipping.com/20200214/5033050433548.png",
 "size": "XL",
 "vid": "FADD663A-275F-452A-ACB8-803FC43B82A4"
@@ -115618,7 +115982,7 @@
 },
 "sd-826a89bc": {
 "cj_id": "2406260252401604200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -116211,7 +116575,7 @@
 },
 "sd-82bb675b": {
 "cj_id": "2411011225461621300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -116385,7 +116749,7 @@
 },
 "sd-8301b864": {
 "cj_id": "1DB82830-5C0F-4276-B0F0-CDA1A0E0408A",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -117366,7 +117730,7 @@
 },
 "sd-84153588": {
 "cj_id": "1685160219321569280",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -117547,7 +117911,7 @@
 },
 "sd-84e13422": {
 "cj_id": "31EEA9B8-B147-4044-BB6F-4DFC9BFBB477",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -118246,7 +118610,7 @@
 },
 "sd-85941875": {
 "cj_id": "1900020639109451777",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -118721,7 +119085,7 @@
 },
 "sd-87659801": {
 "cj_id": "1763394123878780928",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -118895,7 +119259,7 @@
 },
 "sd-87df6d73": {
 "cj_id": "090CEF84-CF09-4076-BB7B-810787DF6D73",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -119220,7 +119584,7 @@
 },
 "sd-88cf36f7": {
 "cj_id": "1738882094555729920",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -119606,7 +119970,7 @@
 },
 "sd-89beb285": {
 "cj_id": "2501050323411603000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Gray",
@@ -120353,7 +120717,7 @@
 },
 "sd-8a691158": {
 "cj_id": "2507020334311623100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "KE108 Leather Tag Black",
@@ -121063,7 +121427,7 @@
 },
 "sd-8bb7bbfb": {
 "cj_id": "1779495048112394240",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Yellow",
@@ -121139,7 +121503,7 @@
 },
 "sd-8bc0b5b8": {
 "cj_id": "2503170300241605800",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -121963,7 +122327,7 @@
 },
 "sd-8d140124": {
 "cj_id": "1525708269971582976",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Grey",
@@ -122882,7 +123246,7 @@
 },
 "sd-8e57465d": {
 "cj_id": "2510240653431600800",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Red",
@@ -123636,7 +124000,7 @@
 },
 "sd-8e89d8c0": {
 "cj_id": "1805434004247040000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -124192,7 +124556,7 @@
 },
 "sd-8f26939e": {
 "cj_id": "FCC62DBF-994A-402D-9746-FA9C8F26939E",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -124980,7 +125344,7 @@
 },
 "sd-906984f0": {
 "cj_id": "2410170141051621000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Apricot",
@@ -125672,7 +126036,7 @@
 },
 "sd-91072672": {
 "cj_id": "1803673832709312512",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -125951,7 +126315,7 @@
 },
 "sd-91481da6": {
 "cj_id": "1822924095865376768",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Red",
@@ -126097,7 +126461,7 @@
 },
 "sd-91600400": {
 "cj_id": "2508240840191600400",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Navy Blue",
@@ -126284,7 +126648,7 @@
 },
 "sd-91608300": {
 "cj_id": "2511140150591608300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "21 Black",
@@ -126682,7 +127046,7 @@
 },
 "sd-91611300": {
 "cj_id": "2507250602091611300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -127552,7 +127916,7 @@
 },
 "sd-91628600": {
 "cj_id": "2510250149391628600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -127768,7 +128132,7 @@
 },
 "sd-91636200": {
 "cj_id": "2511260536391636200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Army Green",
@@ -127984,7 +128348,7 @@
 },
 "sd-916b72c3": {
 "cj_id": "1763482674724868096",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Red",
@@ -128583,7 +128947,7 @@
 },
 "sd-91835392": {
 "cj_id": "1603264038891835392",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black panther print",
@@ -129581,7 +129945,7 @@
 },
 "sd-919d68ca": {
 "cj_id": "1702164523844640768",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Beige",
@@ -129916,7 +130280,7 @@
 },
 "sd-92010240": {
 "cj_id": "1730854796192010240",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -130006,7 +130370,7 @@
 },
 "sd-92137472": {
 "cj_id": "1702284836092137472",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Santa Claus",
@@ -130228,7 +130592,7 @@
 },
 "sd-9343f94b": {
 "cj_id": "1865697592580395008",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Army Green",
@@ -131498,7 +131862,7 @@
 },
 "sd-94321a7f": {
 "cj_id": "1862390852417900544",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -132027,7 +132391,7 @@
 },
 "sd-94f04878": {
 "cj_id": "1861296540783366144",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -133755,7 +134119,7 @@
 },
 "sd-95c64d35": {
 "cj_id": "2510080528461655100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -134607,7 +134971,7 @@
 },
 "sd-96253696": {
 "cj_id": "1834846687396253696",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Coffee",
@@ -134944,7 +135308,7 @@
 },
 "sd-96fd9130": {
 "cj_id": "2509250212111613000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -135629,7 +135993,7 @@
 },
 "sd-97bff1b8": {
 "cj_id": "1624701980914495488",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -136279,7 +136643,7 @@
 },
 "sd-97da3488": {
 "cj_id": "25FA2632-0F94-4117-87E1-49DA97DA3488",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Army Green",
@@ -136600,7 +136964,7 @@
 },
 "sd-98463488": {
 "cj_id": "1723881728198463488",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Grey",
@@ -137825,7 +138189,7 @@
 },
 "sd-99d6b1a4": {
 "cj_id": "1433339687266816000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -138551,7 +138915,7 @@
 },
 "sd-9ad434ae": {
 "cj_id": "1818829384552697856",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -138662,7 +139026,7 @@
 },
 "sd-9ae1fbbb": {
 "cj_id": "2407100531461611200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -138843,7 +139207,7 @@
 },
 "sd-9b9d0f1e": {
 "cj_id": "70551067-8A08-4F76-AECB-2600631931B7",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Dark grey",
@@ -139451,7 +139815,7 @@
 },
 "sd-9c16ff2c": {
 "cj_id": "1770008346322542592",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Orange",
@@ -139674,7 +140038,7 @@
 },
 "sd-9c5c1a6f": {
 "cj_id": "1817857406597484544",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -140036,7 +140400,7 @@
 },
 "sd-9c8e26f3": {
 "cj_id": "2501050426511620600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -140602,7 +140966,7 @@
 },
 "sd-9d3ebeb8": {
 "cj_id": "2501150817351620900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -140818,7 +141182,7 @@
 },
 "sd-9d4704eb": {
 "cj_id": "1931233444869701634",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Beige",
@@ -141589,7 +141953,7 @@
 },
 "sd-a047970d": {
 "cj_id": "2412060614241625800",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -141735,7 +142099,7 @@
 },
 "sd-a0f032e8": {
 "cj_id": "2505240204451615000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Gold",
@@ -142524,7 +142888,7 @@
 },
 "sd-a1659d95": {
 "cj_id": "1614174544607064064",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -143535,7 +143899,7 @@
 },
 "sd-a2b90c69": {
 "cj_id": "2605110306491633000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -143835,7 +144199,7 @@
 },
 "sd-a2f4a5f6": {
 "cj_id": "1894586667133739009",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "1Color",
@@ -143925,7 +144289,7 @@
 },
 "sd-a333af36": {
 "cj_id": "1676523844380659712",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -144441,7 +144805,7 @@
 },
 "sd-a4916548": {
 "cj_id": "44766FB8-6AB4-4F03-AF7A-C4655B52ED53",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -144690,7 +145054,7 @@
 },
 {
 "color": "Gray",
-"cost": 13.8,
+"cost": 10.94,
 "image": "https://cf.cjdropshipping.com/15414336/2413275990984.jpg",
 "size": "XL",
 "vid": "8D4C4F05-7C25-4BAC-BA8D-617E5EB2D7BD"
@@ -145964,7 +146328,7 @@
 },
 "sd-a778fee1": {
 "cj_id": "1785155794552901632",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -147128,7 +147492,7 @@
 },
 "sd-a82858ce": {
 "cj_id": "BB3F2D46-EB14-4D45-94B1-CF00A82858CE",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Light grey",
@@ -147516,6 +147880,104 @@
 "vid": "2611130115251604500"
 },
 {
+"color": "Set4",
+"cost": 18.24,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/11/13/01/b202d686-8fc4-4e92-9cfc-18f7b8797e40.jpg",
+"size": "M",
+"vid": "2612111256031660100"
+},
+{
+"color": "Set4",
+"cost": 18.24,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/11/13/01/b202d686-8fc4-4e92-9cfc-18f7b8797e40.jpg",
+"size": "L",
+"vid": "2612111256031660101"
+},
+{
+"color": "Set4",
+"cost": 18.24,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/11/13/01/b202d686-8fc4-4e92-9cfc-18f7b8797e40.jpg",
+"size": "XL",
+"vid": "2612111256031660102"
+},
+{
+"color": "Set4",
+"cost": 18.24,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/11/13/01/b202d686-8fc4-4e92-9cfc-18f7b8797e40.jpg",
+"size": "2XL",
+"vid": "2612111256031660103"
+},
+{
+"color": "Set5",
+"cost": 12.16,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/13/12/9f4c2029-fb21-4727-81c9-d217ef61c1f1.jpg",
+"size": "S",
+"vid": "2612131234491613500"
+},
+{
+"color": "Set5",
+"cost": 12.16,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/13/12/9f4c2029-fb21-4727-81c9-d217ef61c1f1.jpg",
+"size": "M",
+"vid": "2612131234491613501"
+},
+{
+"color": "Set5",
+"cost": 12.16,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/13/12/9f4c2029-fb21-4727-81c9-d217ef61c1f1.jpg",
+"size": "L",
+"vid": "2612131234491613502"
+},
+{
+"color": "Set5",
+"cost": 12.16,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/13/12/9f4c2029-fb21-4727-81c9-d217ef61c1f1.jpg",
+"size": "XL",
+"vid": "2612131234491613503"
+},
+{
+"color": "Set5",
+"cost": 10.42,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/13/12/9f4c2029-fb21-4727-81c9-d217ef61c1f1.jpg",
+"size": "2XL",
+"vid": "2612131234491613504"
+},
+{
+"color": "Set6",
+"cost": 12.16,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/16/06/bfc79c4f-2762-4ddf-9bc1-ed1cac674481.jpg",
+"size": "S",
+"vid": "2612160645061603200"
+},
+{
+"color": "Set6",
+"cost": 12.16,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/16/06/bfc79c4f-2762-4ddf-9bc1-ed1cac674481.jpg",
+"size": "M",
+"vid": "2612160645061603201"
+},
+{
+"color": "Set6",
+"cost": 12.16,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/16/06/bfc79c4f-2762-4ddf-9bc1-ed1cac674481.jpg",
+"size": "L",
+"vid": "2612160645061603202"
+},
+{
+"color": "Set6",
+"cost": 12.16,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/16/06/bfc79c4f-2762-4ddf-9bc1-ed1cac674481.jpg",
+"size": "XL",
+"vid": "2612160645061603203"
+},
+{
+"color": "Set6",
+"cost": 10.42,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/16/06/bfc79c4f-2762-4ddf-9bc1-ed1cac674481.jpg",
+"size": "2XL",
+"vid": "2612160706011621600"
+},
+{
 "color": "Light grey",
 "cost": 6.08,
 "image": "https://cf.cjdropshipping.com/15729696/10023931646520.jpg",
@@ -147638,7 +148100,7 @@
 },
 "sd-aa15e648": {
 "cj_id": "1695269294843637760",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -149010,7 +149472,7 @@
 },
 "sd-ad049a63": {
 "cj_id": "1760164965295599616",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -149667,7 +150129,7 @@
 },
 "sd-ad0c3e1e": {
 "cj_id": "2503180308141617300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Gray",
@@ -149882,7 +150344,7 @@
 },
 "sd-ada207f9": {
 "cj_id": "1374958127228784640",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Red wine",
@@ -150356,7 +150818,7 @@
 },
 "sd-af22fca2": {
 "cj_id": "2407220420541628500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -150642,7 +151104,7 @@
 },
 "sd-af4ce632": {
 "cj_id": "EE20F684-B6B7-4594-BA96-1B66825B92BC",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Navy",
@@ -151320,7 +151782,7 @@
 },
 "sd-afa295b2": {
 "cj_id": "1810515843856879616",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -151368,7 +151830,7 @@
 },
 "sd-b02f2930": {
 "cj_id": "1636999951756570624",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -151763,7 +152225,7 @@
 },
 "sd-b1e12f1c": {
 "cj_id": "07F09A2D-957A-411B-AC76-77AEA775640E",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -152315,7 +152777,7 @@
 },
 "sd-b1fda77e": {
 "cj_id": "1897527254880997377",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -152447,7 +152909,7 @@
 },
 "sd-b26d77c1": {
 "cj_id": "BE0EEB33-4AF2-479D-987B-E5CED588BA81",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -152705,7 +153167,7 @@
 },
 "sd-b29480a1": {
 "cj_id": "1590620094701514752",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -153131,7 +153593,7 @@
 },
 "sd-b29ab568": {
 "cj_id": "1648162355030798336",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Red",
@@ -153759,7 +154221,7 @@
 },
 "sd-b2c19d50": {
 "cj_id": "1897105381963350018",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -153849,7 +154311,7 @@
 },
 "sd-b2c7c856": {
 "cj_id": "1820325381317480448",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Grey",
@@ -154345,7 +154807,7 @@
 },
 "sd-b2dda4e1": {
 "cj_id": "2502100924371610100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -154687,7 +155149,7 @@
 },
 "sd-b31e4470": {
 "cj_id": "1803966336067325952",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Grey",
@@ -156690,7 +157152,7 @@
 },
 "sd-b4bc4503": {
 "cj_id": "2503200646251603100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -157221,7 +157683,7 @@
 },
 "sd-b55255ec": {
 "cj_id": "1871766232124395521",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Burgundy",
@@ -157429,7 +157891,7 @@
 },
 "sd-b5b3c368": {
 "cj_id": "EF1198AA-886E-4EC8-852B-16CCB5B3C368",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Navy Blue",
@@ -157645,7 +158107,7 @@
 },
 "sd-b5d1bcca": {
 "cj_id": "2501090745021612500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -157756,7 +158218,7 @@
 },
 "sd-b5d380e2": {
 "cj_id": "2407090838291607000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
@@ -157965,7 +158427,7 @@
 },
 "sd-b60f011e": {
 "cj_id": "1875752354489069570",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -158683,7 +159145,7 @@
 },
 "sd-b6bffbe5": {
 "cj_id": "1944655378190041089",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -158989,7 +159451,7 @@
 },
 "sd-b8b4cc92": {
 "cj_id": "1866007585519194112",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black and White",
@@ -160460,7 +160922,7 @@
 },
 "sd-ba89c0f3": {
 "cj_id": "1568053519394025472",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -160766,7 +161228,7 @@
 },
 "sd-bc6cd3fc": {
 "cj_id": "2406210835241610500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "No 1 Color",
@@ -162163,7 +162625,7 @@
 },
 "sd-c03145f6": {
 "cj_id": "1718842771848564736",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -163056,7 +163518,7 @@
 },
 "sd-c13549b2": {
 "cj_id": "1935254949792759810",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -163146,7 +163608,7 @@
 },
 "sd-c14d85df": {
 "cj_id": "1750077786309529600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -163201,7 +163663,7 @@
 },
 "sd-c1b893d8": {
 "cj_id": "2503100837471622000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Olive Green",
@@ -163296,7 +163758,7 @@
 },
 "sd-c38e34ad": {
 "cj_id": "2412260804291611900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -163477,7 +163939,7 @@
 },
 "sd-c3c887c0": {
 "cj_id": "1942109441712365570",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -163867,7 +164329,7 @@
 },
 "sd-c408b4d4": {
 "cj_id": "2603290136161618100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Red",
@@ -163901,7 +164363,7 @@
 },
 "sd-c502bec4": {
 "cj_id": "1932622872865849345",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -164352,7 +164814,7 @@
 },
 "sd-c6b979fe": {
 "cj_id": "2008136312864542721",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -164524,7 +164986,7 @@
 },
 "sd-c6f90163": {
 "cj_id": "2504240155561601500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Light Green",
@@ -164949,7 +165411,7 @@
 },
 "sd-c7b23cc1": {
 "cj_id": "2510160352481623200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Apricot",
@@ -165382,7 +165844,7 @@
 },
 "sd-c82ba679": {
 "cj_id": "1764948992892350464",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -166067,7 +166529,7 @@
 },
 "sd-c8ee3dfa": {
 "cj_id": "1944653014300733441",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -166701,7 +167163,7 @@
 },
 "sd-ca29ad65": {
 "cj_id": "1796079040416600064",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -166735,7 +167197,7 @@
 },
 "sd-ca4e6ac8": {
 "cj_id": "2601020552241636800",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Beige White",
@@ -167133,7 +167595,7 @@
 },
 "sd-ca8d79c1": {
 "cj_id": "1564810237473992704",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -167481,7 +167943,7 @@
 },
 "sd-caeb26c7": {
 "cj_id": "1399997106990747648",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Dark Blue",
@@ -167794,7 +168256,7 @@
 },
 "sd-cb5473d3": {
 "cj_id": "2509050921051604500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -168748,7 +169210,7 @@
 },
 "sd-ce9a11c9": {
 "cj_id": "2412230828501605600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Milky White",
@@ -169139,7 +169601,7 @@
 },
 "sd-ceb46800": {
 "cj_id": "1791284114759360512",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Peacock Blue",
@@ -169320,7 +169782,7 @@
 },
 "sd-ced95856": {
 "cj_id": "1905073397427109889",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -169452,7 +169914,7 @@
 },
 "sd-ceda49d9": {
 "cj_id": "1692451612414971904",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -170037,7 +170499,7 @@
 },
 "sd-cfdd8a17": {
 "cj_id": "1903009032223981569",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Redwood",
@@ -170528,7 +170990,7 @@
 },
 "sd-d4b59835": {
 "cj_id": "2602050327361603000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Yellow",
@@ -171163,7 +171625,7 @@
 },
 "sd-d5390d08": {
 "cj_id": "2502270945401626200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -171729,7 +172191,7 @@
 },
 "sd-d5448c60": {
 "cj_id": "1901523182337675265",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -171867,7 +172329,7 @@
 },
 "sd-d67271bf": {
 "cj_id": "58742C92-A78C-486E-A0BC-46F193C73EFD",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -172509,7 +172971,7 @@
 },
 "sd-d779bb1d": {
 "cj_id": "1458261394104389632",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Apricot",
@@ -173075,7 +173537,7 @@
 },
 "sd-d7b63faf": {
 "cj_id": "1699611941666295808",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
@@ -173582,7 +174044,7 @@
 },
 "sd-d90c2cf1": {
 "cj_id": "2501150543121600400",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -174217,7 +174679,7 @@
 },
 "sd-d99bcec3": {
 "cj_id": "1945288489729044482",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
@@ -174391,7 +174853,7 @@
 },
 "sd-da40bb1c": {
 "cj_id": "1726923571592695808",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Orange",
@@ -175060,7 +175522,7 @@
 },
 "sd-daa93349": {
 "cj_id": "B53A2F54-0541-449A-B2A5-640AB8162E61",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Light Blue",
@@ -175513,7 +175975,7 @@
 },
 "sd-dbc363e8": {
 "cj_id": "1684848649588715520",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -176022,7 +176484,7 @@
 },
 "sd-dd9698fe": {
 "cj_id": "2084883841661435906",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Red",
@@ -176293,7 +176755,7 @@
 },
 "sd-de16a96f": {
 "cj_id": "1866002859557801984",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -176425,7 +176887,7 @@
 },
 "sd-de47c3b6": {
 "cj_id": "2409120903011620900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -176837,7 +177299,7 @@
 },
 "sd-de54ab7a": {
 "cj_id": "2509040142191606300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -178051,7 +178513,7 @@
 },
 "sd-df09aa92": {
 "cj_id": "2084881473299263490",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -178092,7 +178554,7 @@
 },
 "sd-df8ab9f3": {
 "cj_id": "2410180151481629000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Red",
@@ -179836,7 +180298,7 @@
 },
 "sd-e15328ee": {
 "cj_id": "2410260303501629900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -180318,7 +180780,7 @@
 },
 "sd-e1bd05af": {
 "cj_id": "E5204DA5-5559-42CC-801F-24207A2D2168",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -180618,7 +181080,7 @@
 },
 "sd-e279c17c": {
 "cj_id": "2504260229101608200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Orange",
@@ -180974,7 +181436,7 @@
 },
 "sd-e2c1c50f": {
 "cj_id": "1705465925572497408",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Khaki",
@@ -181365,7 +181827,7 @@
 },
 "sd-e30a30ab": {
 "cj_id": "1861291625730166784",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -181978,7 +182440,7 @@
 },
 "sd-e392e369": {
 "cj_id": "2508040523511622600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -182194,7 +182656,7 @@
 },
 "sd-e3c813a5": {
 "cj_id": "2406071048191606000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Beige Color",
@@ -182870,7 +183332,7 @@
 },
 "sd-e4ae5dac": {
 "cj_id": "1777231096653029376",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Wine Red",
@@ -183616,7 +184078,7 @@
 },
 "sd-e5354c9c": {
 "cj_id": "1753316882289012736",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -184160,7 +184622,7 @@
 },
 "sd-e5904abd": {
 "cj_id": "1937451563110555649",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -184515,7 +184977,7 @@
 },
 "sd-e670cdbe": {
 "cj_id": "2409100201381607200",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -185087,7 +185549,7 @@
 },
 "sd-e779fa97": {
 "cj_id": "1750036944077205504",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -186030,7 +186492,7 @@
 },
 "sd-e832843d": {
 "cj_id": "1577193169014501376",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Beige",
@@ -187096,7 +187558,7 @@
 },
 "sd-eae490fa": {
 "cj_id": "2410310842371627100",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Peacock Blue",
@@ -187461,6 +187923,62 @@
 "image": "https://oss-cf.cjdropshipping.com/product/2026/10/24/12/8cfa22e5-e0f2-453e-a68b-2b9de7e7970c.jpg",
 "size": "L",
 "vid": "2611191302261635000"
+},
+{
+"color": "Set4",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/13/13/b03bc954-3aba-4447-b532-86c96f353167.jpg",
+"size": "L",
+"vid": "2612131321221608200"
+},
+{
+"color": "Set4",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/13/13/b03bc954-3aba-4447-b532-86c96f353167.jpg",
+"size": "M",
+"vid": "2612131321221608201"
+},
+{
+"color": "Set4",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/13/13/b03bc954-3aba-4447-b532-86c96f353167.jpg",
+"size": "S",
+"vid": "2612131321221608202"
+},
+{
+"color": "Set4",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/13/13/b03bc954-3aba-4447-b532-86c96f353167.jpg",
+"size": "XL",
+"vid": "2612131321221608203"
+},
+{
+"color": "Set5",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/13/13/8ff3e534-abb3-4b3f-8372-a365902e3b92.jpg",
+"size": "L",
+"vid": "2612131321221608204"
+},
+{
+"color": "Set5",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/13/13/8ff3e534-abb3-4b3f-8372-a365902e3b92.jpg",
+"size": "M",
+"vid": "2612131321221608205"
+},
+{
+"color": "Set5",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/13/13/8ff3e534-abb3-4b3f-8372-a365902e3b92.jpg",
+"size": "S",
+"vid": "2612131321221608206"
+},
+{
+"color": "Set5",
+"cost": 11.28,
+"image": "https://oss-cf.cjdropshipping.com/product/2026/12/13/13/8ff3e534-abb3-4b3f-8372-a365902e3b92.jpg",
+"size": "XL",
+"vid": "2612131321221608207"
 }
 ]
 },
@@ -187883,7 +188401,7 @@
 },
 "sd-ed2124ef": {
 "cj_id": "1905194250902458369",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -188363,7 +188881,7 @@
 },
 "sd-ed4a71e9": {
 "cj_id": "2412180750021606000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -188886,7 +189404,7 @@
 },
 "sd-eeee018c": {
 "cj_id": "2409180953011604500",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -189570,7 +190088,7 @@
 },
 "sd-ef5b451f": {
 "cj_id": "2408020140241619300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -189867,7 +190385,7 @@
 },
 "sd-efcb644f": {
 "cj_id": "2501260840391602900",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Green",
@@ -190566,7 +191084,7 @@
 },
 "sd-f044e411": {
 "cj_id": "1593485474306469888",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Purple",
@@ -190900,7 +191418,7 @@
 },
 "sd-f129b76d": {
 "cj_id": "2512071116511629600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Dark Blue",
@@ -191116,7 +191634,7 @@
 },
 "sd-f138a6d9": {
 "cj_id": "1701889174988664832",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "White",
@@ -191376,13 +191894,6 @@
 "image": "https://oss-cf.cjdropshipping.com/product/2023/11/25/05/9f1961f2-308d-4e68-af77-f7719ec2d2ad.jpg?bid=2407011145421941500",
 "size": "S",
 "vid": "1728281458239868928"
-},
-{
-"color": "Ginger",
-"cost": 2.57,
-"image": "https://oss-cf.cjdropshipping.com/product/2025/03/03/05/e7b42f40-11f2-42d7-aa1a-b34794135d29.jpg",
-"size": "L",
-"vid": "2503030511361625400"
 },
 {
 "color": "Ginger",
@@ -192869,7 +193380,7 @@
 },
 "sd-f2546c92": {
 "cj_id": "2501100511011616600",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Branch Pattern",
@@ -193084,7 +193595,7 @@
 },
 "sd-f2892c52": {
 "cj_id": "1608020186840444928",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Grey",
@@ -193783,7 +194294,7 @@
 },
 "sd-f2c2b9fb": {
 "cj_id": "2503241239411623300",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Olive Green",
@@ -194346,7 +194857,7 @@
 },
 "sd-f342f21a": {
 "cj_id": "2406200116541604400",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Apricot",
@@ -194520,7 +195031,7 @@
 },
 "sd-f35be1e3": {
 "cj_id": "1754138114127712256",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Red",
@@ -194826,7 +195337,7 @@
 },
 "sd-f43a029b": {
 "cj_id": "1782588785457369088",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -195028,7 +195539,7 @@
 },
 "sd-f44f740f": {
 "cj_id": "1769582972858019840",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -195444,7 +195955,7 @@
 },
 "sd-f8312e89": {
 "cj_id": "1896461345907970050",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Pink",
@@ -195534,7 +196045,7 @@
 },
 "sd-f8712b5e": {
 "cj_id": "1810550657368608768",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Red",
@@ -195645,7 +196156,7 @@
 },
 "sd-f8957bcb": {
 "cj_id": "2507290520551604800",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Navy Blue",
@@ -196112,7 +196623,7 @@
 },
 "sd-f8f872bd": {
 "cj_id": "2507210653061616000",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Brown",
@@ -196654,7 +197165,7 @@
 },
 "sd-f9a00845": {
 "cj_id": "1834057798351998976",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Apricot",
@@ -198529,7 +199040,7 @@
 },
 "sd-fe07ac0e": {
 "cj_id": "1980919755606945793",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Black",
@@ -198759,7 +199270,7 @@
 },
 "sd-fe11605e": {
 "cj_id": "1920434859099213825",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Blue",
@@ -198903,7 +199414,7 @@
 },
 "sd-fee496e1": {
 "cj_id": "2511180952431623700",
-"fetched": "2026-12-06",
+"fetched": "2026-12-20",
 "variants": [
 {
 "color": "Purple",
