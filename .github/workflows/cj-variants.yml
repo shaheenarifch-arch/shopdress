@@ -1,5 +1,6 @@
 # Pulls real CJ colors, sizes and per-variant prices into data/variants.json every night,
 # then commits the file so Cloudflare Pages rebuilds the site with color swatches and exact prices.
+# Products CJ has discontinued are taken off the store in the same run (README.md > "Discontinued products").
 # Setup: repo Settings > Secrets and variables > Actions > New secret CJ_API_KEY (your CJ API key).
 # Run it now: Actions tab > "CJ colors and sizes" > Run workflow (tick "all" the first time).
 # Help: README.md > "Colors and sizes (CJ variants)"
@@ -25,9 +26,9 @@ jobs:
         run: |
           if [ -z "$CJ_API_KEY$CJ_ACCESS_TOKEN" ]; then echo "CJ_API_KEY not set yet. See README > Colors and sizes."; exit 0; fi
           python3 scripts/cj_variants.py ${{ inputs.all && '--all' || '' }}
-      - name: Commit data/variants.json
+      - name: Commit colors, sizes and removed products
         run: |
-          git add data/variants.json 2>/dev/null || exit 0
+          git add data/variants.json data/products.json data/config.json static/_redirects
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git config user.name "shopdress-bot"
           git config user.email "info@shopdress.us"

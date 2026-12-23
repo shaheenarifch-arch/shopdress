@@ -182,6 +182,12 @@ Product pages show **real color swatches** (CJ's photo of each color), only the 
 
 Setup: copy your API key from CJ → My CJ → Authorization → API, add it to this repo as the secret **`CJ_API_KEY`** (Settings → Secrets and variables → Actions), then Actions → **CJ colors and sizes** → Run workflow with **all** ticked (about 16 minutes). Products without variant data yet keep the plain Size list and "As pictured" color, and their orders are flagged `needs_variant_check`. Help: [CJ product API](https://developers.cjdropshipping.com/en/api/api2/api/product.html)
 
+## Discontinued products
+When CJ says a product was "removed from shelves", the nightly **CJ colors and sizes** run takes it off ShopDress: out of `data/products.json`, `data/variants.json` and the lists in `data/config.json`. Its old link goes to its department page (`static/_redirects`), so shoppers and Google don't hit a dead page.
+- Each product is re-checked every 14 days, so a discontinued one can stay up for as long as that. To check all now: Actions → [CJ colors and sizes](https://github.com/shaheenarifch-arch/shopdress/actions/workflows/cj-variants.yml) → Run workflow with **all** ticked.
+- Safety stop: if CJ reports more than 40 in one run (`CJ_MAX_REMOVE`), nothing is removed and the run fails, so a CJ fault can't empty the store.
+- To bring one back, restore its entry in `data/products.json` and delete its two lines in `static/_redirects`.
+
 ## US sizes
 CJ suppliers list Chinese/EU sizes. The build (`us_size()` in [`scripts/build.py`](scripts/build.py)) shows US sizes only, on the product page, cart, checkout and order emails:
 - **Kids:** height in cm → US (90 → 2T, 100 → 3T, 110 → 4T, 120 → 5-6, 130 → 7-8, 140 → 10 …); "6to12M" → 6-12M; EU kids' shoes → US Toddler.

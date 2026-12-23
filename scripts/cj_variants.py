@@ -3,6 +3,11 @@
 into data/variants.json. scripts/build.py turns them into color swatches, real size options and an exact
 price per pick, and the checkout then charges and orders that exact CJ variant.
 
+Products CJ has discontinued ("removed from shelves") come off the store by themselves: they are taken out of
+data/products.json, data/variants.json and the lists in data/config.json, and their old link goes to the
+department page (static/_redirects). More than MAX_REMOVE in one run removes nothing and fails the run,
+so a CJ fault can't empty the store. Help: README.md > "Discontinued products".
+
 Runs every night as a GitHub Action (.github/workflows/cj-variants.yml) and commits data/variants.json.
 Needs the repo secret CJ_API_KEY (CJ > My CJ > Authorization > API, "API Key").
 Or set CJ_ACCESS_TOKEN to use a token Chambelli already has.
@@ -28,6 +33,9 @@ API = "https://developers.cjdropshipping.com/api2.0/v1"
 PER_RUN = int(os.environ.get("CJ_PER_RUN", "400"))   # products per run (CJ's free API tier allows about 1 call per second)
 REFRESH_DAYS = 14                                      # re-check prices and colors every 2 weeks
 PAUSE = 1.1                                            # seconds between calls
+
+MAX_REMOVE = int(os.environ.get("CJ_MAX_REMOVE", "40"))  # safety stop: more discontinued items than this in one run = remove none
+DISCONTINUED = re.compile(r"removed from shelves", re.I)  # CJ's message for a product it no longer sells
 
 COLOR_KEY = re.compile(r"colou?r|style|pattern|print|type", re.I)
 SIZE_KEY = re.compile(r"size", re.I)
@@ -92,6 +100,60 @@ def parse(product):
     return list(best.values())
 
 
+def drop_ids(text, ids):
+    """config.json text without the given product ids in its lists (text edit, so the file keeps its layout)."""
+    for i in ids:
+        q = re.escape(json.dumps(i))
+        text = re.sub(rf"{q}\s*,\s*", "", text)      # first or middle of a list
+        text = re.sub(rf"\s*,\s*{q}(?=\s*\])", "", text)  # last in a list
+        text = re.sub(rf"(?<=\[){q}(?=\s*\])", "", text)   # only one in a list
+    json.loads(text)
+    return text
+
+
+def drop_products(text, ids):
+    """products.json text without the given products; every other line stays exactly as it was."""
+    dec, i, parts = json.JSONDecoder(), text.index("[") + 1, []
+    while True:
+        start = i
+        while text[i] in " \t\r\n,":
+            i += 1
+        if text[i] == "]":
+            break
+        gap = text[start:i].replace(",", "")  # line breaks and indent before the product
+        body = i
+        obj, i = dec.raw_decode(text, i)
+        if obj["id"] not in ids:
+            parts.append(gap + text[body:i])
+    return text[:text.index("[") + 1] + ",".join(parts) + text[start:]
+
+
+def remove_products(gone, products, have):
+    """Take discontinued products off the store and send their old links to the department page."""
+    ids = {p["id"] for p in gone}
+    prod = os.path.join(ROOT, "data", "products.json")
+    text = drop_products(open(prod).read(), ids)
+    assert len(json.loads(text)) == len(products) - len(ids)
+    open(prod, "w").write(text)
+    for i in ids:
+        have.pop(i, None)
+    cfg = os.path.join(ROOT, "data", "config.json")
+    text = drop_ids(open(cfg).read(), ids)
+    open(cfg, "w").write(text)
+    red = os.path.join(ROOT, "static", "_redirects")
+    old = open(red).read()
+    if not old.endswith("\n"):
+        old += "\n"
+    # a replaced product's old link must not end on a page that is now gone too
+    dept = {p["id"]: p["dept"] for p in gone}
+    old = re.sub(r"(?m)^(\S+) /p/(sd-[\w-]+?)(?:\.html)? 301$",
+                 lambda m: f"{m[1]} /{dept[m[2]]}/ 301" if m[2] in dept else m[0], old)
+    new = "".join(f"/p/{p['id']}{x} /{p['dept']}/ 301\n" for p in gone for x in (".html", ""))
+    open(red, "w").write(old + new)
+    for p in gone:
+        print(f"  - removed {p['id']} {p['name']} (discontinued by CJ)")
+
+
 def self_test():
     sample = {"productKeyEn": "Color-Size", "variants": [
         {"vid": "V1", "variantKey": "Black-S", "variantSellPrice": 5.09, "variantImage": "https://x/b.jpg"},
@@ -106,6 +168,10 @@ def self_test():
     assert parse({"productKeyEn": "Size", "variants": [{"vid": "A", "variantKey": "One Size", "variantSellPrice": 3}]})[0] == \
         {"vid": "A", "color": "", "size": "", "cost": 3.0, "image": ""}
     assert parse({"productKeyEn": "Color", "variants": [{"vid": "B", "variantKey": "khaki", "variantSellPrice": 3}]})[0]["color"] == "Khaki"
+    assert DISCONTINUED.search("Product has been removed from shelves, pid:1") and not DISCONTINUED.search("Too Many Requests")
+    assert drop_ids('{"a": ["x", "y", "z"], "b": ["z"], "c": ["y", "z"]}', ["z"]) == '{"a": ["x", "y"], "b": [], "c": ["y"]}'
+    assert drop_ids('{"a": ["x", "y"]}', ["x"]) == '{"a": ["y"]}'
+    assert drop_products('[\n {"id": "a"},\n {"id": "b"},\n {"id": "c"}\n]\n', {"a", "c"}) == '[\n {"id": "b"}\n]\n'
     print("parser OK")
 
 
@@ -123,6 +189,7 @@ def main():
     print(f"{len(todo)} products to check ({len(have)} already have variant data)")
     token = get_token()
     ok = fail = 0
+    gone = []
     for n, p in enumerate(todo, 1):
         try:
             d = call(f"/product/query?pid={p['cj_id']}", token)
@@ -131,6 +198,10 @@ def main():
             have[p["id"]] = {"fetched": today.isoformat(), "cj_id": p["cj_id"], "variants": parse(d["data"])}
             ok += 1
         except Exception as ex:  # keep going; the product keeps its old data (or the plain Size list) until next run
+            if DISCONTINUED.search(str(ex)):
+                gone.append(p)
+                time.sleep(PAUSE)
+                continue
             fail += 1
             print(f"  ! {p['id']} {p['name']}: {ex}")
             if "429" in str(ex) or "Too Many" in str(ex):
@@ -139,9 +210,15 @@ def main():
             print(f"  {n}/{len(todo)}")
             json.dump(have, open(OUT, "w"), indent=0, sort_keys=True)
         time.sleep(PAUSE)
+    too_many = len(gone) > MAX_REMOVE
+    if gone and not too_many:
+        remove_products(gone, products, have)
     json.dump(have, open(OUT, "w"), indent=0, sort_keys=True)
     with_v = sum(1 for v in have.values() if v.get("variants"))
-    print(f"Done: {ok} updated, {fail} failed. {with_v} products now have colors/sizes.")
+    print(f"Done: {ok} updated, {fail} failed, {0 if too_many else len(gone)} discontinued and removed. {with_v} products now have colors/sizes.")
+    if too_many:
+        sys.exit(f"CJ says {len(gone)} products are discontinued, more than the safety limit of {MAX_REMOVE}. "
+                 "None were removed. Check CJ, then run again with CJ_MAX_REMOVE set higher. See README.md > Discontinued products.")
 
 
 if __name__ == "__main__":
