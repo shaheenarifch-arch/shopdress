@@ -16,7 +16,7 @@ concurrency: cj-variants
 jobs:
   variants:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - name: Pull variants from CJ
@@ -26,9 +26,10 @@ jobs:
         run: |
           if [ -z "$CJ_API_KEY$CJ_ACCESS_TOKEN" ]; then echo "CJ_API_KEY not set yet. See README > Colors and sizes."; exit 0; fi
           python3 scripts/cj_variants.py ${{ inputs.all && '--all' || '' }}
+          python3 scripts/cj_us_stock.py ${{ inputs.all && '--all' || '' }}
       - name: Commit colors, sizes and removed products
         run: |
-          git add data/variants.json data/products.json data/config.json static/_redirects
+          git add data/us_stock.json data/variants.json data/products.json data/config.json static/_redirects
           git diff --cached --quiet && { echo "No changes"; exit 0; }
           git config user.name "shopdress-bot"
           git config user.email "info@shopdress.us"

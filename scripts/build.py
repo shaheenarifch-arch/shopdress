@@ -36,6 +36,28 @@ for _d in CFG["departments"]:
 # Products not listed yet keep the old Size list + "As pictured" color. Help: README.md > "Colors and sizes (CJ variants)"
 _vpath = os.path.join(ROOT, "data", "variants.json")
 VARIANTS = {k: v["variants"] for k, v in (json.load(open(_vpath)) if os.path.exists(_vpath) else {}).items() if v.get("variants")}
+# US warehouse only (data/config.json -> us_warehouse_only): show only the colors and sizes CJ has in its US warehouses
+# (data/us_stock.json, refreshed nightly by scripts/cj_us_stock.py). Products with none are hidden, not deleted:
+# their links go to the department page until they are back. Help: README.md > "US warehouse only"
+HIDDEN = []
+if CFG.get("us_warehouse_only"):
+    _us = json.load(open(os.path.join(ROOT, "data", "us_stock.json")))
+    for _p in PRODUCTS:
+        _ok = set(_us.get(_p["id"], {}).get("vids", ()))
+        _all = VARIANTS.pop(_p["id"], [])
+        _in = [v for v in _all if v["vid"] in _ok]
+        if not _in:
+            HIDDEN.append(_p)
+            continue
+        VARIANTS[_p["id"]] = _in
+        # the main photo shows a color that isn't in US stock: use a photo of one that is
+        _pics = [v["image"] for v in _in if v.get("image")]
+        if _pics and _p["image"] not in _pics and _p["image"] in {v.get("image") for v in _all}:
+            _p["image"] = _pics[0]
+    _gone = {p["id"] for p in HIDDEN}
+    PRODUCTS = [p for p in PRODUCTS if p["id"] not in _gone]
+    if len(PRODUCTS) < 100:
+        raise SystemExit(f"Only {len(PRODUCTS)} products have US stock. Check data/us_stock.json; not building an empty store.")
 for _p in PRODUCTS:
     _vs = VARIANTS.get(_p["id"])
     if _vs:  # the real cheapest/dearest variant decides the "From" price
@@ -964,6 +986,11 @@ def build(today):
     shutil.copytree(os.path.join(ROOT, "embed"), os.path.join(OUT, "embed"))
     # static/ = files served as-is at the site root (e.g. Google Search Console verification)
     shutil.copytree(os.path.join(ROOT, "static"), OUT, dirs_exist_ok=True)
+    if HIDDEN:  # 302 = temporary: the product may be back in US stock later
+        with open(os.path.join(OUT, "_redirects"), "a", encoding="utf-8") as f:
+            f.write("\n# No US warehouse stock right now (added by scripts/build.py)\n"
+                    + "".join(f"/p/{p['id']}{x} /{p['dept']}/ 302\n" for p in HIDDEN for x in (".html", "")))
+        print(f"US warehouse only: {len(HIDDEN)} products hidden (no US stock)")
     # Shop Chambelli picks feed saved hourly by scripts/chambelli_snapshot.py, served as /data/chambelli/*.json
     if os.path.isdir(os.path.join(ROOT, "data", "chambelli")):
         shutil.copytree(os.path.join(ROOT, "data", "chambelli"), os.path.join(OUT, "data", "chambelli"), dirs_exist_ok=True)

@@ -188,6 +188,14 @@ When CJ says a product was "removed from shelves", the nightly **CJ colors and s
 - Safety stop: if CJ reports more than 40 in one run (`CJ_MAX_REMOVE`), nothing is removed and the run fails, so a CJ fault can't empty the store.
 - To bring one back, restore its entry in `data/products.json` and delete its two lines in `static/_redirects`.
 
+## US warehouse only
+ShopDress sells only what CJ has in its **US warehouses**. Colors and sizes without US stock aren't shown, and a product with none is hidden: its link goes to its department page until CJ restocks it.
+- Stock list: `data/us_stock.json`, refreshed every night by [`scripts/cj_us_stock.py`](scripts/cj_us_stock.py) (each product about every 2 nights). It uses the same `CJ_API_KEY` secret.
+- **New products** stay hidden until their first stock check. To check now: Actions → [CJ colors and sizes](https://github.com/shaheenarifch-arch/shopdress/actions/workflows/cj-variants.yml) → Run workflow.
+- Safety stop: if more than 100 products lose all US stock in one run (`CJ_MAX_HIDE`), nothing is saved and the run fails.
+- To turn it off: `us_warehouse_only` → `false` in `data/config.json`.
+- Help: [CJ stock API](https://developers.cjdropshipping.com/en/api/api2/api/product.html)
+
 ## US sizes
 CJ suppliers list Chinese/EU sizes. The build (`us_size()` in [`scripts/build.py`](scripts/build.py)) shows US sizes only, on the product page, cart, checkout and order emails:
 - **Kids:** height in cm → US (90 → 2T, 100 → 3T, 110 → 4T, 120 → 5-6, 130 → 7-8, 140 → 10 …); "6to12M" → 6-12M; EU kids' shoes → US Toddler.
