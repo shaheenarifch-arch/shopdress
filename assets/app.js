@@ -30,7 +30,7 @@
     if(!c.length){if(side)side.hidden=true;box.innerHTML='<p>Your cart is empty. Find something you love:</p><p class="also"><a href="women/">Women</a> · <a href="men/">Men</a> · <a href="kids/">Kids</a> · <a href="shoes/">Shoes</a> · <a href="accessories/">Accessories</a> · <a href="clearance/">Clearance</a> · <a href="search/">Search</a></p>';paypal();return}
     var sub=c.reduce(function(a,i){return a+i.price*i.qty},0),n=c.reduce(function(a,i){return a+i.qty},0);
     var free=sub>=window.SD_FREE,ship=free?0:(+window.SD_SHIP||0),total=sub+ship;
-    box.innerHTML='<p class="eta-chip">Usually arrives '+eta()+'</p>'+c.map(function(i,k){return '<div class="cart-row"><img src="'+esc(i.image)+'" alt="" loading="lazy"><div><b>'+esc(i.name)+'</b><div class="hint">Size: '+esc(i.size)+' · Color: '+esc(i.color)+'</div>'+
+    box.innerHTML='<p class="eta-chip">Usually arrives '+eta()+'</p>'+c.map(function(i,k){return '<div class="cart-row"><img src="'+esc(i.image)+'" alt="'+esc(i.name)+'"" loading="lazy"><div><b>'+esc(i.name)+'</b><div class="hint">Size: '+esc(i.size)+' · Color: '+esc(i.color)+'</div>'+
       '<span class="stepper"><button type="button" data-step="-1" data-k="'+k+'" aria-label="One fewer '+esc(i.name)+'">&minus;</button><span aria-live="polite">'+i.qty+'</span><button type="button" data-step="1" data-k="'+k+'" aria-label="One more '+esc(i.name)+'"'+(i.qty>=20?' disabled':'')+'>+</button></span>'+
       '<button class="rm" data-rm="'+k+'" aria-label="Remove '+esc(i.name)+'">Remove</button></div><b>'+money(i.price*i.qty)+'</b></div>'}).join('')+
       '<p class="hint">Wrong size or color? Remove it and add it again from the product page. <a href="help/size-guide.html">Size guide</a></p>';
