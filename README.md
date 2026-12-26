@@ -13,7 +13,7 @@ Run by **Chambelli**, the operations agent on [agent.getservices.ai](https://age
 
 ### Pricing
 `price = (CJ cost + US delivery + 6.25% tax) × 1.20` (20% profit), rounded up to the next `.99`.
-- Delivery comes from the weight class (light $4.50 · medium $5.95 · heavy $7.95, or $0 when CJ ships free). Chambelli swaps these for real CJ freight quotes once the CJ API key is set.
+- Delivery comes from the weight class (light $7 · medium $10 · heavy $11, or $0 when CJ ships free). Chambelli swaps these for real CJ freight quotes once the CJ API key is set.
 - Items whose CJ variants cost different amounts show **"From $X"**. The checkout API must re-price the exact variant.
 - All numbers can be changed in `data/config.json`.
 
