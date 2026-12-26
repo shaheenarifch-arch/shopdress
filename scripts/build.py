@@ -352,6 +352,62 @@ HAS_BLOG = os.path.isdir(os.path.join(ROOT, "blog")) and any(n.endswith(".html")
 INDEXNOW_KEY = re.compile(r"^[A-Za-z0-9-]{8,128}\.txt$")
 
 
+def post_meta(u):
+    """Card and sitemap details read from a blog post's own <head>: description, photo, alt text, dates."""
+    text = open(os.path.join(ROOT, u), encoding="utf-8", errors="ignore").read()
+    metas = {}
+    for tag in re.findall(r"<meta\b[^>]*>", text, re.I):
+        a = {k.lower(): html.unescape(v) for k, v in re.findall(r'([\w:-]+)="([^"]*)"', tag)}
+        metas.setdefault(a.get("property") or a.get("name") or "", a.get("content", "").strip())
+    def day(key, ld):
+        m = re.search(r'"%s":\s*"(\d{4}-\d\d-\d\d)' % ld, text)
+        return metas.get(key, "")[:10] or (m.group(1) if m else "")
+    published = day("article:published_time", "datePublished")
+    return {"desc": metas.get("description", ""), "image": metas.get("og:image", ""), "alt": metas.get("og:image:alt", ""),
+            "published": published, "modified": day("article:modified_time", "dateModified") or published}
+
+
+def post_photo(url, w):
+    """A post's hero photo cropped to a 3:2 card. Unsplash resizes by URL; other hosts are used as they are."""
+    base, _, _ = url.partition("?")
+    return f"{base}?auto=format&fit=crop&w={w}&h={w * 2 // 3}&q=75" if base.startswith("https://images.unsplash.com/") else url
+
+
+def blog_index(posts):
+    """Body of /blog/: one photo card per post, plus Blog and breadcrumb structured data.
+    Help: https://developers.google.com/search/docs/appearance/structured-data/article"""
+    cards, ld_posts = "", []
+    for n, (u, t) in enumerate(posts):
+        m = post_meta(u)
+        pic = ""
+        if m["image"]:
+            src = lambda w: e(post_photo(m["image"], w))
+            srcset = f' srcset="{src(400)} 400w, {src(800)} 800w" sizes="(max-width:760px) 100vw, 370px"' if src(400) != src(800) else ""
+            load = 'fetchpriority="high"' if n == 0 else 'loading="lazy"' if n > 2 else ""
+            pic = f'<div class="img"><img src="{src(800)}"{srcset} alt="{e(m["alt"] or t)}" width="800" height="533" decoding="async" {load}></div>'
+        d = dt.date.fromisoformat(m["published"]) if m["published"] else None
+        date = f'<time datetime="{d.isoformat()}">{d.strftime("%B")} {d.day}, {d.year}</time>' if d else ""
+        cards += (f'<li><article class="post-card">{pic}<div class="tx">{date}<h2><a href="../{u}">{e(t)}</a></h2>'
+                  f'<p>{e(m["desc"])}</p><span class="more" aria-hidden="true">Read the guide →</span></div></article></li>')
+        url = f"{SITE['domain']}/{clean_url(u)}"
+        ld_posts.append({k: v for k, v in {"@type": "BlogPosting", "headline": t, "url": url, "mainEntityOfPage": url, "description": m["desc"],
+                         "image": m["image"], "datePublished": m["published"], "dateModified": m["modified"],
+                         "author": {"@type": "Organization", "name": "ShopDress Style Team", "url": SITE["domain"] + "/"}}.items() if v})
+    blog_ld = {"@context": "https://schema.org", "@type": "Blog", "@id": f"{SITE['domain']}/blog/#blog", "url": f"{SITE['domain']}/blog/",
+               "name": "ShopDress Style Blog", "description": BLOG_DESC, "inLanguage": "en-US",
+               "publisher": {"@type": "Organization", "@id": f"{SITE['domain']}/#org", "name": SITE["name"], "url": SITE["domain"] + "/"},
+               "blogPost": ld_posts}
+    lds = "".join('<script type="application/ld+json">' + json.dumps(x).replace("</", "<\\/") + "</script>"
+                  for x in (blog_ld, crumbs_ld([("Home", ""), ("Style blog", "blog/")])))
+    return (f'{lds}<div class="wrap">{navbar("../", [("Style blog", None)], ("Home", "index.html"))}'
+            f'<h1>ShopDress Style Blog: Outfit Ideas, Sizing and Deals</h1>'
+            f'<p class="hint">Outfit ideas, size help and deal guides for women, men and kids from the ShopDress team.</p>'
+            f'<ul class="posts">{cards}</ul></div>')
+
+
+BLOG_DESC = "Outfit ideas, sizing help and budget style guides for women, men and kids. See what to wear, how to find your size and where to save, from the ShopDress team."
+
+
 def atlas_files():
     """Copy ATLAS blog posts and the IndexNow key into public/. Returns [(url_path, title)] of posts."""
     posts = []
@@ -363,11 +419,11 @@ def atlas_files():
                 text = open(os.path.join(blog, name), encoding="utf-8", errors="ignore").read()
                 m = re.search(r"<title>(.*?)</title>", text, re.S | re.I)
                 title = html.unescape(m.group(1)).split("|")[0].strip() if m else name[:-5].replace("-", " ").title()
-                posts.append((f"blog/{name}", title, os.path.getmtime(os.path.join(blog, name))))
+                posts.append((f"blog/{name}", title, post_meta(f"blog/{name}")["published"]))
     for name in os.listdir(ROOT):
         if INDEXNOW_KEY.match(name) and name not in ("requirements.txt",):
             shutil.copy(os.path.join(ROOT, name), os.path.join(OUT, name))
-    posts.sort(key=lambda x: -x[2])
+    posts.sort(key=lambda x: x[2], reverse=True)  # newest first, by the post's own publish date
     return [(u, t) for u, t, _ in posts]
 
 
@@ -1145,14 +1201,15 @@ def build(today):
     # seo
     # blog index (only once ATLAS has published a post)
     if posts and not os.path.exists(os.path.join(ROOT, "blog", "index.html")):
-        lis = "".join(f'<li><a href="../{u}">{e(t)}</a></li>' for u, t in posts)
-        write("blog/index.html", page("Style Blog: Fashion Tips & Deals | ShopDress",
-              f'<div class="wrap help"><h1>ShopDress Style Blog</h1><p class="hint">Outfit ideas, size help and deal guides from the ShopDress team.</p><ul class="posts">{lis}</ul></div>',
-              "Outfit ideas, sizing help and off-price fashion guides for women, men and kids from the ShopDress team.", "blog/", 1))
+        write("blog/index.html", page("Style Blog: Outfit Ideas, Sizing Tips & Deals | ShopDress", blog_index(posts), BLOG_DESC, "blog/", 1,
+              image=post_meta(posts[0][0])["image"]))
     urls = ["", "clearance/"] + ([PROMO_CFG["slug"] + "/"] if PROMO else []) + [d["id"] + "/" for d in DEPTS] + [f"under-{n}/" for n in BANDS] + list(dict.fromkeys(f"p/{p['id']}.html" for p in live_items + clr_items)) + [f"help/{s}.html" for s in HELP]
-    urls = list(dict.fromkeys(urls + (["blog/"] if posts else []) + [u for u, _ in posts] + atlas_sitemap_urls()))
-    # sitemap: lastmod = build date, so Google and Bing re-crawl after each season change
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE['domain']}/{clean_url(u)}</loc><lastmod>{today.isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
+    # clean_url first, so a post listed by both the build and ATLAS appears once
+    urls = list(dict.fromkeys(clean_url(u) for u in urls + (["blog/"] if posts else []) + [u for u, _ in posts] + atlas_sitemap_urls()))
+    # sitemap: lastmod = build date, so Google and Bing re-crawl after each season change; blog pages use the post's own date
+    mods = {clean_url(u): post_meta(u)["modified"] for u, _ in posts}
+    mods["blog/"] = max(mods.values(), default="")
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{SITE['domain']}/{u}</loc><lastmod>{mods.get(u) or today.isoformat()}</lastmod></url>" for u in urls) + "</urlset>")
     # robots: search engines and AI assistants may crawl the shop; cart and order pages stay out
     write("robots.txt", "# ShopDress robots.txt. Help: https://developers.google.com/search/docs/crawling-indexing/robots/intro\n"
                         "User-agent: *\nAllow: /\nDisallow: /cart.html\nDisallow: /cart\nDisallow: /order/\n\n"
