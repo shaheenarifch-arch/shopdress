@@ -83,6 +83,10 @@ def to_99(x):
 
 
 def has_range(p):
+    """Show "From $X"? With real CJ variants: yes when their prices differ. Without them: when CJ lists a cost range."""
+    costs = {v["cost"] for v in VARIANTS.get(p["id"], [])}
+    if costs:
+        return len({now_price(p, cost=c) for c in costs}) > 1
     return bool(p.get("cost_max")) and p["cost_max"] > p["cost"] * 1.1
 
 
