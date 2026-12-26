@@ -20,6 +20,8 @@
     "_social_help": "Footer social icons, in this order. Supported names: Instagram, Facebook, LinkedIn, YouTube, X, TikTok, Pinterest. Remove a line to hide that icon.",
     "powered_by": { "name": "GetServices.ai", "url": "https://getservices.ai" }
   },
+  "us_warehouse_only": true,
+  "_us_warehouse_help": "true = show only colors and sizes in stock in CJ's US warehouses (data/us_stock.json, checked nightly). Products with none are hidden until they are back. Help: README.md > US warehouse only",
   "pricing": {
     "tax_rate": 0.0625,
     "markup": 0.20,
