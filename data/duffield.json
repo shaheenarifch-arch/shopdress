@@ -1,5 +1,5 @@
 {
- "_help": "Classic Dresses, Bags & Pearls (Duffield Lane, Rakuten mid 53411) shown on the home page. Edit items here; build.py -> duffield_strip(). Links get u1=shopdress-duffield-N so clicks report separately. Duffield Lane moved to impact.com on Dec 9, 2026; Rakuten links redirect until impact links are set.",
+ "_help": "Classic Dresses, Bags & Pearls (Duffield Lane, Rakuten mid 53411) shown on /classic-style/. Edit items here; build.py -> duffield_page(). Links get u1=shopdress-duffield-N so clicks report separately. Duffield Lane moved to impact.com on Dec 9, 2026; Rakuten links redirect until impact links are set.",
  "link_id": "Lg3HrbhoGSk",
  "mid": "53411",
  "shop_all": "https%3A%2F%2Fduffieldlane.com%2F",

@@ -502,9 +502,9 @@ def amazon_strip(path):
             f'<a href="https://affiliate-program.amazon.com/help/operating/agreement" target="_blank" rel="noopener">What this means</a></p></section>')
 
 
-def duffield_strip():
-    """Classic Dresses, Bags & Pearls: 21 Duffield Lane picks on real models (home page only), same edit as Curated4Her.
-    Partner links via Rakuten (u1=shopdress-duffield-N). Edit data/duffield.json. Help: README.md > "Classic style carousel"."""
+def duffield_page():
+    """Classic Dresses, Bags & Pearls: 21 Duffield Lane picks on real models, on their own page /classic-style/, same edit as Curated4Her.
+    Partner links via Rakuten (u1=shopdress-duffield-N). Edit data/duffield.json. Help: README.md > "Classic style page"."""
     d = DLN
     def lk(murl, tag):
         return f'https://click.linksynergy.com/deeplink?id={d["link_id"]}&amp;mid={d["mid"]}&amp;murl={murl}&amp;u1=shopdress-duffield-{tag}'
@@ -516,14 +516,15 @@ def duffield_strip():
         f'{badge(i)}</div>'
         f'<small>{e(i["kind"])}</small><div class="nm">{e(i["name"])}</div><b>{e(i["price"])}</b><span class="dl-btn">Shop now ↗</span></a>'
         for i in d["items"])
-    return (f'<section class="wrap dl" id="classic-style" aria-labelledby="dl-h"><div class="dl-head"><div>'
-            f'<p class="dl-eyebrow">{e(d["eyebrow"])}</p><h2 id="dl-h">{e(d["title"])}</h2><p class="hint">{e(d["sub"])}</p><p class="dl-fit">{e(d["fit"])}</p></div>'
-            f'<div class="dl-act"><a class="dl-shop" href="{lk(d["shop_all"], "all")}" target="_blank" rel="sponsored nofollow noopener">Shop the collection ↗</a>'
-            f'<span class="dl-count">{len(d["items"])} picks · swipe →</span></div></div>'
-            f'<div class="car" data-car><button class="ar l" type="button" aria-label="Previous classic style picks" hidden>‹</button>'
-            f'<div class="tiles">{cards}</div><button class="ar r" type="button" aria-label="Next classic style picks">›</button></div>'
+    body = (f'<div class="wrap dl">{navbar("../", [("Classic Style", None)], ("Home", "index.html"))}<div class="dl-head"><div>'
+            f'<p class="dl-eyebrow">{e(d["eyebrow"])}</p><h1>{e(d["title"])}</h1><p class="hint">{e(d["sub"])}</p><p class="dl-fit">{e(d["fit"])}</p></div>'
+            f'<div class="dl-act"><a class="dl-shop" href="{lk(d["shop_all"], "all")}" target="_blank" rel="sponsored nofollow noopener">Shop the collection ↗</a></div></div>'
             f'<p class="amz-note">Sold and shipped by our partner boutique, not ShopDress. Tap a pick to check the live price, sizes and shipping on their site. '
-            f'Prices checked {e(d["checked"])} and may change. We may earn a commission at no extra cost to you. <a href="help/faq.html">How partner picks work</a></p></section>')
+            f'Prices checked {e(d["checked"])} and may change. We may earn a commission at no extra cost to you. <a href="../help/faq.html">How partner picks work</a></p>'
+            f'<div class="dl-grid">{cards}</div></div>'
+            f'<script type="application/ld+json">{json.dumps(crumbs_ld([("Home", ""), ("Classic Style", "classic-style/")]))}</script>')
+    write("classic-style/index.html", page(f'{d["title"]}: Partner Picks | ShopDress', body,
+          f'{len(d["items"])} classic dresses, matching sets, handbags and pearl and gold jewelry from our partner boutique, picked by ShopDress.', "classic-style/", 1))
 
 
 def chambelli_strip(path):
@@ -640,7 +641,7 @@ def card(p, up, clearance=False, hidden=False, tags_of=None):
     label = "Clearance" if clearance else ('<span aria-hidden="true">🎄</span> Sale' if on_promo(p) else "")
     t = tags_of(p) if tags_of else p.get("for")
     tags = f' data-for="{" ".join(t)}"' if t else ""
-    return f"""<a class="card{' more' if hidden else ''}"{tags} data-price="{now:.2f}" href="{up}p/{p['id']}.html">
+    return f"""<a class="card{' on-sale' if sale and label else ''}{' more' if hidden else ''}"{tags} data-price="{now:.2f}" href="{up}p/{p['id']}.html">
 <div class="img">{img(p['image'], 600, f'alt="{e(p["name"])}" loading="lazy" width="300" height="400"')}{f'<span class="tag{" tag-sale" if not clearance else ""}">{label}</span>' if sale and label else ''}</div>
 <div class="nm">{e(p['name'])}</div><div class="pr">{was}{'From ' if has_range(p) else ''}<b>${now:.2f}</b></div></a>"""
 
@@ -833,8 +834,8 @@ def product_page(p, clearance=False, related=()):
 <div class="pd-img">{img(p['image'], 1000, f'alt="{e(p["name"])}" fetchpriority="high" width="500" height="667"')}</div>
 <div class="pd-info">
 <h1>{e(p['name'])}</h1>
-{(f'<div class="pd-price" data-pd-price>' + (f'<s>${first["was"]:.2f}</s> ' if first["was"] else '') + f'<b>${first["price"]:.2f}</b></div>') if first else
- (f'<div class="pd-price">' + (f'<s>${was_price(p):.2f}</s> ' if now < was_price(p) else '') + ('From ' if has_range(p) else '') + f'<b>${now:.2f}</b></div>'
+{(f'<div class="pd-price{" on-sale" if now < price else ""}" data-pd-price>' + (f'<s>${first["was"]:.2f}</s> ' if first["was"] else '') + f'<b>${first["price"]:.2f}</b></div>') if first else
+ (f'<div class="pd-price{" on-sale" if now < price else ""}">' + (f'<s>${was_price(p):.2f}</s> ' if now < was_price(p) else '') + ('From ' if has_range(p) else '') + f'<b>${now:.2f}</b></div>'
   + ('<p class="hint">Price depends on the size and color you pick. You&#39;ll see the exact price at checkout before you pay.</p>' if has_range(p) else ''))}
 {f'<p class="sale-note"><a href="../{e(PROMO_CFG.get("slug", "christmas-sale"))}/">{e(PROMO_CFG.get("emoji", ""))} {e(PROMO_CFG.get("name", "Sale"))}</a> price until {sale_end_label()}. Welcome codes don&#39;t apply to sale items.</p>' if promo else ''}
 <p>{e(p['desc'])}</p>
@@ -1016,6 +1017,7 @@ def build(today):
     # home: every product and photo appears only once on the page, and each row mixes departments
     # (no run of look-alike slippers). Order: Trending, Deals, Clearance, then department tiles.
     seen_ids, seen_imgs = set(), set()
+    HOME_PARTY = CFG.get("home_party_count", 10)
     HOME_HIDE = set(CFG.get("home_hide", []))  # products kept off the home page (their own pages stay live)
 
     def mixed(pool, n):
@@ -1046,10 +1048,10 @@ def build(today):
     # hand-picked winter styles lead the row (data/config.json -> home_party_ids), then the rest of the section
     by_id = {p["id"]: p for p in live_items}
     party_picks = [by_id[i] for i in CFG.get("home_party_ids", []) if i in by_id]
-    party = [p for p in party_picks if p["id"] not in HOME_HIDE]
+    party = [p for p in party_picks if p["id"] not in HOME_HIDE][:HOME_PARTY]
     seen_ids.update(p["id"] for p in party)
     seen_imgs.update(p["image"] for p in party)
-    party += mixed([p for p in party_all if p not in party_picks], max(0, 8 - len(party)))
+    party += mixed([p for p in party_all if p not in party_picks], max(0, HOME_PARTY - len(party)))
     xmas = mixed(promo_items, HOME_CAROUSEL)
     trend = mixed([p for p in live_items if p["id"] not in PICKS], HOME_CAROUSEL)
     deals = mixed(band_items[BANDS[0]], HOME_CAROUSEL) if BANDS else []
@@ -1095,7 +1097,7 @@ def build(today):
 <section class="wrap band-sec sec-trend"><h2>Trending now</h2>{carousel(trend, '', 'trending styles')}</section>
 {f'<section class="wrap band-sec sec-deals"><h2>Deals under ${BANDS[0]}</h2>{carousel(deals, "", f"deals under ${BANDS[0]}")}<p><a href="under-{BANDS[0]}/">See all {len(band_items[BANDS[0]])} styles under ${BANDS[0]} →</a></p></section>' if BANDS else ''}
 {f'<section class="wrap band-sec sec-clr"><h2>{"Clearance: last chance on " + e(clearance["name"]) if clearance else "Clearance: trending styles for less"}</h2>{carousel(clr_home, "", "clearance styles", True)}<p><a href="clearance/">See all clearance →</a></p></section>' if clr_items else ''}
-{duffield_strip()}
+<p class="wrap dl-link">Looking for something dressier? <a href="classic-style/">See our partner's Classic Dresses, Bags &amp; Pearls →</a></p>
 <section class="wrap nl-hero">{signup("home", nl_offer() + " ✉️", 'Join the ShopDress list for new season collections, clearance drops and members-only deals. One email a week at most. <a href="help/privacy.html">Privacy</a>')}</section>
 <section class="wrap why"><div><b>🚚 US warehouse</b><p>Ships fast from inside the US. <a href="help/shipping.html">Shipping help</a></p></div>
 <div><b>🛡️ Damaged or wrong? Free fix</b><p>Send a photo and we replace or refund it. <a href="help/returns.html">How it works</a></p></div>
@@ -1116,6 +1118,7 @@ def build(today):
                  + (f" from ${low:.2f}" if items else "") + f" at ShopDress. Off-price deals and {FREE_SHIP[0].lower() + FREE_SHIP[1:]}.")
         b = b.replace("<h1>", '<script type="application/ld+json">' + json.dumps(crumbs_ld([("Home", ""), (d["name"], d["id"] + "/")])) + "</script><h1>", 1)
         write(f"{d['id']}/index.html", page(f"{dt_} | ShopDress", b, ddesc, f"{d['id']}/", 1, image=items[0]["image"] if items else ""))
+    duffield_page()
     # Clearance tabs (data/config.json -> clearance -> tabs): each style goes in its department's tab
     clr_tab = lambda p: [CLR.get("tab_of", {}).get(p["dept"], p["dept"])]
     clr_bar = tab_bar({"name": "Clearance", "tabs": CLR.get("tabs", []), "tab_hint": "Pick a tab to see clearance styles for women, men, kids, shoes, accessories or active."}, clr_items, clr_tab)
@@ -1249,7 +1252,7 @@ def build(today):
     if posts and not os.path.exists(os.path.join(ROOT, "blog", "index.html")):
         write("blog/index.html", page("Style Blog: Outfit Ideas, Sizing Tips & Deals | ShopDress", blog_index(posts), BLOG_DESC, "blog/", 1,
               image=post_meta(posts[0][0])["image"]))
-    urls = ["", "clearance/"] + ([PROMO_CFG["slug"] + "/"] if PROMO else []) + [d["id"] + "/" for d in DEPTS] + [f"under-{n}/" for n in BANDS] + list(dict.fromkeys(f"p/{p['id']}.html" for p in live_items + clr_items)) + [f"help/{s}.html" for s in HELP]
+    urls = ["", "clearance/", "classic-style/"] + ([PROMO_CFG["slug"] + "/"] if PROMO else []) + [d["id"] + "/" for d in DEPTS] + [f"under-{n}/" for n in BANDS] + list(dict.fromkeys(f"p/{p['id']}.html" for p in live_items + clr_items)) + [f"help/{s}.html" for s in HELP]
     # clean_url first, so a post listed by both the build and ATLAS appears once
     urls = list(dict.fromkeys(clean_url(u) for u in urls + (["blog/"] if posts else []) + [u for u, _ in posts] + atlas_sitemap_urls()))
     # sitemap: lastmod = build date, so Google and Bing re-crawl after each season change; blog pages use the post's own date
