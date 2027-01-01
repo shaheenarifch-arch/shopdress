@@ -27,6 +27,7 @@ from cj_variants import PAUSE, ROOT, call, get_token
 OUT = os.path.join(ROOT, "data", "us_stock.json")
 PER_RUN = int(os.environ.get("CJ_STOCK_PER_RUN", "460"))
 MAX_HIDE = int(os.environ.get("CJ_MAX_HIDE", "100"))
+MAX_ROW_FAILS = 8  # this many failures in a row = CJ is refusing us: stop, and keep what was checked
 
 
 def us_vids(data):
@@ -65,7 +66,7 @@ def main():
     if "--all" not in sys.argv:
         todo = todo[:PER_RUN]
     token, today = get_token(), dt.date.today().isoformat()
-    ok = fail = 0
+    ok = fail = row = 0
     lost, back = [], []
     for p in todo:
         try:
@@ -80,11 +81,14 @@ def main():
                 back.append(p)
             have[p["id"]] = {"checked": today, "vids": vids}
             ok += 1
+            row = 0
         except Exception as ex:  # keep what we knew; it is first in line on the next run
             fail += 1
             print(f"  ! {p['id']} {p['name']}: {ex}")
-            if "429" in str(ex) or "Too Many" in str(ex):
-                time.sleep(30)
+            row += 1
+            if row >= MAX_ROW_FAILS:
+                print(f"Stopped early: {row} failures in a row. The rest are first in line on the next run.")
+                break
         time.sleep(PAUSE)
     for word, items in (("hidden (no US stock)", lost), ("back in US stock", back)):
         for p in items:

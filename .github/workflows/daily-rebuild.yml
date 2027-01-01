@@ -1,17 +1,28 @@
 # Daily product sync: rebuilds the live site every day so season packets switch on their dates
 # (Nov 15, Feb 15, May 15, Aug 15) without anyone touching the repo.
-# Setup help: README.md > "Deploy". Needs repo secret CF_PAGES_DEPLOY_HOOK.
+# It saves today's date in data/last_rebuild.txt and commits it; Cloudflare Pages rebuilds on every commit to main.
+# No deploy hook or secret needed. Help: README.md > "Deploy"
 name: Daily product sync
 on:
   schedule: [{ cron: "17 9 * * *" }]
   workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily-rebuild
 jobs:
   sync:
     name: product sync
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Trigger Cloudflare Pages build
-        env: { HOOK: "${{ secrets.CF_PAGES_DEPLOY_HOOK }}" }
+      - uses: actions/checkout@v4
+      - name: Commit today's date so Cloudflare Pages rebuilds
         run: |
-          if [ -z "$HOOK" ]; then echo "CF_PAGES_DEPLOY_HOOK not set yet. See README > Deploy."; exit 0; fi
-          curl -fsS -X POST "$HOOK"
+          date -u +"%Y-%m-%dT%H:%MZ" > data/last_rebuild.txt
+          git config user.name "shopdress-bot"
+          git config user.email "info@shopdress.us"
+          git add data/last_rebuild.txt
+          git diff --cached --quiet && { echo "Already rebuilt this minute"; exit 0; }
+          git commit -m "Daily rebuild"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

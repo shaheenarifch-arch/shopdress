@@ -61,7 +61,7 @@ python3 -m http.server -d public 8080        # open http://localhost:8080
 1. ✅ Done: Pages project **shopdress** ([shopdress.pages.dev](https://shopdress.pages.dev)) is connected to this repo, with `main` as the production branch.
 2. Build command: `python3 scripts/build.py`. Output directory: `public`.
 3. **Custom domains** → add `shopdress.us` and `www.shopdress.us`.
-4. Pages project → **Settings → Builds → Deploy hooks**: create one. Add it to this repo as the secret `CF_PAGES_DEPLOY_HOOK` (Settings → Secrets → Actions), so [the daily rebuild](.github/workflows/daily-rebuild.yml) switches seasons automatically.
+4. Nothing to set up for season switches: [the daily rebuild](.github/workflows/daily-rebuild.yml) commits the date to `data/last_rebuild.txt` once a day, and Cloudflare Pages rebuilds on that commit. Run it now: Actions → **Daily product sync** → Run workflow.
 
 Help: [Cloudflare Pages Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/) · [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/) · [Deploy hooks](https://developers.cloudflare.com/pages/configuration/deploy-hooks/)
 
@@ -239,8 +239,8 @@ Help: [GitHub Actions: run a workflow manually](https://docs.github.com/actions/
 - **CJ API key** (`CJ_API_KEY` repo secret): real colors, sizes and per-variant prices (see Colors and sizes). Real freight quotes and live stock are still to come; until then delivery uses the weight-class estimates.
 - **PayPal** (`PAYPAL_CLIENT_ID`, `PAYPAL_SECRET`, `PAYPAL_ENV` in Cloudflare): see PayPal.
 
-## Classic style carousel
-The home page shows **Classic Dresses, Bags & Pearls**: 21 partner picks from Duffield Lane on real models (the same edit as Curated4Her and WomenStyle), placed above the newsletter box.
-- Edit products, copy or the "prices checked" date in [`data/duffield.json`](data/duffield.json); `scripts/build.py` → `duffield_strip()` renders it.
+## Classic style page
+[shopdress.us/classic-style/](https://shopdress.us/classic-style/) shows **Classic Dresses, Bags & Pearls**: 21 partner picks from Duffield Lane on real models (the same edit as Curated4Her and WomenStyle). The home page has one small link to it above the newsletter box.
+- Edit products, copy or the "prices checked" date in [`data/duffield.json`](data/duffield.json); `scripts/build.py` → `duffield_page()` renders it.
 - Links go through Rakuten (link ID `Lg3HrbhoGSk`, mid `53411`) with `u1=shopdress-duffield-N`, so ShopDress clicks show separately in reports.
 - Duffield Lane moved its programme to impact.com on Dec 9, 2026. The Rakuten links redirect for now; swap them for impact links once the terms are approved.

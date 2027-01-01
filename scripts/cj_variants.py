@@ -25,6 +25,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,6 +34,8 @@ API = "https://developers.cjdropshipping.com/api2.0/v1"
 PER_RUN = int(os.environ.get("CJ_PER_RUN", "400"))   # products per run (CJ's free API tier allows about 1 call per second)
 REFRESH_DAYS = 14                                      # re-check prices and colors every 2 weeks
 PAUSE = 1.1                                            # seconds between calls
+RETRY_WAITS = (5, 20)                                  # seconds to wait before asking again when CJ says 429 (too many requests)
+LOGIN_WAITS = (310, 310)                               # the same for the login call, which CJ limits far more tightly
 
 MAX_REMOVE = int(os.environ.get("CJ_MAX_REMOVE", "40"))  # safety stop: more discontinued items than this in one run = remove none
 DISCONTINUED = re.compile(r"removed from shelves", re.I)  # CJ's message for a product it no longer sells
@@ -42,7 +45,20 @@ SIZE_KEY = re.compile(r"size", re.I)
 LOOKS_LIKE_SIZE = re.compile(r"^(XXS|XS|S|M|L|XL|XXL|XXXL|\d?XL|\d{1,2}(\.\d)?|\d+T|\d+-\d+[A-Z]*|ONE ?SIZE|FREE ?SIZE|US ?\d+.*|EU ?\d+.*)$", re.I)
 
 
-def call(path, token=None, body=None):
+def call(path, token=None, body=None, waits=RETRY_WAITS):
+    """One CJ API call. On HTTP 429 it waits and tries again; the final error includes CJ's own message."""
+    for wait in (*waits, None):
+        try:
+            return _call(path, token, body)
+        except urllib.error.HTTPError as ex:
+            said = ex.read().decode(errors="replace")[:300]
+            if ex.code != 429 or wait is None:
+                raise RuntimeError(f"HTTP {ex.code} from CJ: {said}") from None
+            print(f"  CJ said 429 ({said}). Trying again in {wait} seconds.", flush=True)
+            time.sleep(wait)
+
+
+def _call(path, token=None, body=None):
     req = urllib.request.Request(API + path, data=json.dumps(body).encode() if body is not None else None,
                                  headers={"Content-Type": "application/json", **({"CJ-Access-Token": token} if token else {})})
     with urllib.request.urlopen(req, timeout=40) as r:
@@ -52,13 +68,21 @@ def call(path, token=None, body=None):
 def get_token():
     if os.environ.get("CJ_ACCESS_TOKEN"):
         return os.environ["CJ_ACCESS_TOKEN"]
+    # the nightly run has two scripts: the first saves its token here so the second doesn't log in again (CJ answers 429)
+    saved = os.environ.get("CJ_TOKEN_FILE")
+    if saved and os.path.exists(saved):
+        return open(saved).read().strip()
     key = os.environ.get("CJ_API_KEY")
     if not key:
         sys.exit("CJ_API_KEY is not set. Add it as a repo secret (Settings > Secrets > Actions). See README.md > Colors and sizes.")
-    d = call("/authentication/getAccessToken", body={"apiKey": key})
+    d = call("/authentication/getAccessToken", body={"apiKey": key}, waits=LOGIN_WAITS)
     if not d.get("result"):
         sys.exit("CJ login failed: " + str(d.get("message")))
-    return d["data"]["accessToken"]
+    token = d["data"]["accessToken"]
+    if saved:
+        with open(os.open(saved, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
+            f.write(token)
+    return token
 
 
 def norm_size(s):

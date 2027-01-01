@@ -23,6 +23,7 @@ jobs:
         env:
           CJ_API_KEY: ${{ secrets.CJ_API_KEY }}
           CJ_ACCESS_TOKEN: ${{ secrets.CJ_ACCESS_TOKEN }}
+          CJ_TOKEN_FILE: ${{ runner.temp }}/cj_token  # both scripts share one CJ login (a second login gets a 429)
         run: |
           if [ -z "$CJ_API_KEY$CJ_ACCESS_TOKEN" ]; then echo "CJ_API_KEY not set yet. See README > Colors and sizes."; exit 0; fi
           python3 scripts/cj_variants.py ${{ inputs.all && '--all' || '' }}

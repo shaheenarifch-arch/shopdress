@@ -176,7 +176,7 @@ h2{font-size:22px;font-weight:800}
 .band-sec>*{grid-column:1/-1}.band-sec>h2{grid-column:1;display:block;background:none;color:var(--ink);padding:0;border-radius:0;font-size:22px;margin:0 0 6px}
 .band-sec>p:last-child{grid-column:2;grid-row:1;margin:0}.band-sec>p a{color:var(--ink);font-weight:600;font-size:14px}
 .band-sec>.hint{margin:0 0 14px}
-.band-sec .card .pr b,.card .pr b{color:var(--red)}.sec-deals .tag,.tag.tag-sale,.tag{background:var(--red);border-radius:2px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.band-sec .card .pr b,.card .pr b,.pd-price b{color:var(--ink)}.band-sec .card.on-sale .pr b,.card.on-sale .pr b,.pd-price.on-sale b{color:var(--red)}.sec-deals .tag,.tag.tag-sale,.tag{background:var(--red);border-radius:2px;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
 .pcar .ar,.band-sec .pcar .ar{border:1px solid var(--line);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}.pcar .ar:hover,.band-sec .pcar .ar:hover{background:var(--ink);color:#fff}
 /* product cards: same 3:4 crop on light grey, black names and prices */
 .card .img{border-radius:var(--r);background:var(--soft)}.nm{color:var(--ink);font-weight:500}.pr{font-weight:700;color:var(--ink)}
@@ -201,7 +201,11 @@ h2{font-size:22px;font-weight:800}
   .hero.has-img .hero-txt{padding:34vh 16px 26px;max-width:none}.hero.has-img h1{font-size:34px}.logo{font-size:21px}.cart-link,.search-link{padding:6px 10px}.hero .hero-seo{font-size:13px;margin-bottom:14px}
   .band-sec{margin-top:32px}.band-sec>h2{font-size:19px}.car:not(.pcar) .ar{display:none}
 }
-/* Classic style carousel (Duffield Lane picks, home page) — build.py duffield_strip(), data/duffield.json */
+/* Classic style page (Duffield Lane picks, /classic-style/) — build.py duffield_page(), data/duffield.json */
+.dl-grid{margin-top:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:22px 14px}.dl-link{margin-top:36px;font-size:14px;color:var(--mute)}.dl-link a{color:var(--ink);font-weight:600}
+@media (max-width:1000px){.dl-grid{grid-template-columns:repeat(3,1fr)}}@media (max-width:760px){.dl-grid{grid-template-columns:repeat(2,1fr)}}
+/* party row: 10 dresses = two full rows of 5, or five rows of 2 on phones */
+.sec-party .grid{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){.sec-party .grid{grid-template-columns:repeat(2,1fr)}}
 .dl{margin-top:40px}.dl-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .dl-head h2{margin:2px 0 4px}.dl-head .hint{margin:0}.dl-fit{margin:4px 0 0;font-size:14px;color:var(--mute)}
 .dl-act{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dl-count{font-size:13px;color:var(--mute)}

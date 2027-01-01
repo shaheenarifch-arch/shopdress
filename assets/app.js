@@ -227,7 +227,7 @@
     var hits=data.filter(function(p){var h=norm(p.n+' '+p.d+' '+p.k.replace(/-/g,' ')+(p.w?' clearance':''));return words.every(function(w){return h.indexOf(w)>=0})});
     cnt.textContent=hits.length?hits.length+' style'+(hits.length>1?'s':'')+' found for “'+inp.value.trim()+'”':'';
     none.hidden=!!hits.length;
-    out.innerHTML=hits.slice(0,120).map(function(p){return '<a class="card" href="../p/'+p.i+'.html"><div class="img"><img src="'+esc(p.m)+'" alt="'+esc(p.n)+'" loading="lazy" width="300" height="400">'+(p.w?'<span class="tag">Clearance</span>':'')+'</div><div class="nm">'+esc(p.n)+'</div><div class="pr">'+(p.w?'<s>$'+p.w.toFixed(2)+'</s> ':'')+(p.f?'From ':'')+'<b>$'+p.p.toFixed(2)+'</b></div></a>'}).join('')+(hits.length>120?'<p class="hint">Showing the first 120. Add another word to narrow it down.</p>':'');
+    out.innerHTML=hits.slice(0,120).map(function(p){return '<a class="card'+(p.w?' on-sale':'')+'" href="../p/'+p.i+'.html"><div class="img"><img src="'+esc(p.m)+'" alt="'+esc(p.n)+'" loading="lazy" width="300" height="400">'+(p.w?'<span class="tag">Clearance</span>':'')+'</div><div class="nm">'+esc(p.n)+'</div><div class="pr">'+(p.w?'<s>$'+p.w.toFixed(2)+'</s> ':'')+(p.f?'From ':'')+'<b>$'+p.p.toFixed(2)+'</b></div></a>'}).join('')+(hits.length>120?'<p class="hint">Showing the first 120. Add another word to narrow it down.</p>':'');
   }
   f.addEventListener('submit',function(ev){ev.preventDefault();history.replaceState(null,'','?q='+encodeURIComponent(inp.value.trim()));run()});
   inp.addEventListener('input',function(){if(data)run()});
