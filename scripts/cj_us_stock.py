@@ -22,7 +22,7 @@ import os
 import sys
 import time
 
-from cj_variants import PAUSE, ROOT, call, get_token
+from cj_variants import DISCONTINUED, PAUSE, ROOT, call, get_token
 
 OUT = os.path.join(ROOT, "data", "us_stock.json")
 PER_RUN = int(os.environ.get("CJ_STOCK_PER_RUN", "460"))
@@ -38,6 +38,16 @@ def us_vids(data):
         x.get("countryCode") == "US" and (x.get("totalInventory") or 0) > 0 for x in v.get("inventory") or []))
 
 
+def stock_of(d):
+    """CJ's whole answer -> US variant ids. A discontinued product counts as no US stock, so it is hidden right away
+    (scripts/cj_variants.py takes it off the store for good on its next refresh)."""
+    if d.get("code") != 200:
+        if DISCONTINUED.search(d.get("message") or ""):
+            return []
+        raise ValueError(d.get("message") or "no data")
+    return us_vids(d.get("data"))
+
+
 def self_test():
     inv = lambda c, n: {"countryCode": c, "totalInventory": n}
     assert us_vids({"variantInventories": [
@@ -47,6 +57,13 @@ def self_test():
         {"vid": "D", "inventory": [inv("US", 0)]},
         {"vid": "E", "inventory": None}]}) == ["A", "B"]
     assert us_vids({"variantInventories": []}) == []
+    assert stock_of({"code": 1, "message": "Product has been removed from shelves, pid:1"}) == []
+    try:
+        stock_of({"code": 1, "message": "Too Many Requests"})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("an error must not hide a product")
     for bad in (None, {}, {"variantInventories": None}):
         try:
             us_vids(bad)
@@ -71,9 +88,7 @@ def main():
     for p in todo:
         try:
             d = call(f"/product/stock/getInventoryByPid?pid={p['cj_id']}", token)
-            if d.get("code") != 200:
-                raise ValueError(d.get("message") or "no data")
-            vids = us_vids(d.get("data"))
+            vids = stock_of(d)
             old = have.get(p["id"], {}).get("vids")
             if old and not vids:
                 lost.append(p)
