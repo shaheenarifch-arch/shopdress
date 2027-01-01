@@ -202,7 +202,7 @@ h2{font-size:22px;font-weight:800}
   .band-sec{margin-top:32px}.band-sec>h2{font-size:19px}.car:not(.pcar) .ar{display:none}
 }
 /* Classic style page (Duffield Lane picks, /classic-style/) — build.py duffield_page(), data/duffield.json */
-.dl-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px 14px}.dl-link{margin-top:36px;font-size:14px;color:var(--mute)}.dl-link a{color:var(--ink);font-weight:600}
+.dl-grid{margin-top:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:22px 14px}.dl-link{margin-top:36px;font-size:14px;color:var(--mute)}.dl-link a{color:var(--ink);font-weight:600}
 @media (max-width:1000px){.dl-grid{grid-template-columns:repeat(3,1fr)}}@media (max-width:760px){.dl-grid{grid-template-columns:repeat(2,1fr)}}
 /* party row: 10 dresses = two full rows of 5, or five rows of 2 on phones */
 .sec-party .grid{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){.sec-party .grid{grid-template-columns:repeat(2,1fr)}}
